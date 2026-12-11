@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Principles from '../../components/Principles.astro';
+import { ENG, MGMT, DIALOGUE } from '../../data/nav';
+---
+<Base title="What We Do">
+  <PageHero title="What We Do" eyebrow="Two services, one standard"
+    lead="CENTROVEA™ provides software engineering services to clients that run complex technical systems, and executes owner-aligned mandates under contracted executive authority in businesses with intensive operations." />
+
+  <section class="py-24 sm:py-32">
+    <div class="wrap grid gap-5 lg:grid-cols-[1.25fr_1fr]">
+      <a href={ENG} class="tilt group relative flex min-h-[520px] flex-col overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-[#06375f] via-brand to-sky p-9 text-white sm:p-12" data-reveal>
+        <span class="glare"></span>
+        <div class="orb orb-sky -right-24 -top-24 size-[360px] opacity-70"></div>
+        <p class="pop eyebrow relative text-white/75">Software Engineering Services</p>
+        <h2 class="pop h-section relative mt-6">Senior engineering capacity, delivered as a managed capability.</h2>
+        <p class="relative mt-6 max-w-lg text-white/80">The Pilot Pod and three engineering products: Delivery Pod, Modernisation Sprint and Senior Engineer on Demand.</p>
+        <div class="relative mt-auto flex flex-wrap gap-3 pt-10">
+          <span class="btn btn-white">Explore Engineering Services →</span>
+        </div>
+      </a>
+      <a href={MGMT} class="tilt group relative flex min-h-[520px] flex-col overflow-hidden rounded-[2.5rem] bg-night p-9 text-white sm:p-12" data-reveal>
+        <span class="glare"></span>
+        <div class="orb orb-brand -bottom-24 -right-24 size-[320px] opacity-70"></div>
+        <p class="pop eyebrow relative text-sky-soft">Management Services</p>
+        <h2 class="pop relative mt-6 text-[2.4rem] leading-tight">Owner-aligned mandates under contracted executive authority.</h2>
+        <p class="relative mt-6 text-white/70">The Operating Diagnostic and four operating mandates, focused on hospital and healthcare networks, technical facility management and regulated infrastructure.</p>
+        <div class="relative mt-auto pt-10">
+          <span class="btn btn-mgmt">Explore Management Services →</span>
+        </div>
+      </a>
+    </div>
+    <div class="wrap mt-8 flex flex-wrap gap-6 text-[15px]">
+      <a class="text-sky hover:underline" href={`${DIALOGUE}?interest=engineering`}>Book a capacity call →</a>
+      <a class="text-brand hover:underline" href={`${DIALOGUE}?interest=management`}>Request a confidential conversation →</a>
+    </div>
+  </section>
+
+  <Principles />
+</Base>

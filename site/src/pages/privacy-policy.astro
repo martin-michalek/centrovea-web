@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+const body = `<p>CENTROVEA Management Services s.r.o. and its subsidiaries and affiliates (together, "CENTROVEA™", "we", "us" or "our") recognise the importance of privacy to our clients and visitors. We are committed to the confidentiality, integrity and security of the personal data we hold about our users. This Privacy Policy explains how we collect, use and share personal data through the business activities of CENTROVEA™ (together, "the Services"). These activities include our website, applications, products and services, and any other digital service that links to this Privacy Policy.</p>
+<h2>Controller</h2>
+<p>The controller of personal data is CENTROVEA Management Services s.r.o., Nevädzová 6/F, 821 01 Bratislava, Slovak Republic, Company Registration Number 44249489. Please send questions about data protection to info(at)centrovea.com or use the <a href="/dialogue/">Dialogue form</a>.</p>
+<h2>Information Collection</h2>
+<p>We collect personal data that you provide voluntarily when you use our Services. Examples include submitting an enquiry or application through the Dialogue form, subscribing to our newsletter, or taking part in our events. This data may include your name, title, company, address, email address and telephone number, and any other information that you choose to provide.</p>
+<p>We also collect some data automatically, through cookies and similar technologies. This data may include your IP address, device identifiers, browser type, and information about how you use our Services.</p>
+<p>We may also obtain data from third parties, such as aggregated demographic or professional data. We may combine it with information we already hold, in order to improve our Services.</p>
+<h2>Use of Information and Legal Basis</h2>
+<table><thead><tr><th>Purpose</th><th>Legal basis (GDPR)</th><th>Retention</th></tr></thead><tbody><tr><td>Answering enquiries and preparing proposals</td><td>Steps prior to a contract, Art. 6(1)(b); legitimate interest, Art. 6(1)(f)</td><td><span class="gap">[24 months]</span> after the last contact</td></tr><tr><td>Processing job applications</td><td>Steps prior to a contract, Art. 6(1)(b)</td><td><span class="gap">[6 months]</span> after the decision; longer only with consent</td></tr><tr><td>Sending information and updates about our Services</td><td>Consent, Art. 6(1)(a)</td><td>Until consent is withdrawn</td></tr><tr><td>Website statistics and analytics</td><td>Consent, Art. 6(1)(a)</td><td><span class="gap">[13 months]</span></td></tr><tr><td>Protecting the form against spam (Google reCAPTCHA)</td><td>Legitimate interest, Art. 6(1)(f)</td><td>As set by the provider</td></tr><tr><td>Security, prevention of fraud, and enforcement of our terms</td><td>Legitimate interest, Art. 6(1)(f)</td><td><span class="gap">[30 days]</span> for server logs</td></tr><tr><td>Compliance with legal obligations and corporate governance</td><td>Legal obligation, Art. 6(1)(c)</td><td>As required by law</td></tr></tbody></table>
+<h2>Cookies and Tracking Technologies</h2>
+<p>Cookies that are strictly necessary keep the website working. We and our service providers set statistics cookies only with your consent. You can change your consent at any time under Cookie Settings. We use CookieYes to manage consent.</p>
+<h2>Disclosure of Personal Data</h2>
+<p>We may share personal data with our subsidiaries and affiliates, and with service providers that help us provide the Services. These include our website host <span class="gap">[provider, country]</span>, Google (reCAPTCHA) and CookieYes (consent management). Each processes data under a data processing agreement. We may also disclose data where the law requires it, to enforce our policies, or to protect our rights, property or safety or those of others. We do not sell personal data.</p>
+<h2>International Data Transfers</h2>
+<p>Your personal data may be transferred to, stored in and processed in a country other than your own. Where data is transferred outside the European Economic Area, it is protected by an adequacy decision of the European Commission or by the EU standard contractual clauses.</p>
+<h2>Data Security</h2>
+<p>We take appropriate technical and organisational measures to protect personal data against unauthorised access, disclosure, alteration or destruction.</p>
+<h2>Data Retention</h2>
+<p>We keep personal data only as long as necessary for the purposes for which it was collected, unless the law requires or permits a longer period. The retention periods are listed in the table above.</p>
+<h2>Children's Privacy</h2>
+<p>Our Services are not intended for people under 18 years of age. We do not knowingly collect personal data from them.</p>
+<h2>Your Rights</h2>
+<p>Under the GDPR, you have the right to:</p>
+<ul><li>access your personal data;</li><li>have it corrected or deleted;</li><li>restrict its processing;</li><li>receive it in a portable format;</li><li>object to processing based on our legitimate interest.</li></ul>
+<p>Where processing is based on your consent, you can withdraw your consent at any time. Withdrawal does not affect processing that took place before it. We do not use automated decision-making or profiling.</p>
+<p>You also have the right to lodge a complaint with the Office for Personal Data Protection of the Slovak Republic, Hraničná 12, 820 07 Bratislava, or with the supervisory authority in your country.</p>
+<h2>Changes to This Privacy Policy</h2>
+<p>We may update this Privacy Policy from time to time. Any changes take effect when the new version is published on this website.</p>
+<h2>Contact Us</h2>
+<p>If you have any questions about this Privacy Policy, please contact us at info(at)centrovea.com or through the <a href="/dialogue/">Dialogue form</a>.</p>`;
+---
+<Base title="Privacy Policy">
+  <PageHero title="Privacy Policy" compact />
+  <section class="py-20 sm:py-28">
+    <div class="wrap"><div class="prose-c" data-reveal set:html={body} /></div>
+  </section>
+</Base>

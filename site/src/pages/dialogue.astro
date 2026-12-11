@@ -1,0 +1,125 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import countries from '../data/countries.json';
+
+const field = 'w-full rounded-2xl border border-line bg-white px-4 py-3.5 text-[16px] outline-none transition focus:border-sky focus:ring-4 focus:ring-sky/15 user-invalid:border-ink';
+const label = 'mb-2 block text-[13px] font-semibold text-ink/70';
+---
+<Base title="Dialogue" description="Describe your situation or project. Every enquiry is read by a partner or a senior engineer and answered within two working days.">
+  <PageHero title="Dialogue" eyebrow="Vienna · Bratislava · Munich · Zurich" compact
+    lead="Please describe your situation or your project. Every enquiry is read by a partner or a senior engineer, not by a sales team, and answered within two working days. All information is treated confidentially." />
+
+  <section class="py-20 sm:py-28">
+    <div class="wrap grid gap-14 lg:grid-cols-[1.6fr_1fr]">
+      <form id="dialogue-form" class="space-y-10" novalidate>
+        <fieldset class="space-y-5">
+          <legend class="mb-6 font-serif text-[2rem]">I am interested in</legend>
+          <div class="grid gap-3 sm:grid-cols-3">
+            {[['engineering', 'Software Engineering Services', 'group-has-checked:border-sky group-has-checked:bg-sky/5'], ['management', 'Management Services', 'group-has-checked:border-brand group-has-checked:bg-brand/5'], ['careers', 'Careers', 'group-has-checked:border-ink group-has-checked:bg-mist']].map(([v, l, c]) => (
+              <label class="group relative cursor-pointer">
+                <input type="checkbox" name="interest" value={v} class="sr-only" />
+                <span class:list={['flex h-full items-center gap-3 rounded-2xl border-2 border-line p-4 font-semibold transition group-has-focus-visible:ring-4 group-has-focus-visible:ring-sky/30', c]}>
+                  <span class="grid size-5 shrink-0 place-items-center rounded-md border border-ink/30 text-[12px] text-transparent transition group-has-checked:border-transparent group-has-checked:bg-ink group-has-checked:text-white">✓</span>{l}
+                </span>
+              </label>
+            ))}
+          </div>
+          <p id="interest-error" class="hidden text-[14px] text-ink">Please select at least one area of interest.</p>
+        </fieldset>
+
+        <fieldset data-for="engineering" class="hidden space-y-5 rounded-3xl bg-sky/5 p-6">
+          <legend class="sr-only">Software Engineering Services</legend>
+          <p class="eyebrow text-sky">Software Engineering Services</p>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div><label class={label} for="tech">Technologies involved</label><input id="tech" name="tech" class={field} /></div>
+            <div><label class={label} for="start">Desired start</label><select id="start" name="start" class={field}><option>Within one month</option><option>In one to three months</option><option>Later</option></select></div>
+          </div>
+        </fieldset>
+        <fieldset data-for="management" class="hidden space-y-5 rounded-3xl bg-brand/5 p-6">
+          <legend class="sr-only">Management Services</legend>
+          <p class="eyebrow text-brand">Management Services</p>
+          <div><label class={label} for="situation">Your situation</label><select id="situation" name="situation" class={field}><option>Cost and performance</option><option>Transaction or integration</option><option>Assets and service contracts</option><option>New company</option><option>Other</option></select></div>
+        </fieldset>
+        <fieldset data-for="careers" class="hidden space-y-5 rounded-3xl bg-mist p-6">
+          <legend class="sr-only">Careers</legend>
+          <p class="eyebrow text-ink/60">Careers</p>
+          <div><label class={label} for="field">Your field</label><select id="field" name="field" class={field}><option>Operating executive or specialist</option><option>Software engineer</option></select></div>
+        </fieldset>
+
+        <fieldset class="space-y-5">
+          <legend class="mb-6 font-serif text-[2rem]">Your details</legend>
+          <div class="grid gap-5 sm:grid-cols-[120px_1fr_1fr]">
+            <div><label class={label} for="title">Title</label><select id="title" name="title" class={field}><option></option><option>Ms</option><option>Mr</option><option>Mx</option></select></div>
+            <div><label class={label} for="fn">First Name *</label><input id="fn" name="first" required autocomplete="given-name" class={field} /></div>
+            <div><label class={label} for="ln">Last Name *</label><input id="ln" name="last" required autocomplete="family-name" class={field} /></div>
+          </div>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div><label class={label} for="co">Company Name *</label><input id="co" name="company" required autocomplete="organization" class={field} /></div>
+            <div><label class={label} for="at">Academic Title</label><input id="at" name="academic" class={field} /></div>
+            <div><label class={label} for="em">Email Contact *</label><input id="em" name="email" type="email" required autocomplete="email" class={field} /></div>
+            <div><label class={label} for="tel">Telephone *</label><input id="tel" name="tel" type="tel" required pattern="\+[0-9 ]{7,}" placeholder="+44 444 444 444" autocomplete="tel" class={field} /></div>
+            <div><label class={label} for="a1">Company Address Line 1</label><input id="a1" name="addr1" class={field} /></div>
+            <div><label class={label} for="a2">Company Address Line 2</label><input id="a2" name="addr2" class={field} /></div>
+          </div>
+          <div class="grid gap-5 sm:grid-cols-4">
+            <div><label class={label} for="zip">ZIP Code</label><input id="zip" name="zip" class={field} /></div>
+            <div><label class={label} for="city">City *</label><input id="city" name="city" required class={field} /></div>
+            <div><label class={label} for="prov">Province / State</label><input id="prov" name="province" class={field} /></div>
+            <div><label class={label} for="country">Country *</label><select id="country" name="country" required class={field}><option value="">Please select</option>{countries.map((c) => <option>{c}</option>)}</select></div>
+          </div>
+          <div><label class={label} for="msg">Message *</label><textarea id="msg" name="message" required rows="6" placeholder="Please describe your situation or your project." class={field}></textarea></div>
+          <label class="flex gap-3 text-[15px] text-ink/75"><input type="checkbox" required class="mt-1 size-5 accent-sky" /> <span>I agree that CENTROVEA™ processes my details to answer this enquiry, as described in the <a class="text-brand underline" href="/privacy-policy/">Privacy Policy</a>. *</span></label>
+        </fieldset>
+
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
+          <button type="submit" class="btn btn-eng !px-8 !py-4 uppercase tracking-[.12em]">Request a proposal</button>
+          <p class="text-[13px] text-ink/50">Fields marked * are required. This form is protected by reCAPTCHA.</p>
+        </div>
+        <p id="form-error" class="hidden text-[15px] text-ink">Please complete the highlighted fields.</p>
+      </form>
+
+      <aside class="space-y-5 lg:sticky lg:top-28 lg:self-start">
+        <div id="thanks" class="hidden rounded-[2rem] bg-gradient-to-br from-sky to-brand p-8 text-white">
+          <p class="font-serif text-[2rem] leading-tight">Thank you.</p>
+          <p class="mt-3 text-white/85">Your enquiry has been received and will be answered within two working days.</p>
+        </div>
+        <div class="rounded-[2rem] bg-night p-8 text-white">
+          <p class="eyebrow text-sky">Address</p>
+          <address class="mt-5 not-italic leading-relaxed text-white/80">CENTROVEA Management Services s.r.o.<br />RETRO BUILDING<br />Nevädzová 6/F<br />821 01 Bratislava<br />Slovak Republic</address>
+          <p class="mt-6 text-[14px] text-white/50">No personal contact details of team members are published. This form is the only way to contact the firm.</p>
+        </div>
+        <div class="rounded-[2rem] border border-line p-8">
+          <p class="font-serif text-[1.6rem]">Suspicious message?</p>
+          <p class="mt-2 text-ink/70">To report a suspicious message sent in our name, please see the <a class="text-brand underline" href="/fraud-alert/">Fraud Alert</a> page.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  function initForm() {
+    const form = document.getElementById('dialogue-form') as HTMLFormElement | null;
+    if (!form) return;
+    const boxes = [...form.querySelectorAll<HTMLInputElement>('input[name=interest]')];
+    const sync = () => boxes.forEach((b) => form.querySelector(`[data-for="${b.value}"]`)!.classList.toggle('hidden', !b.checked));
+    const pre = new URLSearchParams(location.search).get('interest');
+    boxes.forEach((b) => { if (b.value === pre) b.checked = true; b.addEventListener('change', sync); });
+    sync();
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const interestOk = boxes.some((b) => b.checked);
+      document.getElementById('interest-error')!.classList.toggle('hidden', interestOk);
+      const ok = form.checkValidity() && interestOk;
+      document.getElementById('form-error')!.classList.toggle('hidden', ok);
+      if (!ok) { form.reportValidity(); return; }
+      // Prototype: sends nothing. Production: connect to the site's form handler with reCAPTCHA.
+      form.classList.add('opacity-40', 'pointer-events-none');
+      const t = document.getElementById('thanks')!;
+      t.classList.remove('hidden');
+      t.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+  document.addEventListener('astro:page-load', initForm);
+</script>

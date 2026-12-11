@@ -1,0 +1,29 @@
+---
+import { DIALOGUE } from '../data/nav';
+interface Props { stream?: 'eng' | 'mgmt' }
+const { stream = 'eng' } = Astro.props;
+const eng = stream === 'eng';
+---
+<section class="wrap py-24">
+  <div data-reveal="scale" class:list={['noise relative overflow-hidden rounded-[2.5rem] px-7 py-16 text-white sm:px-14 sm:py-20', eng ? 'bg-gradient-to-br from-[#06375f] via-brand to-sky' : 'bg-gradient-to-br from-night via-brand-deep to-brand']}>
+    <div class="orb orb-sky -right-24 -top-24 size-[420px] opacity-60"></div>
+    <div class="orb orb-grey -bottom-40 right-40 size-[300px] opacity-40" style="animation-delay:-6s"></div>
+    <div class="relative max-w-3xl">
+      {eng ? (
+        <>
+          <p class="eyebrow text-white/70">Software Engineering Services</p>
+          <h2 class="h-section mt-5">Have a release at risk or a system to modernise?</h2>
+          <p class="lead mt-6 text-white/80">Describe it in a 30-minute call. Matching anonymised profiles follow within 48 hours, with no obligation.</p>
+          <a href={`${DIALOGUE}?interest=engineering`} class="btn btn-white mt-10">Book a capacity call <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        </>
+      ) : (
+        <>
+          <p class="eyebrow text-white/70">Management Services</p>
+          <h2 class="h-section mt-5">Facing a result that has to be delivered?</h2>
+          <p class="lead mt-6 text-white/80">Describe the situation in confidence. A partner will reply within two working days.</p>
+          <a href={`${DIALOGUE}?interest=management`} class="btn btn-white mt-10">Request a confidential conversation <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        </>
+      )}
+    </div>
+  </div>
+</section>

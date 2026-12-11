@@ -1,0 +1,102 @@
+---
+import { ENG, MGMT, DIALOGUE, engLinks, mgmtLinks } from '../data/nav';
+const path = Astro.url.pathname;
+const active = (p: string) => path.startsWith(p);
+const chevron = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+---
+<header id="site-header" class="group/h fixed inset-x-0 top-0 z-50 transition-all duration-500 data-[scrolled]:bg-white/80 data-[scrolled]:shadow-[0_1px_0_rgba(10,22,36,.08)] data-[scrolled]:backdrop-blur-xl">
+  <div class="wrap flex h-[76px] items-center justify-between gap-6">
+    <a href="/" class="relative block h-[30px] w-[150px] shrink-0 sm:h-[36px] sm:w-[172px]" aria-label="CENTROVEA home">
+      <img src="/logo-black.svg" alt="" class="absolute inset-0 h-full w-auto opacity-100 brightness-0 invert transition-opacity duration-500 group-data-[scrolled]/h:opacity-0" />
+      <img src="/logo.svg" alt="CENTROVEA" class="absolute inset-0 h-full w-auto opacity-0 transition-opacity duration-500 group-data-[scrolled]/h:opacity-100" />
+    </a>
+
+    <nav aria-label="Main" class="hidden items-center gap-1 text-[14.5px] font-medium text-white transition-colors duration-500 group-data-[scrolled]/h:text-ink lg:flex">
+      <div class="group/dd relative">
+        <a href={ENG} class:list={['flex items-center gap-1.5 rounded-full px-4 py-2 hover:bg-current/10', active(ENG) && 'bg-current/10']}>
+          <span class="size-1.5 rounded-full bg-sky"></span>Software Engineering <Fragment set:html={chevron} />
+        </a>
+        <div class="invisible absolute left-0 top-full translate-y-2 pt-3 opacity-0 transition-all duration-300 group-focus-within/dd:visible group-focus-within/dd:translate-y-0 group-focus-within/dd:opacity-100 group-hover/dd:visible group-hover/dd:translate-y-0 group-hover/dd:opacity-100">
+          <div class="w-[520px] overflow-hidden rounded-3xl border border-line bg-white p-3 text-ink shadow-2xl shadow-ink/20">
+            <div class="grid grid-cols-2 gap-1">
+              {engLinks.map((l) => (
+                <a href={l.href} class="rounded-2xl p-4 transition hover:bg-mist">
+                  <div class="font-semibold">{l.label}</div>
+                  <div class="mt-1 text-[13px] text-ink/60">{l.note}</div>
+                </a>
+              ))}
+            </div>
+            <a href={ENG} class="mt-2 flex items-center justify-between rounded-2xl bg-gradient-to-r from-sky to-brand px-5 py-4 text-white">
+              <span><span class="block text-[12px] uppercase tracking-[.18em] opacity-80">Start with</span><span class="font-semibold">The 4-week Pilot Pod</span></span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="group/dd relative">
+        <a href={MGMT} class:list={['flex items-center gap-1.5 rounded-full px-4 py-2 hover:bg-current/10', active(MGMT) && 'bg-current/10']}>
+          <span class="size-1.5 rounded-full bg-brand ring-1 ring-white/40"></span>Management Services <Fragment set:html={chevron} />
+        </a>
+        <div class="invisible absolute left-0 top-full translate-y-2 pt-3 opacity-0 transition-all duration-300 group-focus-within/dd:visible group-focus-within/dd:translate-y-0 group-focus-within/dd:opacity-100 group-hover/dd:visible group-hover/dd:translate-y-0 group-hover/dd:opacity-100">
+          <div class="w-[380px] rounded-3xl border border-line bg-white p-3 text-ink shadow-2xl shadow-ink/20">
+            {mgmtLinks.map((l) => (
+              <a href={l.href} class="block rounded-2xl px-4 py-3 transition hover:bg-mist">{l.label}</a>
+            ))}
+            <a href={`${MGMT}#diagnostic`} class="mt-1 block rounded-2xl bg-brand px-4 py-3 text-white">Begin with an Operating Diagnostic →</a>
+          </div>
+        </div>
+      </div>
+      <a href="/who-we-are/" class:list={['rounded-full px-4 py-2 hover:bg-current/10', active('/who-we-are') && 'bg-current/10']}>Who We Are</a>
+      <a href={DIALOGUE} class:list={['rounded-full px-4 py-2 hover:bg-current/10', active(DIALOGUE) && 'bg-current/10']}>Dialogue</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href={`${DIALOGUE}?interest=engineering`} class="btn btn-eng hidden !px-5 !py-2.5 sm:inline-flex">Book a capacity call</a>
+      <button id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu" class="relative grid size-11 place-items-center rounded-full text-white transition group-data-[scrolled]/h:text-ink lg:hidden">
+        <span class="absolute h-0.5 w-5 -translate-y-1.5 bg-current transition"></span>
+        <span class="absolute h-0.5 w-5 translate-y-1.5 bg-current transition"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="mobile-nav" class="pointer-events-none fixed inset-0 z-40 bg-night/98 pt-[90px] text-white opacity-0 backdrop-blur-xl transition-opacity duration-400 data-[open]:pointer-events-auto data-[open]:opacity-100 lg:hidden">
+  <nav class="wrap flex h-full flex-col gap-1 overflow-y-auto pb-10" aria-label="Mobile">
+    <p class="eyebrow mt-2 text-sky">Software Engineering</p>
+    <a href={ENG} class="py-2 font-serif text-[2.2rem] leading-tight">Engineering Services</a>
+    {engLinks.map((l) => <a href={l.href} class="py-1.5 text-white/70">{l.label}</a>)}
+    <p class="eyebrow mt-8 text-sky-soft">Management Services</p>
+    <a href={MGMT} class="py-2 font-serif text-[2.2rem] leading-tight">Management Services</a>
+    <a href="/who-we-are/" class="mt-6 py-2 font-serif text-[1.8rem]">Who We Are</a>
+    <a href="/what-we-do/" class="py-2 font-serif text-[1.8rem]">What We Do</a>
+    <a href={DIALOGUE} class="py-2 font-serif text-[1.8rem]">Dialogue</a>
+    <a href={`${DIALOGUE}?interest=engineering`} class="btn btn-eng mt-8">Book a capacity call</a>
+  </nav>
+</div>
+
+<script>
+  let ctrl: AbortController | undefined;
+  function initHeader() {
+    ctrl?.abort();
+    ctrl = new AbortController();
+    const h = document.getElementById('site-header')!;
+    const btn = document.getElementById('menu-btn')!;
+    const menu = document.getElementById('mobile-nav')!;
+    const onScroll = () => h.toggleAttribute('data-scrolled', window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true, signal: ctrl.signal });
+    btn.addEventListener('click', () => {
+      const open = !menu.hasAttribute('data-open');
+      menu.toggleAttribute('data-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.children[0].classList.toggle('!translate-y-0', open);
+      btn.children[0].classList.toggle('rotate-45', open);
+      btn.children[1].classList.toggle('!translate-y-0', open);
+      btn.children[1].classList.toggle('-rotate-45', open);
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      if (open) h.removeAttribute('data-scrolled'); else onScroll();
+    });
+  }
+  document.addEventListener('astro:page-load', initHeader);
+  document.addEventListener('astro:before-swap', () => (document.documentElement.style.overflow = ''));
+</script>

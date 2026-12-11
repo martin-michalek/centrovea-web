@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+const body = `<p>The corporate mission of CENTROVEA Management Services s.r.o. rests on ethical integrity and strict compliance with the law. The foundation of its ethical framework is the CENTROVEA™ Code of Conduct, a comprehensive guide to maintaining ethical and legal standards in business. CENTROVEA™ and all its affiliated entities share this commitment.</p>
+<h2>Ensuring Compliance and Ethical Business Practices</h2>
+<p>The CENTROVEA™ Corporate Compliance Agenda provides ongoing, independent monitoring and evaluation of compliance with the Code of Conduct across all divisions. This includes regular reports to the Executive Leadership on:</p>
+<ul><li>the state of the compliance system;</li><li>any instances of non-compliance;</li><li>the actions taken in response.</li></ul>
+<p>The Corporate Compliance Regulation is the central source of guidance for all employees on the standards of behaviour set out in the Code of Conduct.</p>
+<h2>Extending Ethical Standards to Business Partners</h2>
+<p>The CENTROVEA™ Code of Conduct for Business Partners sets out the firm's expectations and requirements of its partners. It ensures that business relationships are consistent with the firm's ethical standards and legal obligations.</p>
+<h2>Specialised Codes for Specific Business Contexts</h2>
+<p>Because its business environments differ, CENTROVEA™ has developed specialised codes for particular sectors. One example is the Clinical Code of Conduct for healthcare-related operations. It addresses the ethical and medical responsibilities specific to the clinical environment, and supplements the general principles of the Code of Conduct.</p>
+<p>Concerns about possible breaches can be raised confidentially through the <a href="/dialogue/">Dialogue form</a> or at email-abuse(at)centrovea.com.</p>
+<p>The commitment of CENTROVEA™ to ethical business conduct and legal compliance is the foundation of its identity as a business, and guides all of its activities.</p>`;
+---
+<Base title="Compliance">
+  <PageHero title="Compliance" compact />
+  <section class="py-20 sm:py-28">
+    <div class="wrap"><div class="prose-c" data-reveal set:html={body} /></div>
+  </section>
+</Base>

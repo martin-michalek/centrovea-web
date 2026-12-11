@@ -1,0 +1,189 @@
+---
+// Full-bleed WebGL scene: CI "translucent circles" reimagined as refractive glass spheres.
+---
+<canvas id="hero-scene" class="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-[1600ms]" aria-hidden="true"></canvas>
+
+<script>
+  import * as THREE from 'three';
+  import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+
+  let cleanup: (() => void) | undefined;
+
+  function start() {
+    cleanup?.();
+    const canvas = document.getElementById('hero-scene') as HTMLCanvasElement | null;
+    if (!canvas) return;
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    } catch { return; }
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mobile = innerWidth < 768;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.25 : 1.75));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#050d18');
+    scene.fog = new THREE.Fog('#050d18', 9, 22);
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+    const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+    camera.position.set(0, 0, 12);
+
+    const world = new THREE.Group();
+    scene.add(world);
+
+    const seg = mobile ? 48 : 96;
+    const sphere = new THREE.SphereGeometry(1, seg, seg);
+
+    // Glass lens (the hero element)
+    const glass = new THREE.Mesh(sphere, new THREE.MeshPhysicalMaterial({
+      transmission: 1, thickness: 2.2, roughness: 0.04, ior: 1.45, metalness: 0,
+      clearcoat: 1, clearcoatRoughness: 0.05, attenuationColor: new THREE.Color('#9fdcff'), attenuationDistance: 3.5,
+      iridescence: 0.35, iridescenceIOR: 1.3, specularIntensity: 1, envMapIntensity: 1.2,
+    }));
+    glass.scale.setScalar(2.35);
+
+    // Coloured orbs in CI colours, partly behind the lens so it refracts them
+    const orbs = [
+      { m: new THREE.Mesh(sphere, new THREE.MeshPhysicalMaterial({ color: '#0093d1', emissive: '#0093d1', emissiveIntensity: 0.45, roughness: 0.18, clearcoat: 1 })), s: 1.25, p: [1.4, 0.6, -2.8] },
+      { m: new THREE.Mesh(sphere, new THREE.MeshPhysicalMaterial({ color: '#005ea8', emissive: '#003a6b', emissiveIntensity: 0.5, roughness: 0.2, clearcoat: 1 })), s: 1.7, p: [-1.6, -0.9, -4.2] },
+      { m: new THREE.Mesh(sphere, new THREE.MeshPhysicalMaterial({ color: '#a3a4a6', roughness: 0.35, metalness: 0.2, clearcoat: 1 })), s: 0.55, p: [3.1, -1.9, 0.6] },
+      { m: new THREE.Mesh(sphere, new THREE.MeshPhysicalMaterial({ color: '#5cc3ef', emissive: '#0093d1', emissiveIntensity: 0.6, roughness: 0.1, clearcoat: 1 })), s: 0.32, p: [-2.7, 2.0, 0.8] },
+      { m: new THREE.Mesh(sphere, new THREE.MeshPhysicalMaterial({ color: '#005ea8', roughness: 0.15, clearcoat: 1 })), s: 0.22, p: [2.4, 2.3, 1.4] },
+    ];
+    orbs.forEach((o) => { o.m.scale.setScalar(o.s); o.m.position.set(o.p[0], o.p[1], o.p[2]); world.add(o.m); });
+    world.add(glass);
+
+    // Energy core: glowing nucleus, pulse shells and particles streaming outwards inside the lens
+    (glass.material as THREE.MeshPhysicalMaterial).depthWrite = false;
+    const energy = new THREE.Group();
+    glass.add(energy);
+    const core = new THREE.Mesh(new THREE.SphereGeometry(0.1, 32, 32), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, depthTest: false, toneMapped: false }));
+    core.renderOrder = 11; // transparent: kept out of the glass refraction pass, which would magnify it
+    energy.add(core);
+    const glowTex = (() => {
+      const c = document.createElement('canvas'); c.width = c.height = 256;
+      const g = c.getContext('2d')!, r = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+      r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.15, 'rgba(150,220,255,.85)');
+      r.addColorStop(0.45, 'rgba(0,147,209,.28)'); r.addColorStop(1, 'rgba(0,94,168,0)');
+      g.fillStyle = r; g.fillRect(0, 0, 256, 256);
+      return new THREE.CanvasTexture(c);
+    })();
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, transparent: true, toneMapped: false }));
+    halo.renderOrder = 12;
+    halo.scale.setScalar(0.85);
+    energy.add(halo);
+    const shellMat = () => new THREE.ShaderMaterial({
+      uniforms: { uO: { value: 0 }, uC: { value: new THREE.Color('#5cc3ef') } },
+      vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }',
+      fragmentShader: 'uniform float uO; uniform vec3 uC; varying vec3 vN; varying vec3 vV; void main(){ float rim = pow(1.-abs(dot(vN,vV)), 3.); gl_FragColor = vec4(uC*rim*1.2*uO, 1.); }',
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+    });
+    const shells = [0, 1, 2].map((i) => { const m = new THREE.Mesh(sphere, shellMat()); energy.add(m); return { m, off: i / 3 }; });
+    const EP = mobile ? 260 : 520;
+    const dir = new Float32Array(EP * 3), ph = new Float32Array(EP), sp = new Float32Array(EP);
+    for (let i = 0; i < EP; i++) {
+      const v = new THREE.Vector3().randomDirection();
+      dir.set([v.x, v.y, v.z], i * 3); ph[i] = Math.random(); sp[i] = 0.18 + Math.random() * 0.3;
+    }
+    const eg = new THREE.BufferGeometry();
+    eg.setAttribute('position', new THREE.BufferAttribute(dir, 3));
+    eg.setAttribute('aPh', new THREE.BufferAttribute(ph, 1));
+    eg.setAttribute('aSp', new THREE.BufferAttribute(sp, 1));
+    const sparkMat = new THREE.ShaderMaterial({
+      uniforms: { uT: { value: 0 }, uPx: { value: renderer.getPixelRatio() } },
+      vertexShader: 'attribute float aPh; attribute float aSp; uniform float uT; uniform float uPx; varying float vA; void main(){ float p = fract(uT*aSp + aPh); vec3 pos = position*mix(0.12, 0.97, p); vA = (1.-p)*smoothstep(0.,0.08,p); vec4 mv = modelViewMatrix*vec4(pos,1.); gl_PointSize = (2.5+3.*(1.-p))*uPx*(10./-mv.z); gl_Position = projectionMatrix*mv; }',
+      fragmentShader: 'varying float vA; void main(){ float d = length(gl_PointCoord-.5); float a = smoothstep(.5,0.,d)*vA; gl_FragColor = vec4(mix(vec3(0.36,0.76,0.94), vec3(1.), vA)*a, a); }',
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    });
+    energy.add(new THREE.Points(eg, sparkMat));
+
+    // Orbit ring of particles: the "network" of engineers and operators
+    const N = mobile ? 700 : 1600;
+    const pos = new Float32Array(N * 3);
+    for (let i = 0; i < N; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const r = 3.4 + Math.random() * 2.6 * Math.random();
+      pos[i * 3] = Math.cos(a) * r;
+      pos[i * 3 + 1] = (Math.random() - 0.5) * 0.5 * Math.random();
+      pos[i * 3 + 2] = Math.sin(a) * r;
+    }
+    const pg = new THREE.BufferGeometry();
+    pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const ring = new THREE.Points(pg, new THREE.PointsMaterial({ color: '#7fd0f5', size: 0.028, transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending }));
+    ring.rotation.set(1.15, 0, 0.35);
+    world.add(ring);
+
+    const key = new THREE.PointLight('#5cc3ef', 60, 30); key.position.set(-4, 4, 6); scene.add(key);
+    const rim = new THREE.PointLight('#ffffff', 40, 30); rim.position.set(5, -2, 4); scene.add(rim);
+
+    const fit = () => {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      // Push composition right on wide screens, centre & shrink on phones
+      world.position.x = w > 1024 ? 3.2 : w > 640 ? 1.8 : 1.3;
+      world.position.y = w > 640 ? 0 : 3.4;
+      world.scale.setScalar(w > 640 ? 1 : 0.62);
+    };
+    fit();
+    addEventListener('resize', fit);
+
+    const target = { x: 0, y: 0 };
+    const onMove = (e: PointerEvent) => { target.x = e.clientX / innerWidth - 0.5; target.y = e.clientY / innerHeight - 0.5; };
+    addEventListener('pointermove', onMove);
+
+    let visible = true, raf = 0;
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) loop(); });
+    io.observe(canvas);
+
+    const clock = new THREE.Clock();
+    const loop = () => {
+      raf = 0;
+      const t = clock.getElapsedTime();
+      orbs.forEach((o, i) => { o.m.position.y = o.p[1] + Math.sin(t * 0.6 + i * 1.7) * 0.18; });
+      glass.position.y = Math.sin(t * 0.45) * 0.12;
+      const beat = Math.pow(Math.sin(t * 1.6) * 0.5 + 0.5, 3);
+      core.scale.setScalar(1 + beat * 0.35);
+      halo.scale.setScalar(0.85 + beat * 0.45);
+      halo.material.opacity = 0.75 + beat * 0.25;
+      sparkMat.uniforms.uT.value = t;
+      shells.forEach(({ m, off }) => {
+        const p = (t * 0.32 + off) % 1;
+        m.scale.setScalar(0.15 + p * 0.8);
+        (m.material as THREE.ShaderMaterial).uniforms.uO.value = Math.sin(p * Math.PI) * (1 - p) * 0.75;
+      });
+      ring.rotation.y = t * 0.05;
+      world.rotation.y += (target.x * 0.5 - world.rotation.y) * 0.04;
+      world.rotation.x += (target.y * 0.3 - world.rotation.x) * 0.04;
+      const sy = Math.min(scrollY / innerHeight, 1.2);
+      camera.position.z = 12 + sy * 3;
+      camera.position.y = -sy * 1.2;
+      renderer.render(scene, camera);
+      if (visible && !reduced && !document.hidden) raf = requestAnimationFrame(loop);
+    };
+    loop();
+    requestAnimationFrame(() => canvas.classList.add('opacity-100'));
+    const onVis = () => { if (!document.hidden && visible && !raf) loop(); };
+    document.addEventListener('visibilitychange', onVis);
+
+    cleanup = () => {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+      removeEventListener('resize', fit);
+      removeEventListener('pointermove', onMove);
+      document.removeEventListener('visibilitychange', onVis);
+      glowTex.dispose();
+      renderer.dispose();
+      pmrem.dispose();
+      cleanup = undefined;
+    };
+  }
+
+  document.addEventListener('astro:page-load', start);
+  document.addEventListener('astro:before-swap', () => cleanup?.());
+</script>

@@ -1,0 +1,166 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import CTA from '../../../components/CTA.astro';
+import { products } from '../../../data/products';
+import { DIALOGUE, ENG } from '../../../data/nav';
+
+const faq = [
+  ['Is this personnel leasing?', 'No. CENTROVEA™ takes responsibility for an agreed scope, delivered by its own team under a CENTROVEA™ lead. The client receives results and documentation, not individual contractors placed in its organisation.'],
+  ['Who owns the code?', 'The client. All work results and intellectual property pass to the client on payment. We sign the client’s NDA before the first technical conversation.'],
+  ['In which languages do you work?', 'English on every engagement. <span class="gap">[German: level to be confirmed from the engineers’ questionnaires.]</span>'],
+  ['Can your engineers work on site?', 'Yes, for kick-offs, workshops and critical phases. Most of the work is delivered remotely from Bratislava.'],
+  ['How are engagements contracted in Switzerland?', 'As a defined work package under Swiss law (Auftrag or Werkvertrag), with CENTROVEA™ responsible for delivery. CENTROVEA™ handles the required notifications for on-site days.'],
+  ['How can an engagement be ended?', 'The Pilot Pod can be ended with five working days’ notice. Framework agreements have a notice period of 30 days, followed by an orderly handover.'],
+  ['Why do you not publish prices?', 'Because every engagement is different. The price depends on the work required to deliver the result to a high standard, the seniority of the team and any third-party involvement. After the capacity call, the client receives a written proposal with scope, team, timeline and price.'],
+];
+const steps = ['Capacity call', 'Profiles within 48 hours', 'Written scope', 'Start within 10 working days', 'Delivery in the client’s rhythm', 'Handover'];
+---
+<Base title="Software Engineering Services" description="Senior engineering capacity, delivered as a managed capability. Profiles within 48 hours, start within 10 working days.">
+  <PageHero
+    stream="eng"
+    current="Software Engineering Services"
+    eyebrow="Software Engineering Services"
+    title="Senior engineers who own the result."
+    lead="Hiring a senior engineer in Zurich, Munich, Vienna or Dublin takes four to six months. Freelancers come and go. Large outsourcing firms require long procurement processes and assign whoever is available. Release dates, meanwhile, do not move."
+    crumbs={[{ href: '/what-we-do/', label: 'What We Do' }]}
+  >
+    <div class="mt-10 flex flex-wrap gap-3" data-reveal>
+      <a href={`${DIALOGUE}?interest=engineering`} class="btn btn-eng">Book a capacity call →</a>
+      <a href="#products" class="btn btn-ghost text-white">See the three products</a>
+    </div>
+  </PageHero>
+
+  <section class="py-24 sm:py-32">
+    <div class="wrap grid gap-14 lg:grid-cols-2">
+      <div>
+        <p class="eyebrow text-sky" data-reveal>A managed capability</p>
+        <h2 class="h-section mt-5" data-reveal>We are not a staffing agency. You contract a result, not a list of people.</h2>
+      </div>
+      <div class="space-y-5 text-[1.1rem] text-ink/75" data-reveal>
+        <p>CENTROVEA™ provides senior engineering capacity as a managed capability. We take responsibility for a defined scope. Our own senior engineers deliver it under a named CENTROVEA™ lead, and we build it for a clean handover.</p>
+        <p>We work for software companies, industrial and infrastructure clients, and digital-product businesses. We work either directly or as a subcontractor, and deliver defined systems built for handover. Our primary markets are the EEA and Switzerland.</p>
+        <p class="rounded-2xl border-l-2 border-sky bg-sky/5 px-5 py-4 text-ink/80">When CENTROVEA™ works as named senior capacity within a partner's team, it never approaches the partner's clients.</p>
+      </div>
+    </div>
+    <div class="wrap mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-[2rem] border border-line bg-line lg:grid-cols-4">
+      {[['10+', 'years of experience per engineer'], ['48 h', 'Profiles within 48 hours'], ['10 days', 'Start within 10 working days'], ['In writing', 'Scope and price agreed before work begins']].map(([a, b]) => (
+        <div class="bg-white p-7 sm:p-9" data-reveal><div class="font-serif text-[2.6rem] leading-none text-sky sm:text-[3.4rem]">{a}</div><p class="mt-3 text-[14px] text-ink/60">{b}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="noise relative overflow-hidden bg-night py-24 text-white sm:py-32">
+    <div class="grid-lines absolute inset-0"></div>
+    <div class="wrap relative grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
+      <div>
+        <p class="eyebrow text-sky" data-reveal>Entry · The Pilot Pod</p>
+        <h2 class="h-section mt-5" data-reveal>Four weeks on your own backlog. Before you commit to more.</h2>
+        <p class="lead mt-6 text-white/75" data-reveal>The Pilot Pod is four weeks of productive work on the client's own backlog, delivered by two senior engineers and a CENTROVEA™ lead. Its scope and price are agreed in writing before it begins.</p>
+      </div>
+      <dl class="grid grid-cols-2 gap-3">
+        {[['Duration', '4 weeks'], ['Team', '2 senior engineers + a CENTROVEA™ lead'], ['Scope and price', 'Agreed in writing in advance'], ['Exit', '5 working days’ notice; the client keeps all work results']].map(([k, v]) => (
+          <div class="glass rounded-3xl p-6" data-reveal><dt class="text-[12px] uppercase tracking-[.16em] text-sky-soft">{k}</dt><dd class="mt-3 font-serif text-[1.4rem] leading-snug">{v}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section id="products" class="scroll-mt-24 py-24 sm:py-32">
+    <div class="wrap">
+      <p class="eyebrow text-sky" data-reveal>Products</p>
+      <h2 class="h-section mt-5" data-reveal>Three engineering products</h2>
+      <div class="mt-14 grid gap-5 lg:grid-cols-3">
+        {products.map((p, i) => <ProductCard p={p} i={i} />)}
+      </div>
+      <p class="mt-8 text-ink/60" data-reveal>Selected engagements: <a href={`${ENG}cases/`} class="text-brand underline decoration-sky/40 underline-offset-4">Cases →</a></p>
+    </div>
+  </section>
+
+  <section class="bg-mist py-24 sm:py-32">
+    <div class="wrap grid gap-14 lg:grid-cols-2">
+      <div class="lg:sticky lg:top-32 lg:self-start">
+        <p class="eyebrow text-sky" data-reveal>How pricing works</p>
+        <h2 class="h-section mt-5" data-reveal>No rate cards. One binding proposal.</h2>
+        <p class="mt-6 text-ink/70" data-reveal>CENTROVEA™ does not publish rates or price lists. Senior engineering is not a standard product. A price is only reliable once the scope is understood, so every proposal sets out the scope, the team, the timeline and the price in one document, agreed in writing before work begins.</p>
+      </div>
+      <div class="space-y-4">
+        {['The amount of work needed to deliver the result to a high standard', 'The seniority of the engineers the engagement requires', 'The involvement of third parties, where necessary'].map((t, i) => (
+          <div class="flex items-center gap-6 rounded-3xl bg-white p-7" data-reveal><span class="font-serif text-[3rem] leading-none text-sky">{i + 1}</span><p class="text-[1.15rem]">{t}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 sm:py-32">
+    <div class="wrap">
+      <p class="eyebrow text-sky" data-reveal>How we operate</p>
+      <h2 class="h-section mt-5 max-w-4xl" data-reveal>A written scope, a named lead, agreed authority and a clear end.</h2>
+      <div class="mt-12 grid gap-10 text-ink/75 lg:grid-cols-3">
+        <p data-reveal>Every engagement is governed by a written scope. It defines the deliverables, the team, the reporting and the handover, and is agreed before work begins. A named CENTROVEA™ lead is accountable for scope, quality and communication from the first call through to handover.</p>
+        <p data-reveal>Our engineers work in the client's repositories, tools and agile rituals. They are productive from the second week. Every change is code-reviewed, automated tests are part of every delivery, and architecture decisions are documented. Each engagement ends with documentation, runbooks and knowledge transfer.</p>
+        <p data-reveal>All work results and intellectual property pass to the client on payment. CENTROVEA™ contracts as a service provider responsible for delivery, never as personnel leasing. In Switzerland, engagements are contracted as a defined work package under Swiss law (Auftrag or Werkvertrag).</p>
+      </div>
+      <div class="mt-12 rounded-[2rem] border border-line p-7 text-[15px] text-ink/65 sm:p-9" data-reveal>
+        <p class="eyebrow mb-3 text-ink/50">Security &amp; commercial terms</p>
+        Engineers work only in the client's repositories and systems, with access that the client grants and can withdraw at any time. Every engineer is bound by an NDA that remains in force after the engagement, and works on a company-managed, encrypted device. Personal data is processed in line with the GDPR, and a data processing agreement is signed on request. Invoices are issued monthly in EUR, against timesheets or milestones, with VAT treated according to the client's country. Progress is reviewed with the client every month.
+      </div>
+      <ol class="mt-12 grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        {steps.map((s, i) => <li class="rounded-3xl bg-mist p-5" data-reveal><span class="font-mono text-[12px] text-sky">0{i + 1}</span><p class="mt-4 font-serif text-[1.3rem] leading-tight">{s}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="bg-mist py-24 sm:py-32">
+    <div class="wrap grid gap-12 lg:grid-cols-2">
+      <div>
+        <p class="eyebrow text-sky" data-reveal>Where we engage</p>
+        <h2 class="h-section mt-5" data-reveal>In software and technical systems</h2>
+        <ul class="mt-8 space-y-3">
+          {['Infrastructure and industrial operators that need software for monitoring, control and asset management', 'Software companies and development organisations that lack senior engineering capacity for a defined system or release', 'Legacy software that needs redesign, migration or modernisation', 'Digital-product businesses that are rebuilding their platform'].map((t) => (
+            <li class="flex gap-4 rounded-2xl bg-white p-5" data-reveal><span class="mt-2 size-2 shrink-0 rounded-full bg-sky"></span>{t}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow text-sky" data-reveal>Technologies</p>
+        <h2 class="h-section mt-5" data-reveal>Senior level, or not at all.</h2>
+        <p class="mt-6 text-ink/70" data-reveal><span class="gap">[Final list from the engineers' questionnaires.]</span> Work is accepted only where it can be delivered at senior level.</p>
+        <div class="mt-10 rounded-[2rem] bg-night p-8 text-white" data-reveal>
+          <p class="eyebrow text-sky">Who leads Software Engineering</p>
+          <div class="mt-6 flex gap-5">
+            <span class="grid size-16 shrink-0 place-items-center rounded-full bg-gradient-to-br from-sky to-brand font-serif text-2xl">JT</span>
+            <div>
+              <p class="font-serif text-[1.8rem] leading-tight">Jakub Trstensky</p>
+              <p class="text-[13px] text-white/60">Managing Partner, Head of Engineering</p>
+            </div>
+          </div>
+          <p class="mt-5 text-white/75">Builds software for industrial and infrastructure clients and for digital-product businesses, from monitoring and control systems for transport infrastructure to the redesign of platforms for publishers that sell on international marketplaces.</p>
+          <a href="/who-we-are/#leadership" class="mt-6 inline-block text-sky-soft hover:text-white">Full profile →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 sm:py-32">
+    <div class="wrap grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+      <div>
+        <p class="eyebrow text-sky" data-reveal>FAQ</p>
+        <h2 class="h-section mt-5" data-reveal>Frequently asked questions</h2>
+      </div>
+      <div class="divide-y divide-line border-y border-line">
+        {faq.map(([q, a]) => (
+          <details class="group py-2" data-reveal>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-serif text-[1.5rem] leading-tight">
+              {q}<span class="grid size-9 shrink-0 place-items-center rounded-full border border-line text-sky transition group-open:rotate-45">+</span>
+            </summary>
+            <p class="pb-6 text-ink/70" set:html={a} />
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA stream="eng" />
+</Base>

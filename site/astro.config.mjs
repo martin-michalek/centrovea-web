@@ -1,0 +1,35 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+import tailwindcss from '@tailwindcss/vite';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+// GitHub Pages serves the site under /centrovea-web/. Set BASE=/ when it moves to its own domain.
+const base = process.env.BASE ?? (process.argv.includes('dev') ? '/' : '/centrovea-web');
+
+// Pages link with root paths ("/dialogue/"); prefix them with the base after the build.
+// ponytail: regex rewrite of built HTML, switch to import.meta.env.BASE_URL in links if this ever misfires
+const prefixLinks = {
+  name: 'prefix-base-links',
+  hooks: {
+    'astro:build:done': async ({ dir }) => {
+      if (base === '/') return;
+      const root = fileURLToPath(dir);
+      const files = (await readdir(root, { recursive: true })).filter((f) => f.endsWith('.html'));
+      const re = new RegExp(`((?:href|src)=["'])/(?!/|${base.slice(1)}/)`, 'g');
+      for (const f of files) {
+        const p = join(root, f);
+        await writeFile(p, (await readFile(p, 'utf8')).replace(re, `$1${base}/`));
+      }
+    },
+  },
+};
+
+export default defineConfig({
+  site: 'https://martin-michalek.github.io',
+  base,
+  trailingSlash: 'ignore',
+  integrations: [prefixLinks],
+  vite: { plugins: [tailwindcss()] },
+});

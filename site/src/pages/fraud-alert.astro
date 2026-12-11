@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+const body = `<p>CENTROVEA™ is committed to protecting the integrity of its communications and protecting its stakeholders from fraud. We wish to alert the public that certain individuals and entities, in several countries, are falsely claiming to represent CENTROVEA™. They have used emails, social media and phone calls, and their approaches can be sophisticated and difficult to recognise at once.</p>
+<h2>Nature of the Fraudulent Activities</h2>
+<p>The fraudsters may impersonate CENTROVEA™ employees, executives or people closely associated with the leadership team. Common fraudulent requests include:</p>
+<ul><li>registration for membership of, or collaboration with, CENTROVEA™ from an email address that is not an official corporate address (@centrovea.com)</li><li>provision of bank details, deposits or cash advances without previously agreed written contractual terms</li><li>disclosure of sensitive personal information, such as identity documents or passport details</li><li>offers of investment opportunities, requests for donations, or requests for funds through informal channels such as social media or telephone</li><li>payment of administrative fees in connection with grants, lotteries, prizes or conference registrations</li><li>payment of membership fees as a precondition for grant evaluations or other engagements</li></ul>
+<p>Fraudsters have also registered domain names that resemble the official CENTROVEA™ domain, to make recipients believe they are dealing with a legitimate address. Examples include:</p>
+<ul><li>centroveainc.net</li><li>centroveainc.com</li><li>centroveainc.info</li><li>centroveagroup.net</li><li>centrovea-group.com</li><li>centroveallp.com</li><li>centroveaorg.com</li><li>centroveapay.net</li><li>centroveapay.com</li></ul>
+<h3>Official Position of CENTROVEA™</h3><p>CENTROVEA™ and its official representatives will never:</p>
+<ul><li>request monetary deposits, cash advances or private information such as personal identity documents or passports from partners or collaborators without a prior written and mutual agreement</li><li>request donations, propose investment opportunities or ask for funds through informal channels</li><li>charge administrative fees for the allocation of a grant or similar activities</li><li>run internet lotteries, offer prizes by email, or charge fees for venues or conference registrations</li></ul>
+<h2>Precautions</h2>
+<p>CENTROVEA™ takes reasonable measures to protect personal information, but no transmission of data can be guaranteed to be completely secure. Please take particular care with confidential or personal details and with payment requests. When corresponding with CENTROVEA™, we strongly advise you to:</p>
+<ul><li>check that the sender's address comes from the genuine corporate domain (@centrovea.com) and no other</li><li>compare any matter numbers or references with identifiers you already know or have verified</li><li>check invoice calculations carefully, as fraudulent invoices often contain errors</li><li>check that logos and branding are consistent across communications</li><li>verify bank details and treat any sudden change with caution, as legitimate changes are always communicated formally</li><li>watch for changes in the style or tone of emails, which can indicate fraud</li></ul>
+<p>The CENTROVEA™ security team is working to identify and stop these activities. However, it is not possible to prevent them completely.</p>
+<h2>Reporting Suspicious Activities</h2>
+<p>If you receive a communication that appears to come from CENTROVEA™ or its representatives and asks for payment, personal or financial information, or if any communication seems doubtful, please report it immediately. You can report it to your contact at CENTROVEA™, to email-abuse(at)centrovea.com, or through the <a href="/dialogue/">Dialogue form</a>.</p>
+<p>If something looks wrong, do not make any payment and do not reply to the message.</p>
+<p>Please stay vigilant. Your awareness and prompt reporting are essential in preventing these fraudulent acts.</p>`;
+---
+<Base title="Fraud Alert">
+  <PageHero title="Fraud Alert" compact />
+  <section class="py-20 sm:py-28">
+    <div class="wrap"><div class="prose-c" data-reveal set:html={body} /></div>
+  </section>
+</Base>

@@ -1,0 +1,130 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { DIALOGUE } from '../data/nav';
+
+const board = [
+  ['KF', 'Kristian Fodor', 'Operating performance and cost · governance and transaction readiness · technical infrastructure and asset governance · company building and organisation',
+    ['Kristian’s competence areas are operating performance and cost, governance and transaction readiness, technical infrastructure and asset governance, and company building and organisation. He has particular depth in hospital networks, technical facility management and regulated financial services. He has more than 20 years of professional experience and is especially interested in how applied AI changes operating models.']],
+  ['JT', 'Jakub Trstensky', 'Software engineering and technical systems',
+    ['Jakub’s competence areas are software engineering and technical systems: web applications and DevOps; monitoring and control systems for transport and logistics infrastructure; security camera systems; e-commerce and digital-publishing platforms; applied AI.', 'He has project experience across Europe, including large-scale systems in the insurance industry and in public-sector healthcare.']],
+  ['PK', 'Peter Karpaty', 'EU funds and fundraising · regional policy · smart mobility · research and development · digital transformation',
+    ['Peter’s competence areas are EU funds and fundraising, regional policy, smart mobility, research and development, and digital transformation. He has more than 20 years of experience in large-scale project management across the public, private, academic and non-profit sectors in Central and Eastern Europe, and has initiated and managed investment and non-investment projects worth more than EUR 110 million. He builds partnerships and strategic alliances across countries and institutional cultures.', 'Peter holds a master’s degree in Geography from Comenius University in Bratislava. He also studied at Humboldt-Universität zu Berlin and at Paris-Lodron-Universität Salzburg.']],
+  ['RF', 'Radovan Filo', 'Metrology and calibration · quality management systems · environmental safety · information security',
+    ['Radovan’s competence areas are metrology and calibration, quality management systems, environmental safety and information security. He has more than 20 years of experience in leadership and technical roles in the public and private sectors. He has managed calibration laboratories, implemented and maintained ISO-compliant quality management systems, and conducted internal audits. His calibration expertise covers instruments for the technology sector, meteorological instrumentation and air-pollution analysis.', 'Radovan holds a PhD in Metrology and a master’s degree in Technology and Mechanisation of Production Processes and Services, both from the Slovak University of Agriculture in Nitra.']],
+  ['LK', 'Lucia Kapinova', 'Process design and optimisation · quality management and ISO standards · risk assessment · healthcare',
+    ['Lucia’s competence areas are process design and optimisation, quality management and ISO standards, risk assessment, environmental safety and information security, with particular depth in healthcare. In a 20-year career as a process and quality manager, she has led more than 100 process-optimisation projects. In healthcare, she designed the processes for one of Central Europe’s most modern hospitals, contributed to the opening and operational launch of more than 20 hospitals, and to new hospital information systems.', 'Lucia holds a Master in Healthcare Management from Semmelweis University in Budapest, a Master in Health Administration from the Czech Health Academy in Prague, and a degree in Economic Informatics and Information Technology from the University of Economics in Bratislava.']],
+  ['EN', 'Erika Nemcekova', 'Strategic procurement · customer service management · administrative and business efficiency',
+    ['Erika’s competence areas are strategic procurement, customer service management, and administrative and business efficiency in international settings. Her career spans operations management, market-specific procurement strategies, client-centred service delivery and language education. She works in French, German, English, Hungarian and Slovak.', 'Erika holds a master’s degree and a doctorate in French and German Language and Literature from Matej Bel University in Banská Bystrica, and completed advanced studies in Economics, Marketing and Management at the University of Economics in Bratislava.']],
+  ['LS', 'Lubomira Slavikova', 'Healthcare law · labour law · financial and tax law · HR and healthcare administration',
+    ['Lubomira’s competence areas are healthcare law, labour law, and financial and tax law, together with HR and healthcare administration. She has held executive positions with legal and HR responsibility in the healthcare sector, including at the national hospital association in Slovakia, at an international private-equity-backed hospital group in Central Europe, and at University Hospital Bratislava. She built her expertise in financial and tax law at the Ministry of Finance of the Slovak Republic.', 'Lubomira holds a Master of Law from Comenius University in Bratislava, a doctorate in law from the University of Trnava, and master’s degrees in health administration and in public health from St. Elizabeth University of Health and Social Work in Bratislava.']],
+  ['JS', 'Jake Slegers', 'Cross-border business and market entry in Central Europe · M&A transactions · institutional leadership',
+    ['Jake’s competence areas are cross-border business and market entry in Central Europe, M&A transactions, and institutional leadership. For 18 years he was Executive Director of the American Chamber of Commerce in Slovakia, responsible for every part of the Chamber’s operations. He is active in M&A transactions and serves as an International Election Observer for the OSCE. He is originally from Minnesota, USA.', 'Jake holds a Bachelor’s degree in Communication and International Relations from Augsburg University in Minneapolis.']],
+];
+---
+<Base title="Who We Are">
+  <PageHero title="Who We Are" eyebrow="The firm"
+    lead="CENTROVEA™ is a B2B platform for operating mandates and engineering services: the contractual vehicle through which both services are structured, deployed and invoiced." />
+
+  <section class="py-24 sm:py-32">
+    <div class="wrap grid gap-14 lg:grid-cols-[1.1fr_1fr]">
+      <p class="font-serif text-[2rem] leading-snug sm:text-[2.6rem]" data-reveal>The firm was founded on a single structural premise. Most value is lost in the gap between strategic intent and operational outcome, and closing that gap requires <em class="text-brand">contractual accountability.</em></p>
+      <div class="space-y-5 text-ink/75">
+        <p data-reveal>CENTROVEA™ carries contractual accountability for defined outcomes, either directly for owners, boards, investors and technology clients, or as named senior capacity within partner organisations, under their name and with client protection. These partners are management, interim and advisory firms, facility and technical services providers, and software companies.</p>
+        <p data-reveal>CENTROVEA™ works inside the organisations it serves, under explicitly defined mandate authority. It remains in place until the operation is stable, transferable and ready for a successor. It does not compete with its partners for their clients.</p>
+        <p data-reveal>All mandates are governed by non-disclosure agreements that remain in force after a mandate closes. Client identities, statutory appointments and confirmatory documents are disclosed selectively, and only once mutual interest has been established.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-mist py-24 sm:py-32">
+    <div class="wrap">
+      <p class="eyebrow text-brand" data-reveal>Our operating model</p>
+      <div class="mt-10 grid gap-5 lg:grid-cols-3">
+        {[
+          ['Platform Rationale', 'CENTROVEA™ operates as an execution platform. Within defined mandates, it takes direct responsibility at shareholder, board and executive level, under clearly defined authority structures, bringing governance, operations and capital discipline together in one operating system.'],
+          ['Positioning', 'A governance-aligned execution vehicle for investors, boards, strategic owners and partner organisations, and for technology clients that need engineering capacity.'],
+          ['Execution Model', 'Mandates extend across four successive phases: stabilisation, institutionalisation, scaling and transition. Execution remains embedded until operating structures are stable, transferable and able to sustain performance independently.'],
+        ].map(([t, d]) => <div class="rounded-[2rem] bg-white p-8" data-reveal><h3 class="text-[1.8rem]">{t}</h3><p class="mt-4 text-ink/70">{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 sm:py-32">
+    <div class="wrap">
+      <p class="eyebrow text-brand" data-reveal>Our values</p>
+      <div class="mt-10 grid gap-px overflow-hidden rounded-[2rem] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        {[['Execution accountability', 'Measured by the result, not by the hours.'], ['Decision clarity', 'Who decides what is agreed before work begins.'], ['Operational discipline', 'Plans, reports and handovers follow the same standard every time.'], ['Measurable outcomes', 'Every mandate and engagement has objectives that can be verified.']].map(([t, d], i) => (
+          <div class="group bg-white p-8 transition hover:bg-night hover:text-white" data-reveal>
+            <span class="font-mono text-[12px] text-sky">0{i + 1}</span>
+            <h3 class="mt-8 text-[1.7rem] leading-tight">{t}</h3>
+            <p class="mt-3 text-ink/65 group-hover:text-white/70">{d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="leadership" class="noise relative scroll-mt-24 overflow-hidden bg-night py-24 text-white sm:py-32">
+    <div class="grid-lines absolute inset-0"></div>
+    <div class="wrap relative">
+      <p class="eyebrow text-sky" data-reveal>Executive leadership</p>
+      <div class="mt-10 grid gap-5 lg:grid-cols-2">
+        <article class="glass rounded-[2rem] p-8 sm:p-10" data-reveal>
+          <div class="flex items-center gap-5"><span class="grid size-20 place-items-center rounded-full bg-gradient-to-br from-sky to-brand font-serif text-3xl">JT</span><div><h3 class="text-[2rem]">Jakub Trstensky</h3><p class="text-[13px] text-sky-soft">Managing Partner, Head of Engineering · Software Engineering</p></div></div>
+          <div class="mt-6 space-y-4 text-white/75">
+            <p>Jakub Trstensky leads the CENTROVEA™ software engineering practice. He builds software for industrial and infrastructure clients and for digital-product businesses. His projects range from monitoring and control systems for transport infrastructure to the redesign of platforms for publishers that sell on international marketplaces.</p>
+            <p>His competence areas are web applications and DevOps, monitoring and control systems for transport and logistics infrastructure, security camera systems, e-commerce and digital-publishing platforms, and applied AI. His project experience across Europe includes large-scale systems in the insurance industry and in public-sector healthcare.</p>
+            <p>Jakub graduated in Applied Informatics from the Slovak University of Technology in Bratislava, where he specialised in artificial intelligence and its applications.</p>
+          </div>
+        </article>
+        <article class="glass rounded-[2rem] p-8 sm:p-10" data-reveal>
+          <div class="flex items-center gap-5"><span class="grid size-20 place-items-center rounded-full bg-gradient-to-br from-brand to-brand-deep font-serif text-3xl">KF</span><div><h3 class="text-[2rem]">Kristian Fodor</h3><p class="text-[13px] text-sky-soft">Founder & Managing Partner · Management Services</p></div></div>
+          <div class="mt-6 space-y-4 text-white/75">
+            <p>Kristian Fodor founded CENTROVEA™ in 2008 and has more than 20 years of professional experience. His competence areas are operating performance and cost; governance and transaction readiness; technical infrastructure and asset governance; company building and organisation.</p>
+            <p>He has particular depth in hospital and healthcare facility networks, technical facility management and regulated financial services. He is especially interested in how applied AI changes operating models.</p>
+            <p>Kristian works in several languages. His professional interests include robotics, machine learning, virtual reality and generative artificial intelligence. Beyond his professional work, he has a strong interest in evolutionary biology, environmental conservation and history.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 sm:py-32">
+    <div class="wrap grid gap-5 lg:grid-cols-2">
+      <div class="rounded-[2rem] bg-gradient-to-br from-sky to-brand p-8 text-white sm:p-12" data-reveal>
+        <p class="eyebrow text-white/75">The Engineering Delivery Base</p>
+        <h2 class="mt-5 text-[2.4rem] leading-tight">Senior engineers, led by people who have run delivery.</h2>
+        <p class="mt-5 text-white/85">Our engineering team in Bratislava is small and senior by design. Every engineer has more than ten years of professional experience. We work in your time zone (CET), on company-managed encrypted devices and under strict non-disclosure agreements, with access only to the systems that your project requires.</p>
+        <ul class="mt-6 flex flex-wrap gap-2">{['Same Time Zone (CET)', 'EU Company, GDPR by Default', 'On Site in DACH When Needed'].map((t) => <li class="tag border-white/30">{t}</li>)}</ul>
+      </div>
+      <div class="rounded-[2rem] border border-line p-8 sm:p-12" data-reveal>
+        <p class="eyebrow text-brand">The Management Delivery Base</p>
+        <h2 class="mt-5 text-[2.4rem] leading-tight">Senior operators, led by people who have carried executive responsibility.</h2>
+        <p class="mt-5 text-ink/70">Every mandate is led by a CENTROVEA™ partner who has held executive responsibility in a comparable organisation. Where a mandate calls for specialist expertise, members of the Competence & Expertise Board join the team: healthcare, labour and tax law, quality management and ISO standards, process design, metrology, strategic procurement, EU funding, and cross-border business and M&A.</p>
+        <ul class="mt-6 flex flex-wrap gap-2">{['Board and Executive Level', 'Contractual Accountability for Outcomes', 'On Site in Central Europe'].map((t) => <li class="tag border-line">{t}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-mist py-24 sm:py-32">
+    <div class="wrap">
+      <p class="eyebrow text-brand" data-reveal>Competence &amp; Expertise Board</p>
+      <h2 class="h-section mt-5 max-w-3xl" data-reveal>Specialist knowledge, brought in where a client's situation requires it.</h2>
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {board.map(([ini, n, areas, bio]) => (
+          <details class="group rounded-[1.75rem] bg-white p-6 transition open:shadow-xl sm:open:col-span-2" data-reveal>
+            <summary class="cursor-pointer list-none">
+              <span class="grid size-14 place-items-center rounded-full bg-gradient-to-br from-sky/20 to-brand/20 font-serif text-xl text-brand transition group-hover:from-sky group-hover:to-brand group-hover:text-white">{ini}</span>
+              <h3 class="mt-5 text-[1.6rem]">{n}</h3>
+              <p class="mt-2 text-[14px] text-ink/60">{areas}</p>
+              <span class="mt-4 inline-block text-[13px] font-semibold text-brand group-open:hidden">Full profile +</span>
+            </summary>
+            <div class="mt-4 space-y-3 border-t border-line pt-4 text-[15px] text-ink/75">{(bio as string[]).map((b) => <p>{b}</p>)}</div>
+          </details>
+        ))}
+      </div>
+      <p class="mt-8 text-[15px] text-ink/55" data-reveal>Further members will be added in the same format once their profiles and consent have been received: <span class="gap">Martin [surname], Martin [surname], Pavol [surname], Marek [surname], Andreas [surname] and Branislav [surname]</span>. No personal contact details are published. All enquiries go through the <a class="text-brand underline" href={DIALOGUE}>Dialogue form</a>.</p>
+    </div>
+  </section>
+</Base>

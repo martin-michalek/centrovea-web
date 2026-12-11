@@ -1,0 +1,225 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroScene from '../components/HeroScene.astro';
+import ProductCard from '../components/ProductCard.astro';
+import Principles from '../components/Principles.astro';
+import CTA from '../components/CTA.astro';
+import { products } from '../data/products';
+import { ENG, MGMT, DIALOGUE } from '../data/nav';
+
+const facts = ['Established in 2008', 'Engineering clients in Germany and the Nordic countries', 'Executive mandates in Central Europe', 'Delivery base in Bratislava, CET', 'Profiles within 48 hours', 'Start within 10 working days'];
+const steps = ['Capacity call', 'Profiles within 48 hours', 'Written scope', 'Start within 10 working days', 'Delivery in the client’s rhythm', 'Handover'];
+const mandates = [
+  ['Operating Performance & Cost', 'P&L, contract economics and working capital under one steering logic', '6–18 months', 'performance-cost'],
+  ['Governance & Transaction Readiness', 'Decision integrity before capital and ownership decisions', '4 weeks – 18 months', 'governance-transactions'],
+  ['Technical Infrastructure & Asset Governance', 'Owner-side control of assets, obligations and service contracts', '6–12 months', 'asset-governance'],
+  ['Company Building & Organisation', 'From concept to a licensed platform, and the organisation that carries it', '6–18 months', 'company-building'],
+];
+const arrow = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+---
+<Base title="Home">
+  <!-- HERO -->
+  <section class="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-night text-white">
+    <HeroScene />
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-night via-night/70 to-transparent lg:via-night/40"></div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-night to-transparent"></div>
+
+    <div class="wrap relative flex flex-1 flex-col justify-center pt-32 pb-12">
+      <p class="eyebrow text-sky" data-reveal>Software Engineering · Management Services</p>
+      <h1 class="h-display mt-6 max-w-4xl" data-split="0.2">Accountability for <em class="text-sky-soft">operating outcomes.</em></h1>
+      <p class="lead mt-7 max-w-xl text-white/75" data-reveal>Senior engineers who own a defined scope and hand it over clean. Operators who take executive responsibility for the result. One firm, two clearly separated services.</p>
+
+      <div class="mt-12 grid max-w-4xl gap-4 md:grid-cols-[1.35fr_1fr]">
+        <a href={ENG} data-reveal class="tilt glass group relative overflow-hidden rounded-[1.75rem] p-7">
+          <span class="glare"></span>
+          <div class="pop flex items-center justify-between">
+            <span class="tag border-sky/50 bg-sky/15 text-sky-soft">Software Engineering Services</span>
+            <span class="text-white/60 transition group-hover:translate-x-1 group-hover:text-white" set:html={arrow} />
+          </div>
+          <p class="pop mt-5 font-serif text-[1.9rem] leading-tight">Senior engineering capacity, delivered as a managed capability.</p>
+          <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-white/65">
+            <span><b class="text-white">10+</b> years per engineer</span><span><b class="text-white">48 h</b> to profiles</span><span><b class="text-white">10 days</b> to start</span>
+          </div>
+        </a>
+        <a href={MGMT} data-reveal class="tilt glass group relative overflow-hidden rounded-[1.75rem] p-7">
+          <span class="glare"></span>
+          <div class="pop flex items-center justify-between">
+            <span class="tag border-white/25 bg-brand/40 text-white">Management Services</span>
+            <span class="text-white/60 transition group-hover:translate-x-1 group-hover:text-white" set:html={arrow} />
+          </div>
+          <p class="pop mt-5 font-serif text-[1.6rem] leading-tight">Owner-aligned mandates under contracted executive authority.</p>
+          <p class="mt-6 text-[13px] text-white/65">Healthcare networks · technical facility management · regulated infrastructure</p>
+        </a>
+      </div>
+    </div>
+
+    <div class="relative border-t border-white/10 py-5 text-[13px] uppercase tracking-[.2em] text-white/45">
+      <div class="marquee">
+        {[...facts, ...facts].map((f) => <span class="flex items-center gap-4 whitespace-nowrap"><span class="size-1.5 rounded-full bg-sky"></span>{f}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ENGINEERING SPOTLIGHT -->
+  <section class="relative py-28 sm:py-36">
+    <div class="wrap">
+      <div class="grid items-end gap-10 lg:grid-cols-[1.25fr_1fr]">
+        <div>
+          <p class="eyebrow text-sky" data-reveal>Software Engineering Services</p>
+          <h2 class="h-section mt-5" data-reveal>Release dates do not move. <span class="text-ink/35">Your capacity should.</span></h2>
+        </div>
+        <p class="lead text-ink/70" data-reveal>Hiring a senior engineer in Zurich, Munich, Vienna or Dublin takes four to six months. Freelancers come and go. Large outsourcing firms assign whoever is available. CENTROVEA™ is not a staffing agency: our clients contract a result, not a list of people.</p>
+      </div>
+
+      <div class="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-[2rem] border border-line bg-line lg:grid-cols-4">
+        <div class="bg-white p-7 sm:p-9" data-reveal><div class="font-serif text-[3.6rem] leading-none sm:text-[4.6rem]"><span data-count="10">10</span><span class="text-sky">+</span></div><p class="mt-3 text-[14px] text-ink/60">years of experience per engineer</p></div>
+        <div class="bg-white p-7 sm:p-9" data-reveal><div class="font-serif text-[3.6rem] leading-none sm:text-[4.6rem]"><span data-count="48">48</span><span class="text-sky"> h</span></div><p class="mt-3 text-[14px] text-ink/60">to matching anonymised profiles</p></div>
+        <div class="bg-white p-7 sm:p-9" data-reveal><div class="font-serif text-[3.6rem] leading-none sm:text-[4.6rem]"><span data-count="10">10</span><span class="text-sky"> d</span></div><p class="mt-3 text-[14px] text-ink/60">to start, in working days</p></div>
+        <div class="bg-white p-7 sm:p-9" data-reveal><div class="font-serif text-[3.6rem] leading-none sm:text-[4.6rem]">CET</div><p class="mt-3 text-[14px] text-ink/60">same time zone as Vienna, Munich and Zurich</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="noise relative overflow-hidden bg-night py-28 text-white sm:py-36">
+    <div class="grid-lines absolute inset-0"></div>
+    <div class="orb orb-sky -left-40 top-20 size-[520px] opacity-30" data-parallax="0.3"></div>
+    <div class="wrap relative">
+      <div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+        <div>
+          <p class="eyebrow text-sky" data-reveal>Three engineering products</p>
+          <h2 class="h-section mt-5 max-w-3xl" data-reveal>Pick the shape of help your roadmap needs.</h2>
+        </div>
+        <a href={ENG} class="btn btn-ghost self-start text-white lg:self-auto" data-reveal>All engineering services <Fragment set:html={arrow} /></a>
+      </div>
+      <div class="mt-16 grid gap-5 lg:grid-cols-3">
+        {products.map((p, i) => <ProductCard p={p} i={i} dark />)}
+      </div>
+
+      <div class="mt-5 grid gap-8 overflow-hidden rounded-[2rem] bg-gradient-to-r from-sky to-brand p-8 sm:p-12 lg:grid-cols-[1fr_auto] lg:items-center" data-reveal="scale">
+        <div>
+          <p class="eyebrow text-white/75">Entry point · The Pilot Pod</p>
+          <p class="mt-4 max-w-2xl font-serif text-[2rem] leading-tight sm:text-[2.5rem]">Four weeks of productive work on your own backlog. Two senior engineers and a CENTROVEA™ lead.</p>
+          <p class="mt-4 text-white/80">Scope and price agreed in writing in advance. End it with five working days' notice, and keep all work results.</p>
+        </div>
+        <a href={`${DIALOGUE}?interest=engineering`} class="btn btn-white">Book a capacity call <Fragment set:html={arrow} /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="py-28 sm:py-32">
+    <div class="wrap">
+      <p class="eyebrow text-sky" data-reveal>From first call to handover</p>
+      <h2 class="h-section mt-5 max-w-3xl" data-reveal>Productive from the second week. Gone when you no longer need us.</h2>
+      <ol class="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+        {steps.map((s, i) => (
+          <li class="group relative rounded-3xl border border-line p-6 transition duration-500 hover:-translate-y-1 hover:border-sky/40 hover:shadow-xl hover:shadow-sky/10" data-reveal>
+            <span class="font-mono text-[12px] text-sky">STEP 0{i + 1}</span>
+            <p class="mt-6 font-serif text-[1.45rem] leading-tight">{s}</p>
+            <span class="absolute inset-x-6 bottom-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-sky to-brand transition duration-500 group-hover:scale-x-100"></span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- MANAGEMENT -->
+  <section class="relative overflow-hidden bg-gradient-to-b from-[#eef4fa] to-white py-28 sm:py-36">
+    <div class="orb orb-brand -right-40 -top-20 size-[520px] opacity-25 mix-blend-multiply" data-parallax="-0.2"></div>
+    <div class="wrap relative grid gap-16 lg:grid-cols-[0.95fr_1.05fr]">
+      <div class="lg:sticky lg:top-32 lg:self-start">
+        <p class="eyebrow text-brand" data-reveal>Management Services</p>
+        <h2 class="h-section mt-5" data-reveal>When a result cannot wait for a new hire or another report.</h2>
+        <p class="lead mt-7 text-ink/70" data-reveal>A cost base growing faster than revenue. An acquisition to integrate while hospitals keep treating patients. Open audit findings. A new company that must be operational by a fixed date. In these situations, CENTROVEA™ takes the responsibility itself.</p>
+        <div class="mt-10 flex flex-wrap gap-3" data-reveal>
+          <a href={MGMT} class="btn btn-mgmt">Explore Management Services <Fragment set:html={arrow} /></a>
+          <a href={`${DIALOGUE}?interest=management`} class="btn btn-ghost text-brand">Confidential conversation</a>
+        </div>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {mandates.map(([t, d, dur, id], i) => (
+          <a href={`${MGMT}#${id}`} class="tilt group relative flex min-h-[270px] flex-col rounded-[1.75rem] border border-line bg-white p-7" data-reveal>
+            <span class="glare"></span>
+            <span class="pop grid size-12 place-items-center rounded-2xl bg-brand/10 font-serif text-xl text-brand transition group-hover:bg-brand group-hover:text-white">{['I', 'II', 'III', 'IV'][i]}</span>
+            <h3 class="pop mt-6 text-[1.55rem] leading-tight">{t}</h3>
+            <p class="mt-3 text-[15px] text-ink/65">{d}</p>
+            <p class="mt-auto pt-6 text-[12px] font-semibold uppercase tracking-[.14em] text-brand">Typical duration · {dur}</p>
+          </a>
+        ))}
+        <div class="rounded-[1.75rem] bg-brand p-7 text-white sm:col-span-2" data-reveal>
+          <p class="eyebrow text-white/70">Entry · The Operating Diagnostic</p>
+          <p class="mt-3 font-serif text-[1.7rem] leading-tight">Three to six weeks, a fixed fee, and the three to five decisions that will determine the outcome. You keep the report whether or not a mandate follows.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Principles />
+
+  <!-- BRATISLAVA / CET -->
+  <section class="py-28 sm:py-36">
+    <div class="wrap grid items-center gap-14 lg:grid-cols-2">
+      <div>
+        <p class="eyebrow text-sky" data-reveal>Delivered from Bratislava</p>
+        <h2 class="h-section mt-5" data-reveal>Your stand-up. Your time zone. No overnight handovers.</h2>
+        <p class="lead mt-7 text-ink/70" data-reveal>Our engineers work from Bratislava, in the same time zone as Vienna, Munich and Zurich, and one hour ahead of London and Dublin. Workshops and critical phases take place on site in the DACH region when required.</p>
+        <ul class="mt-8 flex flex-wrap gap-2" data-reveal>
+          {['Same Time Zone (CET)', 'EU Company, GDPR by Default', 'On Site in DACH When Needed'].map((t) => <li class="tag border-line px-4 py-2 text-[13px]">{t}</li>)}
+        </ul>
+      </div>
+      <div class="grid grid-cols-2 gap-4" id="clocks">
+        {[['Bratislava', 'Europe/Bratislava'], ['Vienna', 'Europe/Vienna'], ['Munich', 'Europe/Berlin'], ['Zurich', 'Europe/Zurich'], ['London', 'Europe/London'], ['Dublin', 'Europe/Dublin']].map(([c, tz], i) => (
+          <div class:list={['rounded-3xl p-6', i === 0 ? 'bg-night text-white' : 'border border-line']} data-reveal>
+            <p class:list={['text-[13px]', i === 0 ? 'text-sky' : 'text-ink/50']}>{c}{i === 0 && ' · delivery base'}</p>
+            <p class="mt-2 font-serif text-[2.6rem] leading-none tabular-nums" data-tz={tz}>--:--</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP -->
+  <section class="bg-mist py-28 sm:py-32">
+    <div class="wrap">
+      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div>
+          <p class="eyebrow text-brand" data-reveal>Who we are</p>
+          <h2 class="h-section mt-5 max-w-3xl" data-reveal>Most value is lost between strategic intent and operational outcome.</h2>
+        </div>
+        <a href="/who-we-are/" class="btn btn-ghost self-start" data-reveal>Meet the firm <Fragment set:html={arrow} /></a>
+      </div>
+      <div class="mt-14 grid gap-5 md:grid-cols-2">
+        {[
+          ['JT', 'Jakub Trstensky', 'Managing Partner, Head of Engineering', 'Leads the software engineering practice. Builds software for industrial and infrastructure clients and digital-product businesses, from monitoring and control systems for transport infrastructure to platform redesigns for publishers.', 'from-sky to-brand'],
+          ['KF', 'Kristian Fodor', 'Founder & Managing Partner', 'Founded CENTROVEA™ in 2008, more than 20 years of experience. Operating performance, governance and transaction readiness, technical infrastructure, and company building.', 'from-brand to-night'],
+        ].map(([ini, n, r, d, g]) => (
+          <div class="tilt relative flex gap-6 rounded-[2rem] bg-white p-7 sm:p-9" data-reveal>
+            <span class="glare"></span>
+            <span class:list={['pop grid size-20 shrink-0 place-items-center rounded-full bg-gradient-to-br font-serif text-3xl text-white', g]}>{ini}</span>
+            <div>
+              <h3 class="text-[1.9rem]">{n}</h3>
+              <p class="text-[13px] font-semibold uppercase tracking-[.12em] text-ink/50">{r}</p>
+              <p class="mt-4 text-ink/70">{d}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA stream="eng" />
+</Base>
+
+<script>
+  let timer: ReturnType<typeof setInterval> | undefined;
+  function clocks() {
+    clearInterval(timer);
+    const els = document.querySelectorAll<HTMLElement>('[data-tz]');
+    if (!els.length) return;
+    const tick = () => els.forEach((el) => (el.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: el.dataset.tz }).format(new Date())));
+    tick();
+    timer = setInterval(tick, 15000);
+  }
+  document.addEventListener('astro:page-load', clocks);
+</script>
