@@ -1,0 +1,158 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Drawing from '../../components/Drawing.astro';
+import countries from '../../data/countries.json';
+import { FORM_ENDPOINT } from '../../config';
+import { page } from '../../lib/content';
+const p = await page('dialogue');
+const intro = p.html.replace(/<[^>]+>/g, '').trim();
+const field = 'w-full min-h-12 rounded-2xl border border-[#8a93a0] bg-page px-4 py-3 text-[16px] text-ink outline-none transition focus:border-sky focus:ring-4 focus:ring-sky/20 aria-invalid:border-2 aria-invalid:border-ink';
+const label = 'mb-1.5 block text-[15px] font-semibold text-ink';
+const interests = [
+  ['management', 'CENTROVEA™ Core · Management Services'],
+  ['engineering', 'CENTROVEA™ Code · Software Engineering Services'],
+  ['careers', 'Careers'],
+];
+const cities = [['vienna', 'Vienna / Austria'], ['bratislava', 'Bratislava / Slovakia'], ['munich', 'Munich / Germany'], ['zurich', 'Zurich / Switzerland']];
+---
+<Base {...p}>
+  <PageHero title={p.title} lead={intro}>
+    <ul aria-label="Cities" class="mt-12 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      {cities.map(([name, city]) => <li class="glass rounded-3xl p-5" data-reveal><p class="text-[15px] font-semibold text-ink">{city}</p><Drawing name={name} class="mt-3 h-auto w-full text-accent" /></li>)}
+    </ul>
+  </PageHero>
+
+  <section class="py-20 sm:py-28">
+    <div class="wrap grid gap-14 lg:grid-cols-[1.7fr_1fr]">
+      <form id="dialogue-form" class="space-y-11" method="post" action={FORM_ENDPOINT || undefined} novalidate>
+        <fieldset aria-describedby="interest-error">
+          <legend class="mb-5 font-display text-[1.7rem] font-bold text-ink">I am interested in *</legend>
+          <div class="grid gap-3 sm:grid-cols-3">
+            {interests.map(([v, l]) => (
+              <label class="flex min-h-14 cursor-pointer items-start gap-3 rounded-2xl border border-[#8a93a0] p-4 font-semibold text-ink transition has-checked:border-brand has-checked:bg-sky/10 has-focus-visible:ring-3 has-focus-visible:ring-brand/40">
+                <input type="checkbox" name="interest" value={v} class="mt-0.5 size-5 shrink-0 accent-brand" />{l}
+              </label>
+            ))}
+          </div>
+          <p id="interest-error" class="error" hidden>Please select at least one area of interest.</p>
+        </fieldset>
+
+        <fieldset data-for="management" hidden class="rounded-3xl bg-mist p-6">
+          <legend class="sr-only">Management Services</legend>
+          <label class={label} for="situation">Your situation</label>
+          <select id="situation" name="situation" class={field}><option value="">Please select</option><option>Cost and performance</option><option>Transaction or integration</option><option>Assets and service contracts</option><option>New company</option><option>Other</option></select>
+        </fieldset>
+        <fieldset data-for="engineering" hidden class="rounded-3xl bg-mist p-6">
+          <legend class="sr-only">Software Engineering Services</legend>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div><label class={label} for="tech">Technologies involved</label><input id="tech" name="tech" class={field} /></div>
+            <div><label class={label} for="start">Desired start</label><select id="start" name="start" class={field}><option value="">Please select</option><option>Within one month</option><option>In one to three months</option><option>Later</option></select></div>
+          </div>
+        </fieldset>
+        <fieldset data-for="careers" hidden class="rounded-3xl bg-mist p-6">
+          <legend class="sr-only">Careers</legend>
+          <label class={label} for="field">Your field</label>
+          <select id="field" name="field" class={field}><option value="">Please select</option><option>Operating executive or specialist</option><option>Software engineer</option></select>
+        </fieldset>
+
+        <fieldset class="space-y-5">
+          <legend class="mb-5 font-display text-[1.7rem] font-bold text-ink">Your details</legend>
+          <div class="grid gap-5 sm:grid-cols-[130px_1fr_1fr]">
+            <div><label class={label} for="title">Title</label><select id="title" name="title" class={field}><option></option><option>Ms</option><option>Mr</option><option>Mx</option></select></div>
+            <div><label class={label} for="fn">First Name *</label><input id="fn" name="first" required autocomplete="given-name" class={field} /></div>
+            <div><label class={label} for="ln">Last Name *</label><input id="ln" name="last" required autocomplete="family-name" class={field} /></div>
+          </div>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div><label class={label} for="at">Academic Title</label><input id="at" name="academic" class={field} /></div>
+            <div><label class={label} for="co">Company Name *</label><input id="co" name="company" required autocomplete="organization" class={field} /></div>
+            <div><label class={label} for="em">Email Contact *</label><input id="em" name="email" type="email" required autocomplete="email" class={field} data-error="Please enter a valid email address." /></div>
+            <div><label class={label} for="tel">Telephone *</label><input id="tel" name="tel" type="tel" required pattern="\+[0-9 ]{7,}" placeholder="+44 444 444 444" autocomplete="tel" class={field} data-error="Please enter the number with its country code, for example +44 444 444 444." /></div>
+            <div><label class={label} for="a1">Company Address Line 1</label><input id="a1" name="addr1" autocomplete="address-line1" class={field} /></div>
+            <div><label class={label} for="a2">Company Address Line 2</label><input id="a2" name="addr2" autocomplete="address-line2" class={field} /></div>
+            <div><label class={label} for="zip">ZIP Code</label><input id="zip" name="zip" autocomplete="postal-code" class={field} /></div>
+            <div><label class={label} for="city">City *</label><input id="city" name="city" required autocomplete="address-level2" class={field} /></div>
+            <div><label class={label} for="prov">Province / State</label><input id="prov" name="province" autocomplete="address-level1" class={field} /></div>
+            <div><label class={label} for="country">Country *</label><select id="country" name="country" required autocomplete="country-name" class={field}><option value="">Please select</option>{countries.frequent.map((c) => <option>{c}</option>)}<hr />{countries.other.map((c) => <option>{c}</option>)}</select></div>
+          </div>
+          <div><label class={label} for="msg">Message *</label><textarea id="msg" name="message" required rows="6" class={field}></textarea></div>
+          <div aria-hidden="true" class="absolute left-[-9999px]"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+          <div><label class="flex min-h-11 gap-3"><input id="consent" name="consent" type="checkbox" required class="mt-1 size-5 shrink-0 accent-brand" data-error="Please agree to the processing of your details." /> <span>I agree that CENTROVEA™ processes my details to answer this enquiry, as described in the <a class="text-accent underline" href="/privacy-policy/">Privacy Policy</a>.*</span></label></div>
+        </fieldset>
+
+        <div>
+          <button type="submit" class="btn btn-neutral">Request a proposal</button>
+          <p class="mt-4 text-[15px]">Fields marked * are required.</p>
+          <p id="form-status" role="status" class="mt-4 font-semibold text-ink"></p>
+          {!FORM_ENDPOINT && <p id="preview-note" hidden data-draft="true" class="mt-4 font-semibold text-ink">Preview version: this form is not connected yet, so nothing has been sent.</p>}
+        </div>
+      </form>
+
+      <aside class="lg:sticky lg:top-28 lg:self-start">
+        <div class="deep blue rounded-[2rem] p-8 sm:p-9">
+          <address class="leading-relaxed not-italic">CENTROVEA Management Services s.r.o.<br />OC RETRO Building, Nevädzová 6/F<br />821 01 Bratislava<br />Slovak Republic</address>
+          <p class="mt-5">No personal contact details of team members are published. This form is the main way to contact the firm. To report a suspicious message sent in our name, please see the <a class="text-accent underline" href="/fraud-alert/">Fraud Alert</a> page.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style is:global>
+  .error { margin-top: .5rem; font-weight: 600; font-size: 15px; color: #000; }
+  .error::before { content: "!"; display: inline-grid; place-items: center; width: 1.25rem; height: 1.25rem; margin-right: .5rem; border-radius: 50%; background: #000; color: #fff; font-size: 13px; line-height: 1; }
+</style>
+
+<script>
+  type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+  function initForm() {
+    const form = document.getElementById('dialogue-form') as HTMLFormElement | null;
+    if (!form) return;
+    const boxes = [...form.querySelectorAll<HTMLInputElement>('input[name=interest]')];
+    const status = document.getElementById('form-status')!;
+    const sync = () => boxes.forEach((b) => (form.querySelector<HTMLFieldSetElement>(`[data-for="${b.value}"]`)!.hidden = !b.checked));
+    const wanted = new URLSearchParams(location.search).get('interest');
+    boxes.forEach((b) => { b.checked = b.value === wanted; b.addEventListener('change', sync); });
+    sync();
+
+    const check = (f: Field) => {
+      const id = `${f.id}-error`;
+      let msg = document.getElementById(id);
+      if (f.validity.valid) { msg?.remove(); f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); return true; }
+      if (!msg) {
+        msg = Object.assign(document.createElement('p'), { id, className: 'error' });
+        f.closest('div')!.append(msg);
+      }
+      msg.textContent = f.dataset.error ?? 'Please complete this field.';
+      f.setAttribute('aria-invalid', 'true');
+      f.setAttribute('aria-describedby', id);
+      return false;
+    };
+    const required = [...form.querySelectorAll<Field>('[required]')];
+    required.forEach((f) => f.addEventListener('change', () => { if (f.hasAttribute('aria-invalid')) check(f); }));
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const interest = boxes.some((b) => b.checked);
+      document.getElementById('interest-error')!.hidden = interest;
+      const bad = required.filter((f) => !check(f));
+      if (!interest || bad.length) {
+        status.textContent = 'Please complete the marked fields.';
+        (interest ? bad[0] : boxes[0]).focus();
+        return;
+      }
+      status.textContent = '';
+      const endpoint = form.getAttribute('action');
+      if (!endpoint) { document.getElementById('preview-note')!.hidden = false; return; }
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: new FormData(form) });
+        if (!res.ok) throw new Error(String(res.status));
+        const topic = boxes.find((b) => b.checked)!.value;
+        location.href = new URL(`thank-you/?interest=${topic}`, location.origin + location.pathname).href;
+      } catch {
+        status.textContent = 'Your enquiry could not be sent. Please try again in a few minutes.';
+      }
+    });
+  }
+  document.addEventListener('astro:page-load', initForm);
+</script>

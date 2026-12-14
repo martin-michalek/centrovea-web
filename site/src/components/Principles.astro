@@ -1,27 +1,21 @@
 ---
-const items = [
-  ['A written scope.', 'What will be delivered, by when, and how both sides know that it is done.'],
-  ['A named lead.', 'One CENTROVEA™ partner or lead is accountable to the client from the first meeting to the handover.'],
-  ['Agreed authority.', 'What CENTROVEA™ decides, what the client decides, and what requires the client’s approval.'],
-  ['A clear end.', 'The handover is planned from the first day, and CENTROVEA™ leaves when it is no longer needed.'],
-];
+import { page } from '../lib/content';
+const p = await page('principles');
+const [intro, list] = p.html.split(/(?=<ul>)/);
+const items = [...list.matchAll(/<li>\s*<strong>(.*?)<\/strong>(.*?)<\/li>/gs)];
 ---
-<section class="relative overflow-hidden bg-mist py-28">
-  <div class="wrap grid gap-14 lg:grid-cols-[0.9fr_1.1fr]">
+<section id="how-every-engagement-starts" class="relative bg-mist py-20 sm:py-28">
+  <div class="wrap grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
     <div class="lg:sticky lg:top-32 lg:self-start">
-      <p class="eyebrow text-brand" data-reveal>How every engagement starts</p>
-      <h2 class="h-section mt-5" data-reveal>The same four principles apply to every mandate and every engineering engagement.</h2>
+      <h2 data-reveal>{p.title}</h2>
+      <div class="lead mt-6" data-reveal set:html={intro} />
     </div>
     <ol class="relative space-y-5">
-      <span class="absolute left-[52px] sm:left-[60px] top-2 bottom-2 w-px bg-line" aria-hidden="true"></span>
-      <span class="absolute left-[52px] sm:left-[60px] top-2 bottom-2 w-px bg-gradient-to-b from-sky to-brand" data-line aria-hidden="true"></span>
-      {items.map(([t, d], i) => (
-        <li class="relative flex gap-6 rounded-3xl bg-white p-6 shadow-[0_1px_0_rgba(10,22,36,.05)] sm:p-8" data-reveal>
-          <span class="relative z-10 grid size-14 shrink-0 place-items-center rounded-full bg-gradient-to-br from-sky to-brand font-display text-2xl text-white">{i + 1}</span>
-          <div>
-            <h3 class="text-[1.36rem]">{t}</h3>
-            <p class="mt-2 text-ink/70">{d}</p>
-          </div>
+      <li class="absolute top-2 bottom-2 left-[52px] w-px bg-gradient-to-b from-sky to-brand sm:left-[60px]" data-line aria-hidden="true"></li>
+      {items.map(([, title, text], i) => (
+        <li class="relative flex gap-6 rounded-3xl bg-page p-6 shadow-[0_1px_0_rgba(10,22,36,.05)] sm:p-8" data-reveal>
+          <span class="disc relative z-10 !size-14 !text-2xl" aria-hidden="true">{i + 1}</span>
+          <div><h3 set:html={title} /><p class="mt-2" set:html={text} /></div>
         </li>
       ))}
     </ol>

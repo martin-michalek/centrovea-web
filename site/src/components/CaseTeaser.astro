@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ENG, MGMT } from '../lib/content';
+interface Props { entry: CollectionEntry<'cases'> }
+const { entry } = Astro.props;
+const c = entry.data;
+const href = c.line === 'management' ? `${MGMT}#${entry.id}` : `${ENG}references/#${entry.id}`;
+---
+<a href={href} class="card tilt group flex flex-col" data-reveal>
+  <span class="glare"></span>
+  <span class="font-display text-[1.3rem] leading-snug font-bold text-ink" data-draft={c.draftResult ? 'true' : undefined}>{c.result}</span>
+  <span class="mt-4 text-[16px]">{c.title}</span>
+  <span class="mt-auto flex items-center justify-between pt-7 font-semibold text-accent" aria-hidden="true">More <span class="go">→</span></span>
+</a>

@@ -7,7 +7,9 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/check.mjs",
+    "build:production": "PRODUCTION=1 BASE=/ SITE=https://centrovea.com astro build && PRODUCTION=1 node scripts/check.mjs",
+    "check": "node scripts/check.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

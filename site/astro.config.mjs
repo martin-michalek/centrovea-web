@@ -27,7 +27,9 @@ const prefixLinks = {
 };
 
 export default defineConfig({
-  site: 'https://martin-michalek.github.io',
+  // Static hosting cannot send a real 301: the production server needs its own rule for this address.
+  redirects: { '/what-we-do/software-engineering/cases': `${base === '/' ? '' : base}/what-we-do/software-engineering/references/` },
+  site: process.env.SITE ?? 'https://martin-michalek.github.io',
   base,
   trailingSlash: 'ignore',
   integrations: [prefixLinks],

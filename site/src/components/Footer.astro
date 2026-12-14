@@ -1,46 +1,40 @@
 ---
-import { ENG, MGMT, DIALOGUE, engLinks, mgmtLinks, footerLinks, legalLinks } from '../data/nav';
+import { getCollection } from 'astro:content';
+import { flags } from '../config';
+import { ENG, MGMT } from '../lib/content';
+const sectors = await getCollection('sectors', (s) => s.data.visible);
+const cols: [string, [string, string][]][] = [
+  ['What We Do', [['Management Services', MGMT], ['Software Engineering Services', ENG], ['References', `${ENG}references/`], ...sectors.map((s): [string, string] => [s.data.title, `/sectors/${s.id}/`])]],
+  ['Company', [['Who We Are', '/who-we-are/'], ['Our Story', '/our-story/'], ['Sustainability', '/sustainability/'], ['Careers', '/careers/'], ['Allied Resources', '/allied-resources/'], ...(flags.insights ? [['Insights', '/insights/'] as [string, string]] : []), ['Fraud Alert', '/fraud-alert/']]],
+  ['Legal', [['Imprint', '/imprint/'], ['Compliance', '/compliance/'], ['Terms of Use', '/terms-of-use/'], ['Privacy Policy', '/privacy-policy/']]],
+];
+const link = 'inline-flex min-h-11 items-center text-left hover:text-ink hover:underline underline-offset-4';
 ---
-<footer class="relative overflow-hidden bg-night text-white/70">
-  <div class="grid-lines absolute inset-0 opacity-60"></div>
-  <div class="wrap relative pt-20 pb-10">
-    <div class="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
+<footer class="deep text-[15.5px]">
+  <div class="grid-lines absolute inset-0 -z-1"></div>
+  <div class="wrap pt-20 pb-10">
+    <img src="/logo.svg" alt="CENTROVEA" width="172" height="36" class="h-9 w-auto dark:hidden" loading="lazy" />
+    <img src="/logo-black.svg" alt="CENTROVEA" width="172" height="36" class="hidden h-9 w-auto brightness-0 invert dark:block" loading="lazy" />
+    <div class="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      {cols.map(([title, links]) => (
+        <nav aria-label={title}>
+          <p class="eyebrow mb-2">{title}</p>
+          <ul>
+            {links.map(([label, href]) => <li><a class={link} href={href}>{label}</a></li>)}
+            {title === 'Legal' && <li><button type="button" data-cookie-settings class={link}>Cookie Settings</button></li>}
+          </ul>
+        </nav>
+      ))}
       <div>
-        <img src="/logo-black.svg" alt="CENTROVEA" class="h-9 w-auto brightness-0 invert" loading="lazy" />
-        <p class="mt-6 max-w-sm text-[15px]">Senior software engineering capacity and owner-aligned operating mandates. Delivered from Bratislava, in your time zone.</p>
-        <a href={DIALOGUE} class="btn btn-white mt-8">Start a dialogue <span aria-hidden="true">→</span></a>
-      </div>
-      <div>
-        <p class="eyebrow text-sky">Software Engineering</p>
-        <ul class="mt-5 space-y-2.5 text-[15px]">
-          <li><a class="hover:text-white" href={ENG}>Engineering Services</a></li>
-          {engLinks.map((l) => <li><a class="hover:text-white" href={l.href}>{l.label}</a></li>)}
-        </ul>
-      </div>
-      <div>
-        <p class="eyebrow text-sky-soft">Management Services</p>
-        <ul class="mt-5 space-y-2.5 text-[15px]">
-          <li><a class="hover:text-white" href={MGMT}>Management Services</a></li>
-          {mgmtLinks.map((l) => <li><a class="hover:text-white" href={l.href}>{l.label}</a></li>)}
-        </ul>
-      </div>
-      <div>
-        <p class="eyebrow text-white/50">Company</p>
-        <ul class="mt-5 space-y-2.5 text-[15px]">
-          <li><a class="hover:text-white" href="/who-we-are/">Who We Are</a></li>
-          <li><a class="hover:text-white" href="/what-we-do/">What We Do</a></li>
-          {footerLinks.map((l) => <li><a class="hover:text-white" href={l.href}>{l.label}</a></li>)}
-        </ul>
+        <p class="eyebrow mb-2">Dialogue</p>
+        <p class="mt-3" data-draft="true">Delivered from Bratislava, in Central European Time.</p>
+        <a href="/dialogue/" class="btn btn-neutral mt-6">Dialogue</a>
       </div>
     </div>
-
-    <div class="mt-20 select-none overflow-hidden font-display text-[15vw] leading-[0.8] tracking-tight text-white/[0.04] lg:text-[10.8rem]" aria-hidden="true">CENTROVEA</div>
-
-    <div class="mt-8 flex flex-col gap-6 border-t border-white/10 pt-8 text-[13px] lg:flex-row lg:items-center lg:justify-between">
-      <ul class="flex flex-wrap gap-x-6 gap-y-2">
-        {legalLinks.map((l) => <li><a class="hover:text-white" href={l.href}>{l.label}</a></li>)}
-      </ul>
-      <p class="max-w-2xl text-white/45 lg:text-right">CENTROVEA Management Services s.r.o. · Nevädzová 6/F, 821 01 Bratislava, Slovak Republic · Company Registration Number 44249489 · VAT SK2022647275 · © 2026 CENTROVEA™ Management Services</p>
+    <div class="mt-16 font-display text-[15vw] leading-[0.8] text-ink/[0.05] select-none lg:text-[11.4rem]" aria-hidden="true">CENTROVEA</div>
+    <div class="mt-8 border-t border-line pt-7 text-[14px]">
+      <p>CENTROVEA Management Services s.r.o. · OC RETRO Building, Nevädzová 6/F, 821 01 Bratislava, Slovak Republic · Company Registration Number 44249489 · VAT Number SK2022647275</p>
+      <p class="mt-2">© 2026 CENTROVEA™ Management Services. All rights reserved.</p>
     </div>
   </div>
 </footer>

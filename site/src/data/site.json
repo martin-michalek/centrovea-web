@@ -1,0 +1,63 @@
+{
+  "headline": "Accountability for Operating Outcomes",
+  "cardsLine": "The operating core, and the code that runs it.",
+  "services": [
+    {
+      "key": "management",
+      "href": "/what-we-do/management-services/",
+      "name": "CENTROVEA™ Core",
+      "label": "Management Services",
+      "menu": "Core · Management Services",
+      "text": "Core stands for the operating core of an organisation: where its results are decided by governance, cost, contracts, assets and organisation. CENTROVEA™ Core takes responsibility for that core through owner-aligned mandates under contracted executive authority. These cover operating performance and cost, governance and transaction readiness, technical infrastructure and asset governance, and company building and organisation.",
+      "audience": "For owners, boards, investors and partner firms.",
+      "button": "Explore CENTROVEA™ Core →",
+      "hub": "The operating core of the organisation: Operating Diagnostic and four operating mandates",
+      "offers": [
+        { "label": "Operating Diagnostic", "href": "/what-we-do/management-services/#diagnostic" },
+        { "label": "Operating Performance & Cost", "href": "/what-we-do/management-services/performance-cost/" },
+        { "label": "Governance & Transaction Readiness", "href": "/what-we-do/management-services/governance-transactions/" },
+        { "label": "Technical Infrastructure & Asset Governance", "href": "/what-we-do/management-services/asset-governance/" },
+        { "label": "Company Building & Organisation", "href": "/what-we-do/management-services/company-building/" },
+        { "label": "Selected Mandates", "href": "/what-we-do/management-services/#selected-mandates" }
+      ]
+    },
+    {
+      "key": "engineering",
+      "href": "/what-we-do/software-engineering/",
+      "name": "CENTROVEA™ Code",
+      "label": "Software Engineering Services",
+      "menu": "Code · Software Engineering",
+      "text": "Code stands for the software on which products and technical systems run. CENTROVEA™ Code delivers senior engineering capacity as a managed capability: our own senior engineers build, modernise and operate software within a defined scope, under a named CENTROVEA™ lead, and build it for a clean handover.",
+      "audience": "For software companies, technology product companies and operators of technical systems.",
+      "button": "Explore CENTROVEA™ Code →",
+      "hub": "The software its products and systems run on: Pilot Pod, technical analysis and four engineering products",
+      "offers": [
+        { "label": "Pilot Pod and technical analysis", "href": "/what-we-do/software-engineering/#pilot-pod" },
+        { "label": "Delivery Pod", "href": "/what-we-do/software-engineering/delivery-pod/" },
+        { "label": "Modernisation Sprint", "href": "/what-we-do/software-engineering/modernisation-sprint/" },
+        { "label": "Senior Engineer on Demand", "href": "/what-we-do/software-engineering/senior-engineer-on-demand/" },
+        { "label": "Operation and Support", "href": "/what-we-do/software-engineering/operation-and-support/" },
+        { "label": "References", "href": "/what-we-do/software-engineering/references/" }
+      ]
+    }
+  ],
+  "quote": "Most value is lost in the gap between strategic intent and operational outcome, and closing that gap requires contractual accountability.",
+  "quoteLine": "This premise governs both CENTROVEA™ Core and CENTROVEA™ Code.",
+  "keyFacts": ["Established in 2008", "Executive mandates in Central Europe", "Engineering clients in Germany and the Nordic region", "Delivery base in Bratislava, CET"],
+  "proof": [
+    { "figure": "~20%", "text": "Hospital network: about 80% of service contracts renegotiated, maintenance costs down about 20%", "href": "/what-we-do/management-services/#hospital-network" },
+    { "figure": "~2×", "text": "Insurance operations unit: policy sales up about 20% year on year, unit EBITDA roughly doubled", "href": "/what-we-do/management-services/#insurance-unit" },
+    { "figure": "150×", "text": "Legacy core system rebuilt on a live database: more than 500 hidden defects removed, key views up to 150 times faster", "href": "/what-we-do/software-engineering/references/#railway" },
+    { "figure": "~200 ms", "text": "Public-health platforms: response times cut to about 200 ms, capacity raised to about 1,000 concurrent users", "href": "/what-we-do/software-engineering/references/#public-health" }
+  ],
+  "cta": {
+    "management": "Facing a result that has to be delivered? Describe the situation in confidence. A partner will reply within two working days.",
+    "engineering": "Have a release at risk or a system to modernise? Describe it in a 30-minute call. Matching anonymised profiles follow within 48 hours, with no obligation."
+  },
+  "products": {
+    "delivery-pod": ["Two to three senior engineers and a CENTROVEA™ lead own a module, a release or a feature stream.", "Fixed monthly scope, a price agreed in writing, and full integration into the client's agile rituals.", "Priced individually, per scope and team"],
+    "modernisation-sprint": ["Legacy components are rebuilt on a modern stack in 6 to 12 weeks.", "Delivered without stopping daily operations. A fixed price is set after a one-week technical analysis.", "Fixed price after the technical analysis"],
+    "senior-engineer-on-demand": ["Targeted senior capacity for a specific gap.", "Covers architecture, backend, DevOps or test automation. Flexible engagement from 80 hours per month.", "Priced individually, per scope and seniority"],
+    "operation-and-support": ["CENTROVEA™ operates, maintains and secures a defined system under agreed service levels.", "Monitoring, incident handling during business hours (CET), security patches, upgrades and an agreed monthly volume of small changes, with a monthly report.", "Priced individually, per system and service level"]
+  }
+}

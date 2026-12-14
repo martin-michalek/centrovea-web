@@ -1,0 +1,18 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { entry: CollectionEntry<'cases'>; open?: boolean }
+const { entry, open = false } = Astro.props;
+const c = entry.data;
+---
+<article id={entry.id} class="card flex flex-col" data-reveal>
+  <ul class="mb-5 flex flex-wrap gap-2" aria-label="Service type">
+    {c.tags.map((t) => <li class="tag">{t}</li>)}
+  </ul>
+  <h3 class="!text-[1.5rem]" data-draft={c.draftResult ? 'true' : undefined}>{c.result}</h3>
+  <p class="mt-4 font-semibold text-ink">{c.title}</p>
+  <p class="mt-1.5 text-[15px]">{c.meta}</p>
+  {open
+    ? <div class="flow mt-6" set:html={entry.rendered!.html} />
+    : <details class="more mt-auto pt-4"><summary aria-label={`More: ${c.title}`}>More →</summary><div class="flow pt-3" set:html={entry.rendered!.html} /></details>}
+  {c.statement && <blockquote class="mt-6 border-l-4 border-sky pl-5">{c.statement.quote}<footer class="mt-2 text-[15px]">{c.statement.by}</footer></blockquote>}
+</article>
