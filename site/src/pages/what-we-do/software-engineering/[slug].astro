@@ -1,27 +1,48 @@
 ---
-import Base from '../../../layouts/Base.astro';
-import PageHero from '../../../components/PageHero.astro';
-import Flow from '../../../components/Flow.astro';
-import CaseTeaser from '../../../components/CaseTeaser.astro';
-import RelatedInsights from '../../../components/RelatedInsights.astro';
-import Cta from '../../../components/CTA.astro';
-import { ENG, cases, products } from '../../../lib/content';
-export const getStaticPaths = async () => (await products()).map((x) => ({ params: { slug: x.id }, props: { x } }));
+import Base from "../../../layouts/Base.astro";
+import PageHero from "../../../components/PageHero.astro";
+import Flow from "../../../components/Flow.astro";
+import CaseTeaser from "../../../components/CaseTeaser.astro";
+import RelatedInsights from "../../../components/RelatedInsights.astro";
+import Cta from "../../../components/CTA.astro";
+import { ENG, cases, products } from "../../../lib/content";
+export const getStaticPaths = async () =>
+  (await products()).map((x) => ({ params: { slug: x.id }, props: { x } }));
 const { x } = Astro.props;
-const crumbs = [{ label: 'What We Do', href: '/what-we-do/' }, { label: 'Software Engineering', href: ENG }];
-const reference = (await cases('engineering')).find((c) => c.id === x.data.reference)!;
-const jsonld = { '@type': 'Service', name: x.data.title, description: x.data.description, provider: { '@type': 'Organization', name: 'CENTROVEA™' } };
+const crumbs = [
+  { label: "What We Do", href: "/what-we-do/" },
+  { label: "Software Engineering", href: ENG },
+];
+const reference = (await cases("engineering")).find(
+  (c) => c.id === x.data.reference,
+)!;
+const jsonld = {
+  "@type": "Service",
+  name: x.data.title,
+  description: x.data.description,
+  provider: { "@type": "Organization", name: "CENTROVEA™" },
+};
 ---
+
 <Base {...x.data} crumbs={crumbs} jsonld={jsonld}>
-  <PageHero title={x.data.title} lead={x.data.subline} eyebrow="CENTROVEA™ Code" line="engineering" drawing={x.id === 'modernisation-sprint' ? 'laptop' : undefined} crumbs={crumbs} />
-  <div data-draft={x.data.draft ? 'true' : undefined}>
-    <Flow html={x.rendered!.html} variants={{ process: 'v-steps' }} />
+  <PageHero
+    title={x.data.title}
+    lead={x.data.subline}
+    eyebrow="CENTROVEA™ Code"
+    line="engineering"
+    drawing={x.id === "modernisation-sprint" ? "laptop" : undefined}
+    crumbs={crumbs}
+  />
+  <div data-draft={x.data.draft ? "true" : undefined}>
+    <Flow html={x.rendered!.html} variants={{ process: "v-steps" }} />
   </div>
   <section class="deep py-20 sm:py-28">
     <div class="grid-lines absolute inset-0 -z-1"></div>
     <div class="wrap grid gap-x-12 gap-y-6 lg:grid-cols-[5fr_7fr]">
       <h2>Reference</h2>
-      <div><CaseTeaser entry={reference} /></div>
+      <div>
+        <CaseTeaser entry={reference} />
+      </div>
     </div>
   </section>
   <RelatedInsights line="engineering" />

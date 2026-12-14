@@ -1,27 +1,56 @@
 ---
-import Base from '../../../layouts/Base.astro';
-import PageHero from '../../../components/PageHero.astro';
-import Flow from '../../../components/Flow.astro';
-import CaseTeaser from '../../../components/CaseTeaser.astro';
-import RelatedInsights from '../../../components/RelatedInsights.astro';
-import Cta from '../../../components/CTA.astro';
-import { MGMT, cases, mandates } from '../../../lib/content';
-export const getStaticPaths = async () => (await mandates()).map((m) => ({ params: { slug: m.id }, props: { m } }));
+import Base from "../../../layouts/Base.astro";
+import PageHero from "../../../components/PageHero.astro";
+import Flow from "../../../components/Flow.astro";
+import CaseTeaser from "../../../components/CaseTeaser.astro";
+import RelatedInsights from "../../../components/RelatedInsights.astro";
+import Cta from "../../../components/CTA.astro";
+import { MGMT, cases, mandates } from "../../../lib/content";
+export const getStaticPaths = async () =>
+  (await mandates()).map((m) => ({ params: { slug: m.id }, props: { m } }));
 const { m } = Astro.props;
-const crumbs = [{ label: 'What We Do', href: '/what-we-do/' }, { label: 'Management Services', href: MGMT }];
-const related = (await cases('management')).filter((c) => m.data.related.includes(c.id));
-const jsonld = { '@type': 'Service', name: m.data.title, description: m.data.subline, provider: { '@type': 'Organization', name: 'CENTROVEA™' } };
+const crumbs = [
+  { label: "What We Do", href: "/what-we-do/" },
+  { label: "Management Services", href: MGMT },
+];
+const related = (await cases("management")).filter((c) =>
+  m.data.related.includes(c.id),
+);
+const jsonld = {
+  "@type": "Service",
+  name: m.data.title,
+  description: m.data.subline,
+  provider: { "@type": "Organization", name: "CENTROVEA™" },
+};
 ---
-<Base title={m.data.title} description={m.data.description ?? m.data.subline} crumbs={crumbs} jsonld={jsonld}>
-  <PageHero title={m.data.title} lead={m.data.subline} eyebrow="CENTROVEA™ Core" line="management" crumbs={crumbs} />
-  <div data-draft={m.data.draft ? 'true' : undefined}>
+
+<Base
+  title={m.data.title}
+  description={m.data.description ?? m.data.subline}
+  crumbs={crumbs}
+  jsonld={jsonld}
+>
+  <PageHero
+    title={m.data.title}
+    lead={m.data.subline}
+    eyebrow="CENTROVEA™ Core"
+    line="management"
+    crumbs={crumbs}
+  />
+  <div data-draft={m.data.draft ? "true" : undefined}>
     <Flow html={m.rendered!.html} />
     <section class="deep py-20 sm:py-28">
       <div class="grid-lines absolute inset-0 -z-1"></div>
       <div class="wrap">
         <h2 data-reveal>Related Mandates</h2>
-        <div class="mt-7 grid gap-5 md:grid-cols-2">{related.map((c) => <CaseTeaser entry={c} />)}</div>
-        <a class="link mt-6" href={`${MGMT}#selected-mandates`}>Selected Mandates →</a>
+        <div class="mt-7 grid gap-5 md:grid-cols-2">
+          {related.map((c) => (
+            <CaseTeaser entry={c} />
+          ))}
+        </div>
+        <a class="link mt-6" href={`${MGMT}#selected-mandates`}>
+          Selected Mandates →
+        </a>
       </div>
     </section>
   </div>

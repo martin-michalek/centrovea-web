@@ -1,27 +1,54 @@
 ---
-import Base from '../../../layouts/Base.astro';
-import PageHero from '../../../components/PageHero.astro';
-import Flow from '../../../components/Flow.astro';
-import CaseCard from '../../../components/CaseCard.astro';
-import Person from '../../../components/Person.astro';
-import RelatedInsights from '../../../components/RelatedInsights.astro';
-import Cta from '../../../components/CTA.astro';
-import { page, cases, people } from '../../../lib/content';
-const p = await page('management-services');
-const crumbs = [{ label: 'What We Do', href: '/what-we-do/' }];
-const lead = (await people()).find((x) => x.data.lead === 'management')!;
+import Base from "../../../layouts/Base.astro";
+import PageHero from "../../../components/PageHero.astro";
+import Flow from "../../../components/Flow.astro";
+import CaseCard from "../../../components/CaseCard.astro";
+import Person from "../../../components/Person.astro";
+import RelatedInsights from "../../../components/RelatedInsights.astro";
+import Cta from "../../../components/CTA.astro";
+import { page, cases, people } from "../../../lib/content";
+const p = await page("management-services");
+const crumbs = [{ label: "What We Do", href: "/what-we-do/" }];
+const lead = (await people()).find((x) => x.data.lead === "management")!;
 const variants = {
-  'key-facts': 'v-facts', mandate: 'v-cards three', 'when-a-mandate-is-needed': 'v-cards', 'along-the-ownership-cycle': 'v-steps deep',
-  diagnostic: '', 'the-first-90-days': 'v-steps', practices: 'accordion', 'selected-mandates': 'wide deep', focus: 'v-focus',
+  "key-facts": "v-facts",
+  mandate: "v-cards three",
+  "when-a-mandate-is-needed": "v-cards",
+  "along-the-ownership-cycle": "v-steps deep",
+  diagnostic: "",
+  "the-first-90-days": "v-steps",
+  practices: "accordion",
+  "selected-mandates": "wide deep",
+  focus: "v-focus",
 };
-const jsonld = { '@type': 'Service', name: p.title, description: p.description, areaServed: 'Europe', provider: { '@type': 'Organization', name: 'CENTROVEA™' } };
+const jsonld = {
+  "@type": "Service",
+  name: p.title,
+  description: p.description,
+  areaServed: "Europe",
+  provider: { "@type": "Organization", name: "CENTROVEA™" },
+};
 ---
+
 <Base {...p} crumbs={crumbs} jsonld={jsonld}>
-  <PageHero title={p.title} eyebrow="CENTROVEA™ Core" line="management" drawing="building" crumbs={crumbs} />
+  <PageHero
+    title={p.title}
+    eyebrow="CENTROVEA™ Core"
+    line="management"
+    drawing="building"
+    crumbs={crumbs}
+  />
   <Flow html={p.html} variants={variants}>
     <div slot="selected-mandates">
-      <div class="mt-8 grid items-start gap-5 lg:grid-cols-2">{(await cases('management')).map((c) => <CaseCard entry={c} />)}</div>
-      <p class="mt-8">References and further detail are provided in person, once mutual interest has been established and with the client's consent.</p>
+      <div class="mt-8 grid items-start gap-5 lg:grid-cols-2">
+        {(await cases("management")).map((c) => (
+          <CaseCard entry={c} />
+        ))}
+      </div>
+      <p class="mt-8">
+        References and further detail are provided in person, once mutual
+        interest has been established and with the client's consent.
+      </p>
     </div>
     <Person slot="lead" entry={lead} mode="lead" />
   </Flow>

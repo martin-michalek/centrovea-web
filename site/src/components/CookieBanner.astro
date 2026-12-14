@@ -1,19 +1,57 @@
 ---
 ---
-<section id="cookies" hidden aria-label="Cookie settings" class="fixed inset-x-3 bottom-3 z-[55] rounded-3xl border border-line bg-page shadow-2xl shadow-ink/30 sm:inset-x-auto sm:right-5 sm:bottom-5 sm:max-w-[470px]">
+
+<section
+  id="cookies"
+  hidden
+  aria-label="Cookie settings"
+  class="fixed inset-x-3 bottom-3 z-[55] rounded-3xl border border-line bg-page shadow-2xl shadow-ink/30 sm:inset-x-auto sm:right-5 sm:bottom-5 sm:max-w-[470px]"
+>
   <div class="flex flex-col gap-4 p-5 sm:p-6">
     <div class="text-[15px] leading-normal">
-      <p>This website uses cookies that are necessary for it to function. With your consent, it also uses cookies that help us understand how the website is used. You can change your choice at any time under Cookie Settings.</p>
+      <p>
+        This website uses cookies that are necessary for it to function. With
+        your consent, it also uses cookies that help us understand how the
+        website is used. You can change your choice at any time under Cookie
+        Settings.
+      </p>
       <fieldset id="cookie-options" hidden class="mt-3 flex flex-wrap gap-x-8">
         <legend class="sr-only">Settings</legend>
-        <label class="flex min-h-11 items-center gap-3"><input type="checkbox" checked disabled class="size-5" /> Necessary</label>
-        <label class="flex min-h-11 items-center gap-3"><input type="checkbox" id="cookie-statistics" class="size-5 accent-brand" /> Statistics</label>
+        <label class="flex min-h-11 items-center gap-3">
+          <input type="checkbox" checked disabled class="size-5" /> Necessary
+        </label>
+        <label class="flex min-h-11 items-center gap-3">
+          <input
+            type="checkbox"
+            id="cookie-statistics"
+            class="size-5 accent-brand"
+          />{" "}
+          Statistics
+        </label>
       </fieldset>
     </div>
     <div class="flex flex-wrap items-center gap-2">
-      <button type="button" data-consent="all" class="btn btn-management !min-h-11 !px-5 !py-2 !text-[15px] !shadow-none">Accept all</button>
-      <button type="button" data-consent="necessary" class="btn btn-management !min-h-11 !px-5 !py-2 !text-[15px] !shadow-none">Necessary only</button>
-      <button type="button" data-consent="settings" class="min-h-11 px-3 text-[15px] font-semibold text-accent underline underline-offset-4">Settings</button>
+      <button
+        type="button"
+        data-consent="all"
+        class="btn btn-management !min-h-11 !px-5 !py-2 !text-[15px] !shadow-none"
+      >
+        Accept all
+      </button>
+      <button
+        type="button"
+        data-consent="necessary"
+        class="btn btn-management !min-h-11 !px-5 !py-2 !text-[15px] !shadow-none"
+      >
+        Necessary only
+      </button>
+      <button
+        type="button"
+        data-consent="settings"
+        class="min-h-11 px-3 text-[15px] font-semibold text-accent underline underline-offset-4"
+      >
+        Settings
+      </button>
     </div>
   </div>
 </section>
@@ -22,28 +60,39 @@
   // Stores the choice only. Nothing that needs consent is loaded yet; a statistics script has to check
   // localStorage.consent === 'all' (or listen for the "consent" event) before it loads.
   function initCookies() {
-    const box = document.getElementById('cookies')!;
-    const options = document.getElementById('cookie-options')!;
-    const stats = document.getElementById('cookie-statistics') as HTMLInputElement;
-    const settings = box.querySelector<HTMLButtonElement>('[data-consent=settings]')!;
+    const box = document.getElementById("cookies")!;
+    const options = document.getElementById("cookie-options")!;
+    const stats = document.getElementById(
+      "cookie-statistics",
+    ) as HTMLInputElement;
+    const settings = box.querySelector<HTMLButtonElement>(
+      "[data-consent=settings]",
+    )!;
     const open = (withOptions: boolean) => {
       box.hidden = false;
       options.hidden = !withOptions;
-      settings.textContent = withOptions ? 'Save settings' : 'Settings';
-      stats.checked = localStorage.consent === 'all';
+      settings.textContent = withOptions ? "Save settings" : "Settings";
+      stats.checked = localStorage.consent === "all";
     };
     if (!localStorage.consent) open(false);
-    document.querySelectorAll('[data-cookie-settings]').forEach((b) => b.addEventListener('click', () => { open(true); stats.focus(); }));
-    box.querySelectorAll<HTMLElement>('[data-consent]').forEach((b) => b.addEventListener('click', () => {
-      let choice = b.dataset.consent!;
-      if (choice === 'settings') {
-        if (options.hidden) return open(true);
-        choice = stats.checked ? 'all' : 'necessary';
-      }
-      localStorage.consent = choice;
-      box.hidden = true;
-      document.dispatchEvent(new CustomEvent('consent', { detail: choice }));
-    }));
+    document.querySelectorAll("[data-cookie-settings]").forEach((b) =>
+      b.addEventListener("click", () => {
+        open(true);
+        stats.focus();
+      }),
+    );
+    box.querySelectorAll<HTMLElement>("[data-consent]").forEach((b) =>
+      b.addEventListener("click", () => {
+        let choice = b.dataset.consent!;
+        if (choice === "settings") {
+          if (options.hidden) return open(true);
+          choice = stats.checked ? "all" : "necessary";
+        }
+        localStorage.consent = choice;
+        box.hidden = true;
+        document.dispatchEvent(new CustomEvent("consent", { detail: choice }));
+      }),
+    );
   }
-  document.addEventListener('astro:page-load', initCookies);
+  document.addEventListener("astro:page-load", initCookies);
 </script>

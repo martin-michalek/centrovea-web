@@ -1,29 +1,75 @@
 ---
-import Drawing from './Drawing.astro';
-interface Props { title: string; lead?: string; eyebrow?: string; line?: 'management' | 'engineering'; drawing?: string; crumbs?: { label: string; href: string }[] }
+import Drawing from "./Drawing.astro";
+interface Props {
+  title: string;
+  lead?: string;
+  eyebrow?: string;
+  line?: "management" | "engineering";
+  drawing?: string;
+  crumbs?: { label: string; href: string }[];
+}
 const { title, lead, eyebrow, line, drawing, crumbs = [] } = Astro.props;
 ---
+
 <section class="deep flex flex-col justify-end pt-36 pb-16 sm:min-h-[500px] sm:pt-44 sm:pb-24">
   <div class="grid-lines absolute inset-0"></div>
-  <div class="absolute top-8 -right-44 size-[560px] opacity-45 max-lg:scale-75 sm:-right-24 lg:right-0 lg:opacity-100" data-parallax="0.25" aria-hidden="true">
-    <div class:list={['orb top-10 right-10 size-[400px] opacity-80', line === 'management' ? 'orb-brand' : 'orb-sky']}></div>
-    <div class="orb orb-grey bottom-10 left-4 size-[200px] opacity-60" style="animation-delay:-5s"></div>
-    <div class="orb orb-sky right-0 bottom-28 size-[90px] opacity-90" style="animation-delay:-9s"></div>
+  <div
+    class="absolute top-8 -right-44 size-[560px] opacity-45 max-lg:scale-75 sm:-right-24 lg:right-0 lg:opacity-100"
+    data-parallax="0.25"
+    aria-hidden="true"
+  >
+    <div
+      class:list={[
+        "orb top-10 right-10 size-[400px] opacity-80",
+        line === "management" ? "orb-brand" : "orb-sky",
+      ]}
+    ></div>
+    <div
+      class="orb orb-grey bottom-10 left-4 size-[200px] opacity-60"
+      style="animation-delay:-5s"
+    ></div>
+    <div
+      class="orb orb-sky right-0 bottom-28 size-[90px] opacity-90"
+      style="animation-delay:-9s"
+    ></div>
   </div>
   <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-deep to-transparent"></div>
-  {drawing && <Drawing name={drawing} class="absolute right-[max(2rem,calc(50%-588px))] bottom-0 hidden h-[190px] w-auto text-ink/40 lg:block" />}
+  {drawing && (
+    <Drawing
+      name={drawing}
+      class="absolute right-[max(2rem,calc(50%-588px))] bottom-0 hidden h-[190px] w-auto text-ink/40 lg:block"
+    />
+  )}
   <div class="wrap relative">
     {crumbs.length > 0 && (
       <nav aria-label="Breadcrumb" class="mb-5 text-[14px]">
         <ol class="flex flex-wrap items-center gap-x-2">
-          {crumbs.map((c) => <li class="flex items-center gap-2"><a href={c.href} class="inline-flex min-h-11 items-center hover:text-ink hover:underline">{c.label}</a><span aria-hidden="true">/</span></li>)}
-          <li aria-current="page" class="text-ink">{title}</li>
+          {crumbs.map((c) => (
+            <li class="flex items-center gap-2">
+              <a
+                href={c.href}
+                class="inline-flex min-h-11 items-center hover:text-ink hover:underline"
+              >
+                {c.label}
+              </a>
+              <span aria-hidden="true">/</span>
+            </li>
+          ))}
+          <li aria-current="page" class="text-ink">
+            {title}
+          </li>
         </ol>
       </nav>
     )}
     {eyebrow && <p class="eyebrow mb-5">{eyebrow}</p>}
-    <h1 class="max-w-[16ch] text-ink" data-split>{title}</h1>
-    {lead && <p class="lead mt-7 max-w-2xl" data-reveal>{lead}</p>}
+    <h1 class="max-w-[16ch] text-ink" data-split>
+      {title}
+    </h1>
+    {lead && (
+      <p class="lead mt-7 max-w-2xl" data-reveal>
+        {lead}
+      </p>
+    )}
     <slot />
   </div>
 </section>

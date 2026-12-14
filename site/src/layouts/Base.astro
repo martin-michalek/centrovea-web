@@ -1,24 +1,44 @@
 ---
-import { ClientRouter } from 'astro:transitions';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import CookieBanner from '../components/CookieBanner.astro';
-import { PRODUCTION } from '../config';
-import '../styles/global.css';
+import { ClientRouter } from "astro:transitions";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import CookieBanner from "../components/CookieBanner.astro";
+import { PRODUCTION } from "../config";
+import "../styles/global.css";
 
-interface Props { title: string; metaTitle?: string; description?: string; crumbs?: { label: string; href: string }[]; jsonld?: object; noindex?: boolean; canonical?: string }
-const { title, metaTitle = `${title} · CENTROVEA™`, description, crumbs = [], jsonld, noindex = false, canonical } = Astro.props;
-const root = import.meta.env.BASE_URL.replace(/\/$/, '');
+interface Props {
+  title: string;
+  metaTitle?: string;
+  description?: string;
+  crumbs?: { label: string; href: string }[];
+  jsonld?: object;
+  noindex?: boolean;
+  canonical?: string;
+}
+const {
+  title,
+  metaTitle = `${title} · CENTROVEA™`,
+  description,
+  crumbs = [],
+  jsonld,
+  noindex = false,
+  canonical,
+} = Astro.props;
+const root = import.meta.env.BASE_URL.replace(/\/$/, "");
 const abs = (p: string) => new URL(root + p, Astro.site).href;
 const url = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
 const data: object[] = jsonld ? [jsonld] : [];
 if (crumbs.length) {
   data.push({
-    '@type': 'BreadcrumbList',
-    itemListElement: [...crumbs.map((c) => ({ name: c.label, item: abs(c.href) })), { name: title, item: url }].map((c, i) => ({ '@type': 'ListItem', position: i + 1, ...c })),
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      ...crumbs.map((c) => ({ name: c.label, item: abs(c.href) })),
+      { name: title, item: url },
+    ].map((c, i) => ({ "@type": "ListItem", position: i + 1, ...c })),
   });
 }
 ---
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -26,39 +46,61 @@ if (crumbs.length) {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={url} />
-    {(!PRODUCTION || noindex) && <meta name="robots" content="noindex, nofollow" />}
+    {(!PRODUCTION || noindex) && (
+      <meta name="robots" content="noindex, nofollow" />
+    )}
     {description && <meta name="description" content={description} />}
     <meta property="og:title" content={metaTitle} />
     {description && <meta property="og:description" content={description} />}
-    <meta property="og:image" content={abs('/social.png')} />
+    <meta property="og:image" content={abs("/social.png")} />
     <meta property="og:url" content={url} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#f1f7fc" />
     <title>{metaTitle}</title>
-    {data.length > 0 && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': data })} />}
+    {data.length > 0 && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": data,
+        })}
+      />
+    )}
     <script is:inline>
       // before the first paint, after every page change and on a click on the dark mode button
       (() => {
         const apply = () => {
           const root = document.documentElement;
-          root.classList.add('js');
-          const dark = localStorage.getItem('theme') === 'dark';
-          root.classList.toggle('dark', dark);
-          document.querySelector('meta[name="theme-color"]').content = dark ? '#050d18' : '#f1f7fc';
+          root.classList.add("js");
+          const dark = localStorage.getItem("theme") === "dark";
+          root.classList.toggle("dark", dark);
+          document.querySelector('meta[name="theme-color"]').content = dark
+            ? "#050d18"
+            : "#f1f7fc";
         };
         apply();
-        document.addEventListener('astro:after-swap', apply);
-        document.addEventListener('themechange', apply);
+        document.addEventListener("astro:after-swap", apply);
+        document.addEventListener("themechange", apply);
       })();
     </script>
     <ClientRouter />
   </head>
   <body>
-    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-page focus:px-4 focus:py-3">Skip to content</a>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-page focus:px-4 focus:py-3"
+    >
+      Skip to content
+    </a>
     <Header />
-    <main id="main"><slot /></main>
+    <main id="main">
+      <slot />
+    </main>
     <Footer />
     <CookieBanner />
-    <script>import '../scripts/motion.ts';</script>
+    <script>
+      import "../scripts/motion.ts";
+    </script>
   </body>
 </html>

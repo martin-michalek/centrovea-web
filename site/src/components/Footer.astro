@@ -1,40 +1,115 @@
 ---
-import { getCollection } from 'astro:content';
-import { flags } from '../config';
-import { ENG, MGMT } from '../lib/content';
-const sectors = await getCollection('sectors', (s) => s.data.visible);
+import { getCollection } from "astro:content";
+import { flags } from "../config";
+import { ENG, MGMT } from "../lib/content";
+const sectors = await getCollection("sectors", (s) => s.data.visible);
 const cols: [string, [string, string][]][] = [
-  ['What We Do', [['Management Services', MGMT], ['Software Engineering Services', ENG], ['References', `${ENG}references/`], ...sectors.map((s): [string, string] => [s.data.title, `/sectors/${s.id}/`])]],
-  ['Company', [['Who We Are', '/who-we-are/'], ['Our Story', '/our-story/'], ['Sustainability', '/sustainability/'], ['Careers', '/careers/'], ['Allied Resources', '/allied-resources/'], ...(flags.insights ? [['Insights', '/insights/'] as [string, string]] : []), ['Fraud Alert', '/fraud-alert/']]],
-  ['Legal', [['Imprint', '/imprint/'], ['Compliance', '/compliance/'], ['Terms of Use', '/terms-of-use/'], ['Privacy Policy', '/privacy-policy/']]],
+  [
+    "What We Do",
+    [
+      ["Management Services", MGMT],
+      ["Software Engineering Services", ENG],
+      ["References", `${ENG}references/`],
+      ...sectors.map((s): [string, string] => [
+        s.data.title,
+        `/sectors/${s.id}/`,
+      ]),
+    ],
+  ],
+  [
+    "Company",
+    [
+      ["Who We Are", "/who-we-are/"],
+      ["Our Story", "/our-story/"],
+      ["Sustainability", "/sustainability/"],
+      ["Careers", "/careers/"],
+      ["Allied Resources", "/allied-resources/"],
+      ...(flags.insights
+        ? [["Insights", "/insights/"] as [string, string]]
+        : []),
+      ["Fraud Alert", "/fraud-alert/"],
+    ],
+  ],
+  [
+    "Legal",
+    [
+      ["Imprint", "/imprint/"],
+      ["Compliance", "/compliance/"],
+      ["Terms of Use", "/terms-of-use/"],
+      ["Privacy Policy", "/privacy-policy/"],
+    ],
+  ],
 ];
-const link = 'inline-flex min-h-11 items-center text-left hover:text-ink hover:underline underline-offset-4';
+const link =
+  "inline-flex min-h-11 items-center text-left hover:text-ink hover:underline underline-offset-4";
 ---
+
 <footer class="deep text-[15.5px]">
   <div class="grid-lines absolute inset-0 -z-1"></div>
   <div class="wrap pt-20 pb-10">
-    <img src="/logo.svg" alt="CENTROVEA" width="172" height="36" class="h-9 w-auto dark:hidden" loading="lazy" />
-    <img src="/logo-black.svg" alt="CENTROVEA" width="172" height="36" class="hidden h-9 w-auto brightness-0 invert dark:block" loading="lazy" />
+    <img
+      src="/logo.svg"
+      alt="CENTROVEA"
+      width="172"
+      height="36"
+      class="h-9 w-auto dark:hidden"
+      loading="lazy"
+    />
+    <img
+      src="/logo-black.svg"
+      alt="CENTROVEA"
+      width="172"
+      height="36"
+      class="hidden h-9 w-auto brightness-0 invert dark:block"
+      loading="lazy"
+    />
     <div class="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
       {cols.map(([title, links]) => (
         <nav aria-label={title}>
           <p class="eyebrow mb-2">{title}</p>
           <ul>
-            {links.map(([label, href]) => <li><a class={link} href={href}>{label}</a></li>)}
-            {title === 'Legal' && <li><button type="button" data-cookie-settings class={link}>Cookie Settings</button></li>}
+            {links.map(([label, href]) => (
+              <li>
+                <a class={link} href={href}>
+                  {label}
+                </a>
+              </li>
+            ))}
+            {title === "Legal" && (
+              <li>
+                <button type="button" data-cookie-settings class={link}>
+                  Cookie Settings
+                </button>
+              </li>
+            )}
           </ul>
         </nav>
       ))}
       <div>
         <p class="eyebrow mb-2">Dialogue</p>
-        <p class="mt-3" data-draft="true">Delivered from Bratislava, in Central European Time.</p>
-        <a href="/dialogue/" class="btn btn-neutral mt-6">Dialogue</a>
+        <p class="mt-3" data-draft="true">
+          Delivered from Bratislava, in Central European Time.
+        </p>
+        <a href="/dialogue/" class="btn btn-neutral mt-6">
+          Dialogue
+        </a>
       </div>
     </div>
-    <div class="mt-16 font-display text-[15vw] leading-[0.8] text-ink/[0.05] select-none lg:text-[11.4rem]" aria-hidden="true">CENTROVEA</div>
+    <div
+      class="mt-16 font-display text-[15vw] leading-[0.8] text-ink/[0.05] select-none lg:text-[11.4rem]"
+      aria-hidden="true"
+    >
+      CENTROVEA
+    </div>
     <div class="mt-8 border-t border-line pt-7 text-[14px]">
-      <p>CENTROVEA Management Services s.r.o. · OC RETRO Building, Nevädzová 6/F, 821 01 Bratislava, Slovak Republic · Company Registration Number 44249489 · VAT Number SK2022647275</p>
-      <p class="mt-2">© 2026 CENTROVEA™ Management Services. All rights reserved.</p>
+      <p>
+        CENTROVEA Management Services s.r.o. · OC RETRO Building, Nevädzová 6/F,
+        821 01 Bratislava, Slovak Republic · Company Registration Number
+        44249489 · VAT Number SK2022647275
+      </p>
+      <p class="mt-2">
+        © 2026 CENTROVEA™ Management Services. All rights reserved.
+      </p>
     </div>
   </div>
 </footer>

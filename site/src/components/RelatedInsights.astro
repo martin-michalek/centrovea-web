@@ -1,15 +1,33 @@
 ---
-import { getCollection } from 'astro:content';
-import { flags } from '../config';
-interface Props { line?: 'management' | 'engineering'; limit?: number; heading?: string }
-const { line, limit = 3, heading = 'Related Insights' } = Astro.props;
-const items = flags.insights ? (await getCollection('insights', (i) => !line || i.data.line === line)).sort((a, b) => +b.data.date - +a.data.date).slice(0, limit) : [];
+import { getCollection } from "astro:content";
+import { flags } from "../config";
+interface Props {
+  line?: "management" | "engineering";
+  limit?: number;
+  heading?: string;
+}
+const { line, limit = 3, heading = "Related Insights" } = Astro.props;
+const items = flags.insights
+  ? (await getCollection("insights", (i) => !line || i.data.line === line))
+      .sort((a, b) => +b.data.date - +a.data.date)
+      .slice(0, limit)
+  : [];
 ---
+
 {items.length > 0 && (
   <section class="wrap py-14">
     <h2>{heading}</h2>
     <ul class="mt-6 grid gap-4 md:grid-cols-3">
-      {items.map((i) => <li><a class="card block h-full " href={`/insights/${i.id}/`}><span class="font-display text-[1.15rem] font-bold text-ink">{i.data.title}</span><span class="mt-2 block">{i.data.summary}</span></a></li>)}
+      {items.map((i) => (
+        <li>
+          <a class="card block h-full" href={`/insights/${i.id}/`}>
+            <span class="font-display text-[1.15rem] font-bold text-ink">
+              {i.data.title}
+            </span>
+            <span class="mt-2 block">{i.data.summary}</span>
+          </a>
+        </li>
+      ))}
     </ul>
   </section>
 )}

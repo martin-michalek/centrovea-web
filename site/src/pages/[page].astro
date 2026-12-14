@@ -1,29 +1,90 @@
 ---
 // Footer and legal pages: one content file each in src/content/pages/
-import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import Flow from '../components/Flow.astro';
-import Cta from '../components/CTA.astro';
-import resources from '../data/resources.json';
-import { flags } from '../config';
-import { page } from '../lib/content';
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Flow from "../components/Flow.astro";
+import Cta from "../components/CTA.astro";
+import resources from "../data/resources.json";
+import { flags } from "../config";
+import { page } from "../lib/content";
 export const getStaticPaths = () =>
-  ['our-story', 'sustainability', 'fraud-alert', 'careers', 'allied-resources', 'imprint', 'compliance', 'terms-of-use', 'privacy-policy'].map((page) => ({ params: { page } }));
+  [
+    "our-story",
+    "sustainability",
+    "fraud-alert",
+    "careers",
+    "allied-resources",
+    "imprint",
+    "compliance",
+    "terms-of-use",
+    "privacy-policy",
+  ].map((page) => ({ params: { page } }));
 const id = Astro.params.page;
 const p = await page(id);
-const questionnaire = id === 'careers' && flags.questionnaire ? await page('careers-questionnaire') : undefined;
+const questionnaire =
+  id === "careers" && flags.questionnaire
+    ? await page("careers-questionnaire")
+    : undefined;
 // an accordion is shown only once it holds a document
-const docs = id === 'allied-resources' ? (resources as { title: string; text: string; documents: { label: string; href: string }[] }[]).filter((r) => r.documents.length && (flags.newsletter || !r.title.includes('Newsletters'))) : [];
+const docs =
+  id === "allied-resources"
+    ? (
+        resources as {
+          title: string;
+          text: string;
+          documents: { label: string; href: string }[];
+        }[]
+      ).filter(
+        (r) =>
+          r.documents.length &&
+          (flags.newsletter || !r.title.includes("Newsletters")),
+      )
+    : [];
 ---
+
 <Base {...p}>
   <PageHero title={p.title} drawing={p.drawing} />
-  {docs.length > 0 && <section class="wrap pt-14">{docs.map((r) => <details><summary>{r.title}</summary><div><p>{r.text}</p><ul class="mt-4">{r.documents.map((d) => <li><a class="link" href={d.href}>{d.label}</a></li>)}</ul></div></details>)}</section>}
-  <Flow html={p.html} variants={id === 'allied-resources' ? { disclaimer: 'text-[15px]' } : {}} />
-  {questionnaire && (
-    <section class="bg-mist py-20 sm:py-28"><div class="wrap grid gap-x-12 gap-y-6 lg:grid-cols-[5fr_7fr]">
-      <h2>{questionnaire.title}</h2>
-      <div><div class="flow max-w-[72ch]" set:html={questionnaire.html} /><a class="btn btn-neutral mt-7" href="/downloads/CENTROVEA_Software_Engineer_Profile_Questionnaire.pdf" download>Download the questionnaire (PDF)</a></div>
-    </div></section>
+  {docs.length > 0 && (
+    <section class="wrap pt-14">
+      {docs.map((r) => (
+        <details>
+          <summary>{r.title}</summary>
+          <div>
+            <p>{r.text}</p>
+            <ul class="mt-4">
+              {r.documents.map((d) => (
+                <li>
+                  <a class="link" href={d.href}>
+                    {d.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </details>
+      ))}
+    </section>
   )}
-  {id === 'careers' && <Cta interest="careers" />}
+  <Flow
+    html={p.html}
+    variants={id === "allied-resources" ? { disclaimer: "text-[15px]" } : {}}
+  />
+  {questionnaire && (
+    <section class="bg-mist py-20 sm:py-28">
+      <div class="wrap grid gap-x-12 gap-y-6 lg:grid-cols-[5fr_7fr]">
+        <h2>{questionnaire.title}</h2>
+        <div>
+          <div class="flow max-w-[72ch]" set:html={questionnaire.html} />
+          <a
+            class="btn btn-neutral mt-7"
+            href="/downloads/CENTROVEA_Software_Engineer_Profile_Questionnaire.pdf"
+            download
+          >
+            Download the questionnaire (PDF)
+          </a>
+        </div>
+      </div>
+    </section>
+  )}
+  {id === "careers" && <Cta interest="careers" />}
 </Base>

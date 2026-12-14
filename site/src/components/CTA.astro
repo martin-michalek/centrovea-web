@@ -1,18 +1,47 @@
 ---
-import site from '../data/site.json';
-import { dialogue } from '../lib/content';
-interface Props { line?: 'management' | 'engineering'; interest?: string }
+import site from "../data/site.json";
+import { dialogue } from "../lib/content";
+interface Props {
+  line?: "management" | "engineering";
+  interest?: string;
+}
 const { line, interest = line } = Astro.props;
 const [question, ...rest] = line ? site.cta[line].split(/(?<=\?) /) : [];
 ---
+
 <section class="wrap py-20 sm:py-24">
-  <div data-reveal="scale" class:list={['blue relative overflow-hidden rounded-[2.25rem] px-7 text-white sm:px-14', 'py-16 sm:py-20', line === 'management' ? 'bg-gradient-to-br from-night via-brand-deep to-brand' : 'bg-gradient-to-br from-[#06375f] via-brand to-[#007bb0]']}>
-    <div class="orb orb-sky -top-24 -right-24 size-[420px] opacity-50" aria-hidden="true"></div>
-    <div class="orb orb-grey right-40 -bottom-40 size-[300px] opacity-30 max-sm:hidden" style="animation-delay:-6s" aria-hidden="true"></div>
+  <div
+    data-reveal="scale"
+    class:list={[
+      "blue relative overflow-hidden rounded-[2.25rem] px-7 text-white sm:px-14",
+      "py-16 sm:py-20",
+      line === "management"
+        ? "bg-gradient-to-br from-night via-brand-deep to-brand"
+        : "bg-gradient-to-br from-[#06375f] via-brand to-[#007bb0]",
+    ]}
+  >
+    <div
+      class="orb orb-sky -top-24 -right-24 size-[420px] opacity-50"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="orb orb-grey right-40 -bottom-40 size-[300px] opacity-30 max-sm:hidden"
+      style="animation-delay:-6s"
+      aria-hidden="true"
+    ></div>
     <div class="relative max-w-3xl">
-      <p class="font-display text-[1.85rem] leading-[1.12] font-bold sm:text-[2.9rem]">{question ?? site.headline}</p>
-      {question && <p class="lead mt-6 mb-10 max-w-2xl text-white/85">{rest.join(' ')}</p>}
-      <a href={dialogue(interest)} class:list={['btn btn-white min-w-44', !question && 'mt-9']}>Dialogue</a>
+      <p class="font-display text-[1.85rem] leading-[1.12] font-bold sm:text-[2.9rem]">
+        {question ?? site.headline}
+      </p>
+      {question && (
+        <p class="lead mt-6 mb-10 max-w-2xl text-white/85">{rest.join(" ")}</p>
+      )}
+      <a
+        href={dialogue(interest)}
+        class:list={["btn btn-white min-w-44", !question && "mt-9"]}
+      >
+        Dialogue
+      </a>
     </div>
   </div>
 </section>

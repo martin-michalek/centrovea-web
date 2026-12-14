@@ -1,18 +1,45 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import Flow from '../components/Flow.astro';
-import Person from '../components/Person.astro';
-import Cta from '../components/CTA.astro';
-import { page, people } from '../lib/content';
-const p = await page('who-we-are');
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Flow from "../components/Flow.astro";
+import Person from "../components/Person.astro";
+import Cta from "../components/CTA.astro";
+import { page, people } from "../lib/content";
+const p = await page("who-we-are");
 const all = await people();
 ---
+
 <Base {...p}>
   <PageHero title={p.title} />
-  <Flow html={p.html} variants={{ 'our-operating-model': 'v-subs', 'our-values': 'v-cards four', 'executive-leadership': 'wide deep', board: 'wide' }}>
-    <div slot="executive-leadership" class="grid items-start gap-5 lg:grid-cols-2">{all.filter((x) => x.data.lead).map((x) => <Person entry={x} mode="full" />)}</div>
-    <div slot="board" class="mt-8 grid items-start gap-5 md:grid-cols-2 xl:grid-cols-3">{all.filter((x) => !x.data.lead).map((x) => <Person entry={x} mode="card" />)}</div>
+  <Flow
+    html={p.html}
+    variants={{
+      "our-operating-model": "v-subs",
+      "our-values": "v-cards four",
+      "executive-leadership": "wide deep",
+      board: "wide",
+    }}
+  >
+    <div
+      slot="executive-leadership"
+      class="grid items-start gap-5 lg:grid-cols-2"
+    >
+      {all
+        .filter((x) => x.data.lead)
+        .map((x) => (
+          <Person entry={x} mode="full" />
+        ))}
+    </div>
+    <div
+      slot="board"
+      class="mt-8 grid items-start gap-5 md:grid-cols-2 xl:grid-cols-3"
+    >
+      {all
+        .filter((x) => !x.data.lead)
+        .map((x) => (
+          <Person entry={x} mode="card" />
+        ))}
+    </div>
   </Flow>
   <Cta />
 </Base>

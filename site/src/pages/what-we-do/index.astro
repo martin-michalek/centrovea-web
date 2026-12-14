@@ -1,39 +1,85 @@
 ---
-import { getCollection } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import PageHero from '../../components/PageHero.astro';
-import Flow from '../../components/Flow.astro';
-import Principles from '../../components/Principles.astro';
-import Cta from '../../components/CTA.astro';
-import site from '../../data/site.json';
-import { page, sections } from '../../lib/content';
-const p = await page('what-we-do');
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import Flow from "../../components/Flow.astro";
+import Principles from "../../components/Principles.astro";
+import Cta from "../../components/CTA.astro";
+import site from "../../data/site.json";
+import { page, sections } from "../../lib/content";
+const p = await page("what-we-do");
 const [intro, clarity] = sections(p.html);
-const sectors = await getCollection('sectors', (s) => s.data.visible);
+const sectors = await getCollection("sectors", (s) => s.data.visible);
 ---
+
 <Base {...p}>
   <PageHero title={p.title} />
   <Flow html={intro.body} />
   <section class="pb-24 sm:pb-32">
     <div class="wrap grid gap-5 lg:grid-cols-2">
       {site.services.map((s, i) => (
-        <article data-reveal class:list={['deep flex flex-col rounded-[2.25rem] p-7 sm:p-11', 'blue', s.key === 'management' && 'navy']}>
-          <div class:list={['orb -top-24 -right-24 -z-1 size-[340px] opacity-60', s.key === 'management' ? 'orb-brand' : 'orb-sky']} aria-hidden="true"></div>
-          <p class="eyebrow">Part {'AB'[i]}</p>
-          <h2 class="mt-4 !text-[2rem] sm:!text-[2.5rem]">{s.name} <span class="mt-2 block font-sans text-[1.05rem] font-semibold tracking-normal text-accent">{s.label}</span></h2>
+        <article
+          data-reveal
+          class:list={[
+            "deep flex flex-col rounded-[2.25rem] p-7 sm:p-11",
+            "blue",
+            s.key === "management" && "navy",
+          ]}
+        >
+          <div
+            class:list={[
+              "orb -top-24 -right-24 -z-1 size-[340px] opacity-60",
+              s.key === "management" ? "orb-brand" : "orb-sky",
+            ]}
+            aria-hidden="true"
+          ></div>
+          <p class="eyebrow">Part {"AB"[i]}</p>
+          <h2 class="mt-4 !text-[2rem] sm:!text-[2.5rem]">
+            {s.name}{" "}
+            <span class="mt-2 block font-sans text-[1.05rem] font-semibold tracking-normal text-accent">
+              {s.label}
+            </span>
+          </h2>
           <p class="mt-4">{s.hub}</p>
           <ul class="mt-5 mb-8 border-t border-line">
-            {s.offers.map((o) => <li class="border-b border-line"><a href={o.href} class="flex min-h-12 items-center justify-between gap-4 font-semibold text-ink transition-all hover:pl-2 hover:text-accent">{o.label}<span aria-hidden="true">→</span></a></li>)}
+            {s.offers.map((o) => (
+              <li class="border-b border-line">
+                <a
+                  href={o.href}
+                  class="flex min-h-12 items-center justify-between gap-4 font-semibold text-ink transition-all hover:pl-2 hover:text-accent"
+                >
+                  {o.label}
+                  <span aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
           </ul>
-          <a href={s.href} class={`btn btn-${s.key} mt-auto self-start`}>{s.button}</a>
+          <a href={s.href} class={`btn btn-${s.key} mt-auto self-start`}>
+            {s.button}
+          </a>
         </article>
       ))}
     </div>
   </section>
-  {sectors.length > 0 && <section class="wrap pb-24"><h2>By Sector</h2><ul class="mt-5 flex flex-wrap gap-8">{sectors.map((s) => <li><a class="link" href={`/sectors/${s.id}/`}>{s.data.title}</a></li>)}</ul></section>}
+  {sectors.length > 0 && (
+    <section class="wrap pb-24">
+      <h2>By Sector</h2>
+      <ul class="mt-5 flex flex-wrap gap-8">
+        {sectors.map((s) => (
+          <li>
+            <a class="link" href={`/sectors/${s.id}/`}>
+              {s.data.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
   <section id="clarity" class="v-cards border-t border-line py-20 sm:py-28">
     <div class="wrap">
-      <h2 data-reveal><span data-draft="true">Clarity</span></h2>
+      <h2 data-reveal>
+        <span data-draft="true">Clarity</span>
+      </h2>
       <div class="flow mt-6" set:html={clarity.body} />
     </div>
   </section>

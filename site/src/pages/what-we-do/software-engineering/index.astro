@@ -1,43 +1,116 @@
 ---
-import Base from '../../../layouts/Base.astro';
-import PageHero from '../../../components/PageHero.astro';
-import Flow from '../../../components/Flow.astro';
-import CaseTeaser from '../../../components/CaseTeaser.astro';
-import Person from '../../../components/Person.astro';
-import RelatedInsights from '../../../components/RelatedInsights.astro';
-import Cta from '../../../components/CTA.astro';
-import site from '../../../data/site.json';
-import { ENG, page, cases, people, products } from '../../../lib/content';
-const p = await page('software-engineering');
-const crumbs = [{ label: 'What We Do', href: '/what-we-do/' }];
-const lead = (await people()).find((x) => x.data.lead === 'engineering')!;
-const teasers = (await cases('engineering')).filter((c) => ['railway', 'publisher', 'public-health'].includes(c.id));
-const variants = { 'key-facts': 'v-facts', 'pilot-pod': 'blue', products: 'wide', references: 'wide', 'ai-assisted-delivery': 'deep', technologies: 'v-cards three dense deep', faq: 'accordion', focus: 'v-focus' };
-const cities = [['Bratislava', 'Europe/Bratislava'], ['Vienna', 'Europe/Vienna'], ['Munich', 'Europe/Berlin'], ['Zurich', 'Europe/Zurich'], ['London', 'Europe/London'], ['Dublin', 'Europe/Dublin']];
+import Base from "../../../layouts/Base.astro";
+import PageHero from "../../../components/PageHero.astro";
+import Flow from "../../../components/Flow.astro";
+import CaseTeaser from "../../../components/CaseTeaser.astro";
+import Person from "../../../components/Person.astro";
+import RelatedInsights from "../../../components/RelatedInsights.astro";
+import Cta from "../../../components/CTA.astro";
+import site from "../../../data/site.json";
+import { ENG, page, cases, people, products } from "../../../lib/content";
+const p = await page("software-engineering");
+const crumbs = [{ label: "What We Do", href: "/what-we-do/" }];
+const lead = (await people()).find((x) => x.data.lead === "engineering")!;
+const teasers = (await cases("engineering")).filter((c) =>
+  ["railway", "publisher", "public-health"].includes(c.id),
+);
+const variants = {
+  "key-facts": "v-facts",
+  "pilot-pod": "blue",
+  products: "wide",
+  references: "wide",
+  "ai-assisted-delivery": "deep",
+  technologies: "v-cards three dense deep",
+  faq: "accordion",
+  focus: "v-focus",
+};
+const cities = [
+  ["Bratislava", "Europe/Bratislava"],
+  ["Vienna", "Europe/Vienna"],
+  ["Munich", "Europe/Berlin"],
+  ["Zurich", "Europe/Zurich"],
+  ["London", "Europe/London"],
+  ["Dublin", "Europe/Dublin"],
+];
 const texts = site.products as Record<string, string[]>;
-const jsonld = { '@type': 'Service', name: p.title, description: p.description, areaServed: 'Europe', provider: { '@type': 'Organization', name: 'CENTROVEA™' } };
+const jsonld = {
+  "@type": "Service",
+  name: p.title,
+  description: p.description,
+  areaServed: "Europe",
+  provider: { "@type": "Organization", name: "CENTROVEA™" },
+};
 ---
+
 <Base {...p} crumbs={crumbs} jsonld={jsonld}>
-  <PageHero title={p.title} eyebrow="CENTROVEA™ Code" line="engineering" drawing="nodes" crumbs={crumbs} />
+  <PageHero
+    title={p.title}
+    eyebrow="CENTROVEA™ Code"
+    line="engineering"
+    drawing="nodes"
+    crumbs={crumbs}
+  />
   <Flow html={p.html} variants={variants}>
     <div slot="products" class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
       {(await products()).map((x, i) => (
-        <a href={`${ENG}${x.id}/`} class="card tilt group flex flex-col" data-reveal>
+        <a
+          href={`${ENG}${x.id}/`}
+          class="card tilt group flex flex-col"
+          data-reveal
+        >
           <span class="glare"></span>
-          <span class="flex items-start justify-between" aria-hidden="true"><span class="font-display text-[1.9rem] leading-none font-bold text-sky">0{i + 1}</span><span class="go">→</span></span>
+          <span class="flex items-start justify-between" aria-hidden="true">
+            <span class="font-display text-[1.9rem] leading-none font-bold text-sky">
+              0{i + 1}
+            </span>
+            <span class="go">→</span>
+          </span>
           <h3 class="mt-9 !text-[1.5rem]">{x.data.title}</h3>
           <p class="mt-4 font-semibold text-ink">{texts[x.id][0]}</p>
-          <p class="mt-3 mb-6 text-[16px]" data-draft={x.id === 'delivery-pod' ? 'true' : undefined}>{texts[x.id][1]}</p>
-          <p class="mt-auto border-t border-line pt-5 text-[15px] font-semibold text-accent">{texts[x.id][2]}</p>
+          <p
+            class="mt-3 mb-6 text-[16px]"
+            data-draft={x.id === "delivery-pod" ? "true" : undefined}
+          >
+            {texts[x.id][1]}
+          </p>
+          <p class="mt-auto border-t border-line pt-5 text-[15px] font-semibold text-accent">
+            {texts[x.id][2]}
+          </p>
         </a>
       ))}
     </div>
     <div slot="references">
-      <div class="grid gap-5 md:grid-cols-3">{teasers.map((c) => <CaseTeaser entry={c} />)}</div>
-      <a class="link mt-6" href={`${ENG}references/`}>References →</a>
+      <div class="grid gap-5 md:grid-cols-3">
+        {teasers.map((c) => (
+          <CaseTeaser entry={c} />
+        ))}
+      </div>
+      <a class="link mt-6" href={`${ENG}references/`}>
+        References →
+      </a>
     </div>
-    <ul slot="delivered-from-bratislava" class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3" aria-label="Local time">
-      {cities.map(([city, tz], i) => <li class:list={['rounded-3xl p-5', i ? 'border border-line bg-card' : 'deep blue']} data-reveal><span class="text-[14px]">{city}</span><span class="mt-1 block font-display text-[1.9rem] leading-none font-bold text-ink tabular-nums" data-tz={tz}>--:--</span></li>)}
+    <ul
+      slot="delivered-from-bratislava"
+      class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3"
+      aria-label="Local time"
+    >
+      {cities.map(([city, tz], i) => (
+        <li
+          class:list={[
+            "rounded-3xl p-5",
+            i ? "border border-line bg-card" : "deep blue",
+          ]}
+          data-reveal
+        >
+          <span class="text-[14px]">{city}</span>
+          <span
+            class="mt-1 block font-display text-[1.9rem] leading-none font-bold text-ink tabular-nums"
+            data-tz={tz}
+          >
+            --:--
+          </span>
+        </li>
+      ))}
     </ul>
     <Person slot="lead" entry={lead} mode="lead" />
   </Flow>
@@ -47,11 +120,19 @@ const jsonld = { '@type': 'Service', name: p.title, description: p.description, 
 
 <script>
   let timer: ReturnType<typeof setInterval> | undefined;
-  document.addEventListener('astro:page-load', () => {
+  document.addEventListener("astro:page-load", () => {
     clearInterval(timer);
-    const els = document.querySelectorAll<HTMLElement>('[data-tz]');
+    const els = document.querySelectorAll<HTMLElement>("[data-tz]");
     if (!els.length) return;
-    const tick = () => els.forEach((el) => (el.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: el.dataset.tz }).format(new Date())));
+    const tick = () =>
+      els.forEach(
+        (el) =>
+          (el.textContent = new Intl.DateTimeFormat("en-GB", {
+            hour: "2-digit",
+            minute: "2-digit",
+            timeZone: el.dataset.tz,
+          }).format(new Date())),
+      );
     tick();
     timer = setInterval(tick, 15000);
   });
