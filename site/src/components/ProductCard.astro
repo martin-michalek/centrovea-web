@@ -11,7 +11,7 @@ const { p, i, dark = false } = Astro.props;
     <span class="grid size-11 place-items-center rounded-full bg-sky/15 text-sky transition duration-500 group-hover:rotate-[-45deg] group-hover:bg-sky group-hover:text-white" aria-hidden="true">→</span>
   </div>
   <div class="pop mt-10">
-    <div class="font-serif text-[3.4rem] leading-none text-sky">{p.metric[0]}</div>
+    <div class="font-display text-[2.72rem] leading-none text-sky">{p.metric[0]}</div>
     <div class:list={['mt-1 text-[13px]', dark ? 'text-white/60' : 'text-ink/55']}>{p.metric[1]}</div>
   </div>
   <h3 class="h-card pop mt-8">{p.title}</h3>

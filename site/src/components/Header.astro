@@ -63,13 +63,13 @@ const chevron = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="tr
 <div id="mobile-nav" class="pointer-events-none fixed inset-0 z-40 bg-night/98 pt-[90px] text-white opacity-0 backdrop-blur-xl transition-opacity duration-400 data-[open]:pointer-events-auto data-[open]:opacity-100 lg:hidden">
   <nav class="wrap flex h-full flex-col gap-1 overflow-y-auto pb-10" aria-label="Mobile">
     <p class="eyebrow mt-2 text-sky">Software Engineering</p>
-    <a href={ENG} class="py-2 font-serif text-[2.2rem] leading-tight">Engineering Services</a>
+    <a href={ENG} class="py-2 font-display text-[1.76rem] leading-tight">Engineering Services</a>
     {engLinks.map((l) => <a href={l.href} class="py-1.5 text-white/70">{l.label}</a>)}
     <p class="eyebrow mt-8 text-sky-soft">Management Services</p>
-    <a href={MGMT} class="py-2 font-serif text-[2.2rem] leading-tight">Management Services</a>
-    <a href="/who-we-are/" class="mt-6 py-2 font-serif text-[1.8rem]">Who We Are</a>
-    <a href="/what-we-do/" class="py-2 font-serif text-[1.8rem]">What We Do</a>
-    <a href={DIALOGUE} class="py-2 font-serif text-[1.8rem]">Dialogue</a>
+    <a href={MGMT} class="py-2 font-display text-[1.76rem] leading-tight">Management Services</a>
+    <a href="/who-we-are/" class="mt-6 py-2 font-display text-[1.44rem]">Who We Are</a>
+    <a href="/what-we-do/" class="py-2 font-display text-[1.44rem]">What We Do</a>
+    <a href={DIALOGUE} class="py-2 font-display text-[1.44rem]">Dialogue</a>
     <a href={`${DIALOGUE}?interest=engineering`} class="btn btn-eng mt-8">Book a capacity call</a>
   </nav>
 </div>

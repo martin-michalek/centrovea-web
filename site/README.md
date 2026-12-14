@@ -17,7 +17,7 @@ npm run build      # static site in dist/
 - Tailwind CSS v4 (tokens in `src/styles/global.css`: CI blue `#005EA8`, light blue `#0093D1`, grey `#A3A4A6`)
 - three.js hero scene (`src/components/HeroScene.astro`)
 - GSAP ScrollTrigger + Lenis for scroll reveals and smooth scroll (`src/scripts/motion.ts`)
-- Fonts: Instrument Serif (headings, stands in for the CI serif) and Inter Tight (body), self-hosted via Fontsource
+- Fonts: Manrope (headings) and Inter Tight (body), self-hosted via Fontsource
 
 All motion respects "reduce motion" in the OS settings.
 

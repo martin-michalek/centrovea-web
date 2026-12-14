@@ -17,13 +17,13 @@ const others = products.map((o, i) => ({ o, i })).filter(({ o }) => o.slug !== p
     crumbs={[{ href: '/what-we-do/', label: 'What We Do' }, { href: ENG, label: 'Software Engineering Services' }]}>
     <div class="mt-10 flex flex-wrap items-center gap-6" data-reveal>
       <a href={`${DIALOGUE}?interest=engineering`} class="btn btn-eng">Book a capacity call →</a>
-      <span class="font-serif text-[2.2rem] leading-none text-sky-soft">{p.metric[0]} <span class="font-sans text-[14px] text-white/60">{p.metric[1]}</span></span>
+      <span class="font-display text-[1.76rem] leading-none text-sky-soft">{p.metric[0]} <span class="font-sans text-[14px] text-white/60">{p.metric[1]}</span></span>
     </div>
   </PageHero>
 
   <section class="py-24 sm:py-28">
     <div class="wrap">
-      <p class="max-w-4xl font-serif text-[1.9rem] leading-snug sm:text-[2.4rem]" data-reveal>{p.intro}</p>
+      <p class="max-w-4xl font-display text-[1.52rem] leading-snug sm:text-[1.92rem]" data-reveal>{p.intro}</p>
       <div class="mt-16 grid gap-5 lg:grid-cols-2">
         <div class="rounded-[2rem] bg-mist p-8 sm:p-10" data-reveal>
           <p class="eyebrow text-sky">When it is needed</p>
@@ -43,7 +43,7 @@ const others = products.map((o, i) => ({ o, i })).filter(({ o }) => o.slug !== p
         <div class="mt-16">
           <h2 class="h-section" data-reveal>Typical scopes</h2>
           <div class="mt-8 grid gap-4 md:grid-cols-3">
-            {p.typical.map((t) => <div class="tilt relative rounded-3xl border border-line p-7" data-reveal><span class="glare"></span><p class="pop font-serif text-[1.4rem] leading-snug">{t}</p></div>)}
+            {p.typical.map((t) => <div class="tilt relative rounded-3xl border border-line p-7" data-reveal><span class="glare"></span><p class="pop font-display text-[1.15rem] leading-snug">{t}</p></div>)}
           </div>
         </div>
       )}
@@ -53,8 +53,8 @@ const others = products.map((o, i) => ({ o, i })).filter(({ o }) => o.slug !== p
         <ol class="mt-8 grid gap-4" style={`grid-template-columns:repeat(auto-fit,minmax(200px,1fr))`}>
           {p.process.map((s, i) => (
             <li class="relative rounded-3xl border border-line p-6" data-reveal>
-              <span class="grid size-10 place-items-center rounded-full bg-gradient-to-br from-sky to-brand font-serif text-white">{i + 1}</span>
-              <p class="mt-5 font-serif text-[1.4rem] leading-tight">{s}</p>
+              <span class="grid size-10 place-items-center rounded-full bg-gradient-to-br from-sky to-brand font-display text-white">{i + 1}</span>
+              <p class="mt-5 font-display text-[1.15rem] leading-tight">{s}</p>
             </li>
           ))}
         </ol>
@@ -63,7 +63,7 @@ const others = products.map((o, i) => ({ o, i })).filter(({ o }) => o.slug !== p
       <dl class="mt-20 divide-y divide-line border-y border-line">
         {p.facts.map(([k, v]) => (
           <div class="grid gap-3 py-8 md:grid-cols-[220px_1fr]" data-reveal>
-            <dt class="font-serif text-[1.5rem]">{k}</dt>
+            <dt class="font-display text-[1.2rem]">{k}</dt>
             <dd class="text-ink/70">{v}</dd>
           </div>
         ))}

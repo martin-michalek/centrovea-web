@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter-tight";
-@import "@fontsource/instrument-serif";
-@import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource-variable/manrope";
 
 /* CENTROVEA CI palette: #005EA8 (Management), #0093D1 (Engineering), #A3A4A6 grey, #000 black */
 @theme {
@@ -16,25 +15,26 @@
   --color-mist: #f3f6f9;
   --color-line: #e2e7ed;
   --font-sans: "Inter Tight Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Instrument Serif", "Minion Pro", Georgia, serif;
+  --font-display: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-  body { @apply bg-paper text-ink font-sans; font-size: 17px; line-height: 1.65; }
+  body { @apply bg-paper text-ink font-sans; font-size: 17px; line-height: 1.65; font-weight: 450; }
   ::selection { background: var(--color-sky); color: white; }
   :focus-visible { outline: 2px solid var(--color-sky); outline-offset: 3px; border-radius: 4px; }
-  h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.01em; line-height: 1.05; }
+  h1, h2, h3, .font-display { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.03em; line-height: 1.12; }
+  h1 em, p em { font-style: normal; }
 }
 
 @layer components {
   .wrap { @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8; }
   .eyebrow { @apply inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.22em]; }
   .eyebrow::before { content: ""; @apply h-px w-6 bg-current opacity-60; }
-  .h-display { font-size: clamp(2.8rem, 7.2vw, 6.4rem); }
-  .h-section { font-size: clamp(2.2rem, 4.6vw, 4rem); }
-  .h-card { font-size: clamp(1.6rem, 2.4vw, 2.1rem); }
+  .h-display { font-size: clamp(2.3rem, 5.2vw, 4.3rem); }
+  .h-section { font-size: clamp(1.85rem, 3.6vw, 3.1rem); }
+  .h-card { font-size: clamp(1.35rem, 2vw, 1.7rem); }
   .lead { @apply text-[1.15rem] leading-relaxed sm:text-[1.3rem]; }
 
   .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-semibold transition duration-300; }
@@ -50,8 +50,8 @@
   .tag { @apply inline-flex rounded-full border px-3 py-1 text-[12px] font-medium; }
 
   .prose-c { @apply max-w-[72ch] text-[17px] leading-[1.75] text-ink/80; }
-  .prose-c h2 { @apply mt-14 mb-4 text-[2rem] text-ink; }
-  .prose-c h3 { @apply mt-8 mb-3 text-[1.5rem] text-ink; }
+  .prose-c h2 { @apply mt-14 mb-4 text-[1.6rem] text-ink; }
+  .prose-c h3 { @apply mt-8 mb-3 text-[1.25rem] text-ink; }
   .prose-c p { @apply my-4; }
   .prose-c ul { @apply my-4 list-none space-y-2 pl-0; }
   .prose-c li { @apply relative pl-6; }

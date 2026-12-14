@@ -32,12 +32,12 @@ const cases = [
           <div>
             <span class="font-mono text-[13px] text-sky">CASE 0{i + 1}</span>
             <p class="mt-6 text-[13px] font-semibold uppercase tracking-[.16em] text-ink/50">{c.where}</p>
-            <h2 class="mt-3 text-[2.4rem] leading-tight">{c.title}</h2>
+            <h2 class="mt-3 text-[1.92rem] leading-tight">{c.title}</h2>
           </div>
           <dl class="space-y-6">
             <div><dt class="eyebrow text-sky">Situation</dt><dd class="mt-2 text-ink/75">{c.situation}</dd></div>
             <div><dt class="eyebrow text-sky">Scope</dt><dd class="mt-2 text-ink/75">{c.scope}</dd></div>
-            <div class="rounded-2xl bg-night p-6 text-white"><dt class="eyebrow text-sky">Result</dt><dd class="mt-2 font-serif text-[1.5rem] leading-snug" set:html={c.result} /></div>
+            <div class="rounded-2xl bg-night p-6 text-white"><dt class="eyebrow text-sky">Result</dt><dd class="mt-2 font-display text-[1.2rem] leading-snug" set:html={c.result} /></div>
           </dl>
         </article>
       ))}
