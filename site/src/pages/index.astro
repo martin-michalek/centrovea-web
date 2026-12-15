@@ -2,7 +2,6 @@
 import Base from "../layouts/Base.astro";
 import HeroScene from "../components/HeroScene.astro";
 import Principles from "../components/Principles.astro";
-import RelatedInsights from "../components/RelatedInsights.astro";
 import Cta from "../components/CTA.astro";
 import site from "../data/site.json";
 const jsonld = {
@@ -174,6 +173,5 @@ const jsonld = {
   </section>
 
   <Principles />
-  <RelatedInsights limit={1} heading="Latest Insight" />
   <Cta />
 </Base>

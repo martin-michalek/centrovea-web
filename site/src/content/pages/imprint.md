@@ -1,8 +1,15 @@
 ---
-title: "Imprint"
+title: Imprint
 ---
 
-CENTROVEA Management Services s.r.o.<br>(a limited liability company)<br>OC RETRO Building<br>Nevädzová 6/F<br>821 01 Bratislava 2 – Ružinov<br>Slovak Republic<br>info(at)centrovea.com<br>www.centrovea.com
+CENTROVEA Management Services s.r.o.\
+(a limited liability company)\
+OC RETRO Building\
+Nevädzová 6/F\
+821 01 Bratislava 2 – Ružinov\
+Slovak Republic\
+info(at)centrovea.com\
+[www.centrovea.com](http://www.centrovea.com)
 
 CENTROVEA Management Services s.r.o. is a limited liability company registered in the Commercial Register of the Municipal Court Bratislava III, Slovak Republic, Section Sro, Insert No. 53301/B.
 

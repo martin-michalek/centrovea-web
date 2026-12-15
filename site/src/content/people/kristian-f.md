@@ -1,12 +1,13 @@
 ---
 name: "Kristian Fodor"
 initials: KF
+summary: "Kristian Fodor founded CENTROVEA in 2008 and has more than 20 years of professional experience."
 order: 1
 lead: management
 role: "CENTROVEA™ Core · Management Services"
 ---
 
-Kristian Fodor founded CENTROVEA in 2008 and has more than 20 years of professional experience. His competence areas are:
+His competence areas are:
 
 - operating performance and cost;
 - governance and transaction readiness;

@@ -155,7 +155,6 @@ const labels = [
   "Request a proposal",
   "More →",
   "Full profile",
-  "Download the questionnaire (PDF)",
   "Show available slots",
   "Explore CENTROVEA™ Core →",
   "Explore CENTROVEA™ Code →",

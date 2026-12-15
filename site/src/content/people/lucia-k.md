@@ -1,10 +1,11 @@
 ---
 name: "Lucia K."
 initials: LK
+summary: "Lucia’s competence areas are process design and optimisation, quality management and ISO standards, risk assessment, environmental safety and information security, with particular depth in healthcare."
 order: 7
 ---
 
-Lucia's competence areas are process design and optimisation, quality management and ISO standards, risk assessment, environmental safety and information security, with particular depth in healthcare. In a 20-year career as a process and quality manager, she has worked in private and public organisations ranging from small companies to large groups. She has led more than 100 process-optimisation projects. She has also embedded process management systems and ISO standards into the daily routines of the organisations she has worked for.
+In a 20-year career as a process and quality manager, she has worked in private and public organisations ranging from small companies to large groups. She has led more than 100 process-optimisation projects. She has also embedded process management systems and ISO standards into the daily routines of the organisations she has worked for.
 
 In healthcare, Lucia:
 

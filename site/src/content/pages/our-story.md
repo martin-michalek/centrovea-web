@@ -1,7 +1,7 @@
 ---
-title: "Our Story"
-metaTitle: "Our Story · CENTROVEA™"
-description: "Founded in 2008 to close the gap between strategic intent and execution control in regulated, capital-intensive environments."
+title: Our Story
+metaTitle: Our Story · CENTROVEA™
+description: Founded in 2008 to close the gap between strategic intent and execution control in regulated, capital-intensive environments.
 ---
 
 CENTROVEA™ was established to address a recurring gap between strategic intent and execution control in complex, regulated and capital-intensive environments.

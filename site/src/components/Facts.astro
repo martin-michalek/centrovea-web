@@ -1,0 +1,23 @@
+---
+// Key facts: the figure of each fact is repeated large above it, as decoration.
+interface Props {
+  facts: { figure: string; unit?: string; text: string }[];
+}
+---
+
+<ul>
+  {Astro.props.facts.map((f) => (
+    <li>
+      <span class="fig" aria-hidden="true">
+        {f.unit ? (
+          <>
+            {f.figure} <small>{f.unit}</small>
+          </>
+        ) : (
+          f.figure
+        )}
+      </span>
+      {f.text}
+    </li>
+  ))}
+</ul>

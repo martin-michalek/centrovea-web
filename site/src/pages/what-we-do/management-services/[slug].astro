@@ -1,14 +1,14 @@
 ---
+import { render } from "astro:content";
 import Base from "../../../layouts/Base.astro";
 import PageHero from "../../../components/PageHero.astro";
-import Flow from "../../../components/Flow.astro";
 import CaseTeaser from "../../../components/CaseTeaser.astro";
-import RelatedInsights from "../../../components/RelatedInsights.astro";
 import Cta from "../../../components/CTA.astro";
 import { MGMT, cases, mandates } from "../../../lib/content";
 export const getStaticPaths = async () =>
   (await mandates()).map((m) => ({ params: { slug: m.id }, props: { m } }));
 const { m } = Astro.props;
+const { Content } = await render(m);
 const crumbs = [
   { label: "What We Do", href: "/what-we-do/" },
   { label: "Management Services", href: MGMT },
@@ -38,7 +38,7 @@ const jsonld = {
     crumbs={crumbs}
   />
   <div data-draft={m.data.draft ? "true" : undefined}>
-    <Flow html={m.rendered!.html} />
+    <Content />
     <section class="deep py-20 sm:py-28">
       <div class="grid-lines absolute inset-0 -z-1"></div>
       <div class="wrap">
@@ -54,6 +54,5 @@ const jsonld = {
       </div>
     </section>
   </div>
-  <RelatedInsights line="management" />
   <Cta line="management" />
 </Base>

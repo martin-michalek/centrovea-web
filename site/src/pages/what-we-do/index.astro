@@ -2,19 +2,38 @@
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import PageHero from "../../components/PageHero.astro";
-import Flow from "../../components/Flow.astro";
+import Intro from "../../components/Intro.astro";
 import Principles from "../../components/Principles.astro";
 import Cta from "../../components/CTA.astro";
 import site from "../../data/site.json";
-import { page, sections } from "../../lib/content";
-const p = await page("what-we-do");
-const [intro, clarity] = sections(p.html);
+import { ENG, MGMT } from "../../lib/content";
+const p = {
+  title: "What We Do",
+  metaTitle: "What We Do · CENTROVEA™",
+  description:
+    "Management Services under contracted executive authority, and Software Engineering Services delivered as a managed capability.",
+};
 const sectors = await getCollection("sectors", (s) => s.data.visible);
 ---
 
 <Base {...p}>
   <PageHero title={p.title} />
-  <Flow html={intro.body} />
+  <Intro opening="CENTROVEA™ Management Services (CENTROVEA™) works in two areas:">
+    <ul>
+      <li>
+        CENTROVEA™ Core: owner-aligned mandates under contracted executive
+        authority.
+      </li>
+      <li>
+        CENTROVEA™ Code: software engineering services for clients that run
+        complex technical systems.
+      </li>
+    </ul>
+    <p>
+      The two services are presented below as Part A and Part B, each with its
+      own page.
+    </p>
+  </Intro>
   <section class="pb-24 sm:pb-32">
     <div class="wrap grid gap-5 lg:grid-cols-2">
       {site.services.map((s, i) => (
@@ -80,7 +99,56 @@ const sectors = await getCollection("sectors", (s) => s.data.visible);
       <h2 data-reveal>
         <span data-draft="true">Clarity</span>
       </h2>
-      <div class="flow mt-6" set:html={clarity.body} />
+      <div class="flow mt-6">
+        <p data-draft="true">
+          Before any work begins, the client knows what will be delivered, by
+          whom, from when, on what terms and how the engagement ends.
+        </p>
+        <ul data-draft="true">
+          <li>
+            <strong>Who answers for the result.</strong> One CENTROVEA™ lead
+            carries responsibility for the outcome, within authority agreed in
+            the contract.
+          </li>
+          <li>
+            <strong>Who does the work.</strong> CENTROVEA™ deploys senior people
+            only, and the client knows who they are before the work starts.
+          </li>
+          <li>
+            <strong>When it starts.</strong> The start date is fixed in the
+            proposal and counted in weeks, not months.{" "}
+            <a href={`${MGMT}#key-facts`}>Core key facts →</a>{" "}
+            <a href={`${ENG}#key-facts`}>Code key facts →</a>
+          </li>
+          <li>
+            <strong>What the commitment is.</strong> The fee and what it covers
+            are agreed in writing before deployment, so the client's commitment
+            is known from the outset. <a href={`${MGMT}#fees`}>Fees →</a>{" "}
+            <a href={`${ENG}#how-pricing-works`}>How Pricing Works →</a>
+          </li>
+          <li>
+            <strong>How it ends.</strong> Exit terms and the handover are agreed
+            at the start, and the work results remain with the client.
+          </li>
+          <li>
+            <strong>Where information stays.</strong> Confidentiality is agreed
+            before the first detailed conversation, and client information is
+            handled under European data-protection rules.
+          </li>
+          <li>
+            <strong>How the disciplines connect.</strong> Where an operating
+            result depends on technical systems, the client works with one firm
+            that is accountable for both the management mandate and the software
+            delivery.
+          </li>
+        </ul>
+        <p data-draft="true">
+          The four principles behind every engagement are set out under{" "}
+          <a href="#how-every-engagement-starts">
+            How Every Engagement Starts. →
+          </a>
+        </p>
+      </div>
     </div>
   </section>
   <Principles />

@@ -8,6 +8,7 @@ const line = z.enum(["management", "engineering"]);
 const draft = z.boolean().default(false);
 
 export const collections = {
+  // Prose pages with one shared layout, see src/lib/markdown-sections.ts and src/pages/[page].astro.
   pages: defineCollection({
     loader: md("pages"),
     schema: z.object({
@@ -15,6 +16,7 @@ export const collections = {
       metaTitle: z.string().optional(),
       description: z.string().optional(),
       drawing: z.string().optional(),
+      cta: z.string().optional(), // Dialogue interest of the closing CTA band
     }),
   }),
   mandates: defineCollection({
@@ -63,20 +65,11 @@ export const collections = {
     schema: z.object({
       name: z.string(),
       initials: z.string(),
+      // opening of the profile: the whole text on cards, continued by the body in the full profile
+      summary: z.string(),
       order: z.number(),
       lead: line.optional(),
       role: z.string().optional(),
-    }),
-  }),
-  insights: defineCollection({
-    loader: md("insights"),
-    schema: z.object({
-      title: z.string(),
-      author: z.string(),
-      date: z.coerce.date(),
-      line,
-      summary: z.string(),
-      canonical: z.url().optional(),
     }),
   }),
   sectors: defineCollection({

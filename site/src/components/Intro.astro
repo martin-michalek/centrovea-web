@@ -1,0 +1,30 @@
+---
+// Untitled first section of a page: the opening line large, the rest (slot) beside it.
+// Pass the opening as a prop, or as slot "opening" when it needs markup.
+interface Props {
+  opening?: string;
+}
+const rest = Astro.slots.has("default");
+---
+
+<section class="py-20 sm:py-28">
+  <div
+    class:list={[
+      "wrap grid gap-x-16 gap-y-8",
+      rest && "lg:grid-cols-[1.1fr_1fr]",
+    ]}
+  >
+    <p class="opening max-w-4xl" data-reveal>
+      {Astro.slots.has("opening") ? (
+        <slot name="opening" />
+      ) : (
+        Astro.props.opening
+      )}
+    </p>
+    {rest && (
+      <div class="flow" data-reveal>
+        <slot />
+      </div>
+    )}
+  </div>
+</section>

@@ -1,6 +1,8 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
+import { satteri } from '@astrojs/markdown-satteri';
+import { markdownAccordion, markdownSections } from './src/lib/markdown-sections.ts';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -33,5 +35,15 @@ export default defineConfig({
   base,
   trailingSlash: 'ignore',
   integrations: [prefixLinks],
+  markdown: {
+    processor: satteri({
+      hastPlugins: [
+        markdownSections('pages'),
+        markdownSections('mandates'),
+        markdownSections('products', { Process: 'v-steps' }),
+        markdownAccordion('faq.md'),
+      ],
+    }),
+  },
   vite: { plugins: [tailwindcss()] },
 });

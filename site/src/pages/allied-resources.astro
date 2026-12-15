@@ -1,0 +1,82 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Section from "../components/Section.astro";
+import Intro from "../components/Intro.astro";
+import resources from "../data/resources.json";
+import { flags } from "../config";
+const p = { title: "Allied Resources" };
+// an accordion is shown only once it holds a document
+const docs = (
+  resources as {
+    title: string;
+    text: string;
+    documents: { label: string; href: string }[];
+  }[]
+).filter(
+  (r) =>
+    r.documents.length &&
+    (flags.newsletter || !r.title.includes("Newsletters")),
+);
+---
+
+<Base {...p}>
+  <PageHero title={p.title} drawing="documents" />
+  {docs.length > 0 && (
+    <section class="wrap pt-14">
+      {docs.map((r) => (
+        <details>
+          <summary>{r.title}</summary>
+          <div>
+            <p>{r.text}</p>
+            <ul class="mt-4">
+              {r.documents.map((d) => (
+                <li>
+                  <a class="link" href={d.href}>
+                    {d.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </details>
+      ))}
+    </section>
+  )}
+  <Intro opening="This section provides access to a range of digital documents relevant to CENTROVEA™ and its business and community engagements, including selected material from external sources." />
+  <Section id="disclaimer" title="Disclaimer" class="text-[15px]" tint>
+    <p>
+      The information on this website ("Information") is provided for
+      information only and must not be used as the basis for decisions in any
+      specific context. It is not investment, financial, legal, tax or other
+      professional advice. The Information represents the views of CENTROVEA™
+      and its associated entities ("CENTROVEA™"), derived from publicly
+      available sources. It does not claim to be complete. It is not a formal
+      agreement, an offer, an invitation to make an offer, or advice to enter
+      into or refrain from any transaction or to take or avoid any specific
+      action.
+    </p>
+    <p>
+      The Information contains forward-looking statements. Such statements do
+      not relate only to historical or current facts and often use words such as
+      "may", "will", "expects", "believes", "anticipates", "plans", "estimates",
+      "projects", "aims", "predicts" or "seeks", their negative forms, or
+      similar expressions. Statements about the ambitions, strategies or
+      objectives of CENTROVEA™ are also forward-looking. They reflect the
+      present intentions, beliefs, expectations, estimates and forecasts of
+      CENTROVEA™. They are not assurances of future performance, and involve
+      risks, uncertainties, assumptions and other factors that may cause actual
+      outcomes to differ materially.
+    </p>
+    <p>
+      All representations and views in the Information are given in good faith,
+      on the basis that they will not be relied upon alone. Independent
+      professional advice and your own evaluation are recommended. CENTROVEA™
+      accepts no responsibility or liability for any loss arising from reliance
+      on the Information or any part of it. CENTROVEA™ is not obliged to update
+      the Information or correct any inaccuracies in it. All trademarks, service
+      marks, trade names and logos mentioned belong to their respective owners,
+      who retain all rights to their use.
+    </p>
+  </Section>
+</Base>

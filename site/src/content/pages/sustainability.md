@@ -1,5 +1,5 @@
 ---
-title: "Sustainability"
+title: Sustainability
 drawing: leaves
 ---
 

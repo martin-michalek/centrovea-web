@@ -1,8 +1,7 @@
 ---
-// Shown after the form was sent. The call slots appear once BOOKING_URL is set, and load only on click.
+// Shown after the form was sent.
 import Base from "../../layouts/Base.astro";
 import PageHero from "../../components/PageHero.astro";
-import { BOOKING_URL } from "../../config";
 ---
 
 <Base
@@ -14,36 +13,4 @@ import { BOOKING_URL } from "../../config";
     title="Thank You"
     lead="Thank you. Your enquiry has been received and will be answered within two working days."
   />
-  {BOOKING_URL && (
-    <section class="wrap py-14" data-draft="true">
-      <p class="lead">Would you like to fix a 30-minute call now?</p>
-      <button
-        id="slots"
-        type="button"
-        data-url={BOOKING_URL}
-        class="btn btn-neutral mt-6"
-      >
-        Show available slots
-      </button>
-    </section>
-  )}
 </Base>
-<script>
-  document.addEventListener("astro:page-load", () => {
-    const b = document.getElementById("slots");
-    b?.addEventListener("click", () => {
-      const url = new URL(b.dataset.url!);
-      url.searchParams.set(
-        "interest",
-        new URLSearchParams(location.search).get("interest") ?? "",
-      );
-      b.replaceWith(
-        Object.assign(document.createElement("iframe"), {
-          src: url.href,
-          title: "Available slots",
-          className: "mt-6 h-[720px] w-full border border-line",
-        }),
-      );
-    });
-  });
-</script>

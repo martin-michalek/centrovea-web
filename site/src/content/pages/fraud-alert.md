@@ -1,5 +1,5 @@
 ---
-title: "Fraud Alert"
+title: Fraud Alert
 ---
 
 CENTROVEA™ is committed to protecting the integrity of its communications and protecting its stakeholders from fraud. We wish to alert the public that certain individuals and entities, in several countries, are falsely claiming to represent CENTROVEA™. They have used emails, social media and phone calls, and their approaches can be sophisticated and difficult to recognise at once.

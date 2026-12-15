@@ -1,26 +1,13 @@
 ---
-// mode: full = whole profile open; card = first lines, rest on click; lead = short card for the service pages
-import type { CollectionEntry } from "astro:content";
+// mode: full = whole profile open; card = summary, rest on click; lead = summary + link, for the service pages
+import { render, type CollectionEntry } from "astro:content";
 interface Props {
   entry: CollectionEntry<"people">;
   mode: "full" | "card" | "lead";
 }
 const { entry, mode } = Astro.props;
 const p = entry.data;
-const html = entry.rendered!.html;
-const first = html.match(/^\s*<p>.*?<\/p>(\s*<ul>.*?<\/ul>)?/s)![0];
-// board cards: the first sentence names the competence areas
-const sentence = first.match(/^\s*<p>(.*?[.:])(?=\s|<\/p>)/s)![1];
-const short =
-  mode === "card"
-    ? `<p>${sentence}</p>${sentence.endsWith(":") ? first.slice(first.indexOf("<ul>")) : ""}`
-    : first;
-const rest =
-  mode === "card"
-    ? html
-        .replace(short.includes("<ul>") ? first : sentence, "")
-        .replace(/^\s*<p>\s*<\/p>/, "")
-    : "";
+const { Content } = await render(entry);
 ---
 
 <article
@@ -44,24 +31,26 @@ const rest =
     </span>
     {mode === "card" && <h3>{p.name}</h3>}
   </div>
-  <div class="min-w-0 flex-1">
+  <div class:list={["min-w-0 flex-1", mode === "card" && "flex flex-col"]}>
     {mode !== "card" && <h3 class="!text-[1.7rem]">{p.name}</h3>}
     {mode !== "card" && p.role && (
       <p class="mt-1 font-semibold text-accent">{p.role}</p>
     )}
-    <div
-      class:list={["flow max-w-[72ch]", mode === "card" ? "mt-4" : "mt-4"]}
-      set:html={mode === "full" ? html : short}
-    />
+    <div class:list={["flow mt-4 max-w-[72ch]", mode === "card" && "mb-2"]}>
+      <p>{p.summary}</p>
+      {mode === "full" && <Content />}
+    </div>
     {mode === "lead" && (
       <a class="link mt-3" href={`/who-we-are/#${entry.id}`}>
         Full profile →
       </a>
     )}
     {mode === "card" && (
-      <details class="more mt-2">
+      <details class="more mt-auto">
         <summary aria-label={`Full profile of ${p.name}`}>Full profile</summary>
-        <div class="flow pt-2" set:html={rest} />
+        <div class="flow pt-2">
+          <Content />
+        </div>
       </details>
     )}
   </div>

@@ -1,0 +1,14 @@
+---
+// Numbered step cards, see .steps in global.css.
+interface Props {
+  items: string[];
+}
+---
+
+<ul class="steps">
+  {Astro.props.items.map((step) => (
+    <li>
+      <strong>{step}</strong>
+    </li>
+  ))}
+</ul>

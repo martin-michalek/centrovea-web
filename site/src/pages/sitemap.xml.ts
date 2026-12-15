@@ -1,17 +1,10 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
-import { flags } from "../config";
 import { ENG, MGMT, mandates, products } from "../lib/content";
 
 export const GET: APIRoute = async ({ site }) => {
   const root = import.meta.env.BASE_URL.replace(/\/$/, "");
   const sectors = await getCollection("sectors", (s) => s.data.visible);
-  const insights = flags.insights
-    ? [
-        "/insights/",
-        ...(await getCollection("insights")).map((i) => `/insights/${i.id}/`),
-      ]
-    : [];
   const paths = [
     "/",
     "/who-we-are/",
@@ -34,7 +27,6 @@ export const GET: APIRoute = async ({ site }) => {
       "privacy-policy",
     ].map((p) => `/${p}/`),
     ...sectors.map((s) => `/sectors/${s.id}/`),
-    ...insights,
   ];
   const urls = paths
     .map((p) => `<url><loc>${new URL(root + p, site)}</loc></url>`)

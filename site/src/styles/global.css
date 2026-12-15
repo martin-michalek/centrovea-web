@@ -510,6 +510,8 @@
 .js [data-reveal] {
     opacity: 0;
     transform: translateY(28px);
+    /* GSAP drives the reveal; a CSS transition (e.g. on .card) would drag every frame behind it */
+    transition: none;
 }
 
 .js [data-reveal="scale"] {

@@ -1,29 +1,41 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import PageHero from "../../../components/PageHero.astro";
-import Flow from "../../../components/Flow.astro";
+import Section from "../../../components/Section.astro";
+import Intro from "../../../components/Intro.astro";
+import Steps from "../../../components/Steps.astro";
+import Subhead from "../../../components/Subhead.astro";
+import Facts from "../../../components/Facts.astro";
+import { Content as Faq } from "../../../content/faq.md";
 import CaseTeaser from "../../../components/CaseTeaser.astro";
 import Person from "../../../components/Person.astro";
-import RelatedInsights from "../../../components/RelatedInsights.astro";
 import Cta from "../../../components/CTA.astro";
 import site from "../../../data/site.json";
-import { ENG, page, cases, people, products } from "../../../lib/content";
-const p = await page("software-engineering");
+import { ENG, cases, people, products } from "../../../lib/content";
+const p = {
+  title: "Software Engineering Services",
+  metaTitle: "Software Engineering Services · CENTROVEA™",
+  description:
+    "Senior engineers and a named lead who own a release, a module or a migration. Profiles in 2 working days, start within 10 working days.",
+};
+const facts = [
+  {
+    figure: "7+",
+    unit: "years",
+    text: "7+ years of professional coding experience per engineer",
+  },
+  { figure: "48", unit: "hours", text: "Profiles within 48 hours" },
+  { figure: "10", unit: "days", text: "Start within 10 working days" },
+  {
+    figure: "In writing",
+    text: "Scope and price agreed in writing before work begins",
+  },
+];
 const crumbs = [{ label: "What We Do", href: "/what-we-do/" }];
 const lead = (await people()).find((x) => x.data.lead === "engineering")!;
 const teasers = (await cases("engineering")).filter((c) =>
   ["railway", "publisher", "public-health"].includes(c.id),
 );
-const variants = {
-  "key-facts": "v-facts",
-  "pilot-pod": "blue",
-  products: "wide",
-  references: "wide",
-  "ai-assisted-delivery": "deep",
-  technologies: "v-cards three dense deep",
-  faq: "accordion",
-  focus: "v-focus",
-};
 const cities = [
   ["Bratislava", "Europe/Bratislava"],
   ["Vienna", "Europe/Vienna"],
@@ -50,8 +62,54 @@ const jsonld = {
     drawing="nodes"
     crumbs={crumbs}
   />
-  <Flow html={p.html} variants={variants}>
-    <div slot="products" class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+  <Intro opening="Hiring a senior engineer in Zurich, Munich, Vienna or Dublin can take several months. Freelancers come and go. Large outsourcing firms require long procurement processes and assign whoever is available. Release dates, meanwhile, do not move.">
+    <p data-draft="true">
+      CENTROVEA™ provides senior engineering capacity as a managed capability.
+      It is not a staffing agency: its clients contract a result, not a list of
+      people. CENTROVEA™ takes responsibility for a defined scope. Its own
+      senior engineers deliver it under a named CENTROVEA™ lead, and it is built
+      for a clean handover.
+    </p>
+    <p data-draft="true">
+      CENTROVEA™ works for software companies, industrial and infrastructure
+      clients, and digital-product businesses. It works either directly or as a
+      subcontractor, and delivers defined systems built for handover. Its
+      primary markets are the EEA and Switzerland.
+    </p>
+    <p>
+      When CENTROVEA™ works as named senior capacity within a partner’s team, it
+      never approaches the partner’s clients.
+    </p>
+  </Intro>
+  <Section id="key-facts" title="Key Facts" class="v-facts" wide tint>
+    <Facts facts={facts} />
+  </Section>
+  <Section id="pilot-pod" title="How to Start" draftTitle class="blue" deep>
+    <Subhead title="Pilot Pod">
+      <p>
+        The Pilot Pod is four weeks of productive work on the client’s own
+        backlog. It is delivered by two senior engineers and a CENTROVEA™ lead.
+        Its scope and price are agreed in writing before it begins. The pilot
+        can be ended with five working days’ notice, and the client keeps all
+        work results.
+      </p>
+    </Subhead>
+    <Subhead id="technical-analysis" title="Technical Analysis">
+      <p data-draft="true">
+        For modernisation work, the entry is the one-week technical analysis
+        described under Modernisation Sprint. The client keeps the analysis and
+        the scope whether or not the project follows.
+      </p>
+    </Subhead>
+  </Section>
+  <Section id="products" title="Products" wide>
+    <p>
+      The four products follow the life cycle of a system. CENTROVEA™ builds and
+      extends it (Delivery Pod), renews its legacy parts (Modernisation Sprint),
+      strengthens the client’s own team (Senior Engineer on Demand), and runs it
+      after delivery (Operation and Support).
+    </p>
+    <div slot="after" class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
       {(await products()).map((x, i) => (
         <a
           href={`${ENG}${x.id}/`}
@@ -79,7 +137,9 @@ const jsonld = {
         </a>
       ))}
     </div>
-    <div slot="references">
+  </Section>
+  <Section id="references" title="References" wide tint>
+    <div slot="after">
       <div class="grid gap-5 md:grid-cols-3">
         {teasers.map((c) => (
           <CaseTeaser entry={c} />
@@ -89,8 +149,188 @@ const jsonld = {
         References →
       </a>
     </div>
+  </Section>
+  <Section
+    id="ai-assisted-delivery"
+    title="AI-Assisted Delivery Under Engineering Control"
+    draftTitle
+    deep
+  >
+    <p data-draft="true">
+      CENTROVEA™ uses AI coding agents only inside verification gates: every
+      change passes a build, automated tests, documentation and human review,
+      and no source code leaves the client’s network. In one platform, this
+      raised the release rhythm from once every two weeks to every other working
+      day. In another, 200 tickets were delivered in two days, each with full
+      evidence.
+    </p>
+  </Section>
+  <Section id="how-pricing-works" title="How Pricing Works">
+    <p>
+      CENTROVEA™ does not publish rates or price lists. Senior engineering is
+      not a standard product, and every engagement is priced individually. The
+      price follows from three factors:
+    </p>
+    <ul>
+      <li>
+        the amount of work needed to deliver the result to a high standard;
+      </li>
+      <li>the seniority of the engineers the engagement requires;</li>
+      <li>the involvement of third parties, where necessary.</li>
+    </ul>
+    <p>
+      This is how established professional services firms work. A price is only
+      reliable once the scope is understood. A published rate would say nothing
+      about what a specific result costs, and a package price would fit no
+      client exactly. Every proposal therefore sets out the scope, the team, the
+      timeline and the price in one document, agreed in writing before work
+      begins, so that the client decides on a complete and binding basis.
+    </p>
+  </Section>
+  <Section id="how-we-operate" title="How We Operate" tint>
+    <p data-draft="true">
+      Every engagement follows the{" "}
+      <a href="/what-we-do/#how-every-engagement-starts">
+        same four principles
+      </a>{" "}
+      as Management Services: a written scope, a named lead, agreed authority
+      and a clear end.
+    </p>
+    <p>
+      Every engagement is governed by a written scope. The scope defines the
+      deliverables, the team, the reporting and the handover, and is agreed
+      before work begins. A named CENTROVEA™ lead is accountable to the client
+      for scope, quality and communication from the first call through to
+      handover.
+    </p>
+    <p data-draft="true">
+      CENTROVEA™ engineers work in the client’s repositories, tools and agile
+      rituals. They are productive from the second week. Every change is
+      code-reviewed, automated tests are part of every delivery, and
+      architecture decisions are documented. Each engagement ends with
+      documentation, runbooks and knowledge transfer, so that the client’s team
+      takes full ownership of the result.
+    </p>
+    <p>
+      All work results and intellectual property pass to the client on payment.
+      CENTROVEA™ contracts as a service provider responsible for delivery, never
+      as personnel leasing. In Switzerland, engagements are contracted as a
+      defined work package under Swiss law (Auftrag or Werkvertrag).
+    </p>
+    <p>
+      Engineers work only in the client’s repositories and systems, with access
+      that the client grants and can withdraw at any time. Every engineer is
+      bound by an NDA that remains in force after the engagement, and works on a
+      company-managed, encrypted device. Personal data is processed in line with
+      the GDPR, and a data processing agreement is signed on request. Invoices
+      are issued monthly in EUR, against the agreed monthly scope or milestones,
+      with VAT treated according to the client’s country. Progress is reviewed
+      with the client every month.
+    </p>
+    <Steps
+      items={[
+        "Introductory call",
+        "Profiles within 48 hours",
+        "Written scope",
+        "Start within 10 working days",
+        "Delivery in the client's rhythm",
+        "Handover",
+      ]}
+    />
+  </Section>
+  <Section
+    id="technologies"
+    title="Technologies"
+    class="v-cards three dense"
+    wide
+    deep
+  >
+    <p>
+      CENTROVEA™ engineers work at senior level in the following technologies.
+      Work is accepted only where it can be delivered at senior level.
+    </p>
+    <ul>
+      <li>
+        <strong>Languages:</strong> Java (up to Java 25), Kotlin, TypeScript and
+        JavaScript, C#, SQL (PostgreSQL, T-SQL), Python, Go
+      </li>
+      <li>
+        <strong>Backend frameworks:</strong> Spring Boot and the Spring
+        framework, ASP.NET Core and .NET (up to .NET 10), Blazor, Jakarta EE,
+        Node.js
+      </li>
+      <li>
+        <strong>Frontend:</strong> Angular, React, Next.js, design systems and
+        shared component libraries, micro-frontends
+      </li>
+      <li>
+        <strong>Databases:</strong> PostgreSQL, Microsoft SQL Server, Oracle
+        Database, Redis, MongoDB
+      </li>
+      <li>
+        <strong>Messaging and integration:</strong> Apache Kafka and Kafka
+        Streams, ActiveMQ, Apache Camel, REST, SOAP, GraphQL, WebSocket,
+        Server-Sent Events; industrial protocols OPC UA and MQTT
+      </li>
+      <li>
+        <strong>Cloud and DevOps:</strong> Microsoft Azure, Amazon Web Services,
+        Red Hat OpenShift, Kubernetes, Docker; GitLab CI/CD, GitHub Actions,
+        Azure DevOps, Jenkins
+      </li>
+      <li>
+        <strong>Testing, quality and observability:</strong> JUnit, Spring Boot
+        Test, Testcontainers, Jest, Vitest, Cypress, Playwright, Gatling load
+        testing, SonarQube, JaCoCo; ELK stack, Grafana, application performance
+        monitoring
+      </li>
+      <li>
+        <strong>Security:</strong> OAuth 2.0 and OpenID Connect, Keycloak,
+        Microsoft Entra ID, OWASP Top 10
+      </li>
+      <li>
+        <strong>Applied AI:</strong> LLM integration, orchestration of AI coding
+        agents with verification gates, Model Context Protocol (MCP), private
+        semantic code search on local models
+      </li>
+      <li>
+        <strong>Architecture:</strong> decomposition of monoliths into services,
+        event-driven and modular architectures, legacy migration (from .NET
+        Framework to current .NET, and from older Java to current Java and
+        Kotlin)
+      </li>
+    </ul>
+  </Section>
+  <Section id="where-we-engage" title="Where We Engage">
+    <p>
+      <strong>In software and technical systems:</strong>
+    </p>
+    <ul>
+      <li>
+        infrastructure and industrial operators that need software for
+        monitoring, control and asset management
+      </li>
+      <li>
+        software companies and development organisations that lack senior
+        engineering capacity for a defined system or release
+      </li>
+      <li>legacy software that needs redesign, migration or modernisation</li>
+      <li>digital-product businesses that are rebuilding their platform</li>
+    </ul>
+  </Section>
+  <Section
+    id="delivered-from-bratislava"
+    title="Delivered from Bratislava"
+    tint
+  >
+    <p data-draft="true">
+      CENTROVEA™ engineers work from Bratislava, in the same time zone as
+      Vienna, Munich and Zurich, and one hour ahead of London and Dublin.
+      Stand-ups take place at the client’s time, and no work is handed over
+      overnight. Workshops and critical phases take place on site in the DACH
+      region when required.
+    </p>
     <ul
-      slot="delivered-from-bratislava"
+      slot="after"
       class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3"
       aria-label="Local time"
     >
@@ -112,9 +352,19 @@ const jsonld = {
         </li>
       ))}
     </ul>
-    <Person slot="lead" entry={lead} mode="lead" />
-  </Flow>
-  <RelatedInsights line="engineering" />
+  </Section>
+  <Section id="faq" title="Frequently Asked Questions">
+    <Faq />
+  </Section>
+  <Section id="focus" title="Focus" class="v-focus" wide tint>
+    <p>
+      Senior engineering capacity that takes responsibility for a defined system
+      and delivers it, documented and ready for handover.
+    </p>
+  </Section>
+  <Section id="lead" title="Who Leads Software Engineering">
+    <Person slot="after" entry={lead} mode="lead" />
+  </Section>
   <Cta line="engineering" />
 </Base>
 

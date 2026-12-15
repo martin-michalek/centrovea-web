@@ -1,5 +1,5 @@
 ---
-title: "Compliance"
+title: Compliance
 ---
 
 The corporate mission of CENTROVEA Management Services s.r.o. rests on ethical integrity and strict compliance with the law. The foundation of its ethical framework is the CENTROVEA™ Code of Conduct, a comprehensive guide to maintaining ethical and legal standards in business. CENTROVEA™ and all its affiliated entities share this commitment.

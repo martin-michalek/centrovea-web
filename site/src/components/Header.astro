@@ -1,6 +1,5 @@
 ---
 import site from "../data/site.json";
-import { flags } from "../config";
 const at = (p: string) =>
   Astro.url.pathname
     .replace(import.meta.env.BASE_URL.replace(/\/$/, ""), "")
@@ -86,14 +85,6 @@ const chevron =
       <a href="/dialogue/" class="btn btn-neutral ml-3 !min-h-11 !py-2">
         Dialogue
       </a>
-      {flags.german && (
-        <span class="ml-3">
-          EN ·{" "}
-          <a href="/de/" lang="de">
-            DE
-          </a>
-        </span>
-      )}
     </nav>
 
     <button

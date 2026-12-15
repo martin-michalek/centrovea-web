@@ -1,6 +1,5 @@
 ---
 import { getCollection } from "astro:content";
-import { flags } from "../config";
 import { ENG, MGMT } from "../lib/content";
 const sectors = await getCollection("sectors", (s) => s.data.visible);
 const cols: [string, [string, string][]][] = [
@@ -24,9 +23,6 @@ const cols: [string, [string, string][]][] = [
       ["Sustainability", "/sustainability/"],
       ["Careers", "/careers/"],
       ["Allied Resources", "/allied-resources/"],
-      ...(flags.insights
-        ? [["Insights", "/insights/"] as [string, string]]
-        : []),
       ["Fraud Alert", "/fraud-alert/"],
     ],
   ],

@@ -1,0 +1,13 @@
+---
+// A titled block inside a Section's text column.
+interface Props {
+  title: string;
+  id?: string;
+}
+const { title, id } = Astro.props;
+---
+
+<div class="sub">
+  <h3 id={id}>{title}</h3>
+  <slot />
+</div>

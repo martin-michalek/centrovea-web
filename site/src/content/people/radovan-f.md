@@ -1,10 +1,11 @@
 ---
 name: "Radovan F."
 initials: RF
+summary: "Radovan’s competence areas are metrology and calibration, quality management systems, environmental safety and information security."
 order: 6
 ---
 
-Radovan's competence areas are metrology and calibration, quality management systems, environmental safety and information security. He has more than 20 years of experience in leadership and technical roles in the public and private sectors. He has:
+He has more than 20 years of experience in leadership and technical roles in the public and private sectors. He has:
 
 - managed calibration laboratories;
 - implemented and maintained ISO-compliant quality management systems;

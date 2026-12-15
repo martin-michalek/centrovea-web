@@ -1,5 +1,5 @@
 ---
-title: "Privacy Policy"
+title: Privacy Policy
 ---
 
 CENTROVEA Management Services s.r.o. and its subsidiaries and affiliates (together, "CENTROVEA™", "we", "us" or "our") recognise the importance of privacy to our clients and visitors. We are committed to the confidentiality, integrity and security of the personal data we hold about our users. This Privacy Policy explains how we collect, use and share personal data through the business activities of CENTROVEA™ (together, "the Services"). These activities include our website, applications, products and services, and any other digital service that links to this Privacy Policy.
@@ -18,14 +18,14 @@ We may also obtain data from third parties, such as aggregated demographic or pr
 
 ## Use of Information and Legal Basis
 
-| Purpose | Legal basis (GDPR) | Retention |
-|---|---|---|
-| Answering enquiries and preparing proposals | Steps prior to a contract, Art. 6(1)(b); legitimate interest, Art. 6(1)(f) | <span data-draft="true">24 months</span> after the last contact |
-| Processing job applications | Steps prior to a contract, Art. 6(1)(b) | <span data-draft="true">6 months</span> after the decision; longer only with consent |
-| Website statistics and analytics | Consent, Art. 6(1)(a) | <span data-draft="true">13 months</span> |
-| Protecting the form against spam (Google reCAPTCHA) | Legitimate interest, Art. 6(1)(f) | As set by the provider |
-| Security, prevention of fraud, and enforcement of our terms | Legitimate interest, Art. 6(1)(f) | <span data-draft="true">30 days</span> for server logs |
-| Compliance with legal obligations and corporate governance | Legal obligation, Art. 6(1)(c) | As required by law |
+| Purpose                                                     | Legal basis (GDPR)                                                         | Retention                                                                            |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Answering enquiries and preparing proposals                 | Steps prior to a contract, Art. 6(1)(b); legitimate interest, Art. 6(1)(f) | <span data-draft="true">24 months</span> after the last contact                      |
+| Processing job applications                                 | Steps prior to a contract, Art. 6(1)(b)                                    | <span data-draft="true">6 months</span> after the decision; longer only with consent |
+| Website statistics and analytics                            | Consent, Art. 6(1)(a)                                                      | <span data-draft="true">13 months</span>                                             |
+| Protecting the form against spam (Google reCAPTCHA)         | Legitimate interest, Art. 6(1)(f)                                          | As set by the provider                                                               |
+| Security, prevention of fraud, and enforcement of our terms | Legitimate interest, Art. 6(1)(f)                                          | <span data-draft="true">30 days</span> for server logs                               |
+| Compliance with legal obligations and corporate governance  | Legal obligation, Art. 6(1)(c)                                             | As required by law                                                                   |
 
 ## Cookies and Tracking Technologies
 

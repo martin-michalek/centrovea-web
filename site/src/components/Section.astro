@@ -1,0 +1,64 @@
+---
+// One page section: heading in a sticky left column, content on the right; `wide` stacks them.
+// Default slot goes into the text column (.flow); slot "after" sits below it, outside .flow.
+// `class` takes the layout looks (v-cards, v-steps, v-facts, v-focus, blue …), see global.css.
+interface Props {
+  id: string;
+  title: string;
+  draftTitle?: boolean;
+  wide?: boolean;
+  deep?: boolean;
+  tint?: boolean;
+  class?: string;
+}
+const {
+  id,
+  title,
+  draftTitle = false,
+  wide = false,
+  deep = false,
+  tint = false,
+  class: look,
+} = Astro.props;
+---
+
+<section
+  id={id}
+  class:list={[look, deep && "deep", "py-20 sm:py-28", tint && "bg-mist"]}
+>
+  {deep && (
+    <>
+      <div class="grid-lines absolute inset-0 -z-1"></div>
+      <div
+        class="orb orb-sky -right-40 -top-32 -z-1 size-[440px] opacity-25"
+        aria-hidden="true"
+      ></div>
+    </>
+  )}
+  <div
+    class:list={[
+      "wrap",
+      !wide && "grid gap-x-16 gap-y-8 lg:grid-cols-[5fr_7fr]",
+    ]}
+  >
+    <h2
+      class:list={[
+        wide ? "mb-8 max-w-4xl" : "lg:sticky lg:top-32 lg:self-start",
+      ]}
+      data-reveal
+    >
+      {draftTitle ? <span data-draft="true">{title}</span> : title}
+    </h2>
+    <div class="min-w-0">
+      {Astro.slots.has("default") && (
+        <div
+          class:list={["flow", !wide && "max-w-[72ch] text-[1.06rem]"]}
+          data-reveal
+        >
+          <slot />
+        </div>
+      )}
+      <slot name="after" />
+    </div>
+  </div>
+</section>

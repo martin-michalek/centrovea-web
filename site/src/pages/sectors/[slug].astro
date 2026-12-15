@@ -4,7 +4,6 @@ import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import PageHero from "../../components/PageHero.astro";
 import CaseTeaser from "../../components/CaseTeaser.astro";
-import RelatedInsights from "../../components/RelatedInsights.astro";
 import Cta from "../../components/CTA.astro";
 import { cases } from "../../lib/content";
 export const getStaticPaths = async () =>
@@ -47,6 +46,5 @@ const evidence = (await cases()).filter((c) => c.data.sectors.includes(s.id));
       </div>
     </section>
   </div>
-  <RelatedInsights />
   <Cta />
 </Base>

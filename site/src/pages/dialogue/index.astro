@@ -4,9 +4,14 @@ import PageHero from "../../components/PageHero.astro";
 import Drawing from "../../components/Drawing.astro";
 import countries from "../../data/countries.json";
 import { FORM_ENDPOINT } from "../../config";
-import { page } from "../../lib/content";
-const p = await page("dialogue");
-const intro = p.html.replace(/<[^>]+>/g, "").trim();
+const p = {
+  title: "Dialogue",
+  metaTitle: "Dialogue · CENTROVEA™",
+  description:
+    "Request a proposal for Management Services or Software Engineering Services. Every enquiry is answered within two working days.",
+};
+const intro =
+  "Please describe your situation or your project. Every enquiry is read by a partner or a senior engineer, not by a sales team, and answered within two working days. All information is treated confidentially.";
 const field =
   "w-full min-h-12 rounded-2xl border border-[#8a93a0] bg-page px-4 py-3 text-[16px] text-ink outline-none transition focus:border-sky focus:ring-4 focus:ring-sky/20 aria-invalid:border-2 aria-invalid:border-ink";
 const label = "mb-1.5 block text-[15px] font-semibold text-ink";

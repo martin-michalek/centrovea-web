@@ -1,5 +1,5 @@
 ---
-title: "Terms of Use"
+title: Terms of Use
 ---
 
 CENTROVEA Management Services s.r.o. and its affiliates ("CENTROVEA™" or "we") provide this website and its content (the "Site") subject to the following terms and conditions (the "Terms"). We may change the Terms from time to time without notice, so please review them regularly. By accessing and using the Site, you agree to these Terms as amended from time to time. Your continued use of the Site after any change means that you accept the amended Terms. The [Privacy Policy](/privacy-policy/) explains how CENTROVEA™ collects, uses and stores information about users.

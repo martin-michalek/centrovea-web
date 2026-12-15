@@ -1,4 +1,4 @@
-# Draft texts waiting for Kristian's approval (57)
+# Draft texts waiting for Kristian's approval (58)
 
 ## /404.html
 
@@ -8,6 +8,10 @@
 
 1. The operating core, and the code that runs it.
 2. Results ~20% Hospital network: about 80% of service contracts renegotiated, maintenance costs down about 20% More → ~2× Insurance operations unit: policy sales up about 20% year on year, unit EBITDA roughly doubled More → 150× Legacy core system rebuilt on a live database: more than 500 hidden defects removed, key views up to 150 times faster More → ~200 ms Public-health platforms: response times cut to about 200 ms, capacity raised to about 1,000 concurrent users More →
+
+## /careers/
+
+1. Senior software engineers who would like to work with CENTROVEA™ are invited to complete the Software Engineer Profile Questionnaire. It asks about your experience, your technologies, the projects you have delivered and how you prefer to work. Every question is written in plain English and explained with a short example, so you can answer it precisely in your own words. Please complete the questionnaire yourself and answer only what you are free to disclose. Do not include confidential information about your current or former employers or their clients. Projects may be described in anonymised form. To receive the questionnaire, contact CENTROVEA™ through the Dialogue form with the topic Careers. We will send it to you, together with a personal, secure link for returning your answers. Applications are used only for recruitment and are kept only for the period stated in the Privacy Policy .
 
 ## /dialogue/
 
