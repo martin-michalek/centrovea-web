@@ -1,0 +1,19 @@
+---
+// Placeholder: the online Operating Management Profile form goes here.
+import Base from "../../../layouts/Base.astro";
+import PageHero from "../../../components/PageHero.astro";
+const p = {
+  title: "Operating Management Profile",
+  metaTitle: "Operating Management Profile · CENTROVEA™",
+  description:
+    "Online Operating Management Profile for senior managers and executives who would like to work with CENTROVEA™ Core.",
+};
+const crumbs = [
+  { label: "Careers", href: "/careers/" },
+  { label: "CENTROVEA™ Core", href: "/careers/executives/" },
+];
+---
+
+<Base {...p} crumbs={crumbs}>
+  <PageHero title={p.title} line="management" crumbs={crumbs} />
+</Base>

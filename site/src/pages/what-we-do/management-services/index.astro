@@ -3,12 +3,12 @@ import Base from "../../../layouts/Base.astro";
 import PageHero from "../../../components/PageHero.astro";
 import Section from "../../../components/Section.astro";
 import Intro from "../../../components/Intro.astro";
+import Subhead from "../../../components/Subhead.astro";
 import Steps from "../../../components/Steps.astro";
 import Facts from "../../../components/Facts.astro";
-import CaseCard from "../../../components/CaseCard.astro";
 import Person from "../../../components/Person.astro";
 import Cta from "../../../components/CTA.astro";
-import { MGMT, cases, people } from "../../../lib/content";
+import { MGMT, dialogue, people } from "../../../lib/content";
 const p = {
   title: "Management Services",
   metaTitle: "Management Services · Operating Mandates · CENTROVEA™",
@@ -29,7 +29,7 @@ const facts = [
   {
     figure: "6–18",
     unit: "months",
-    text: "Standard mandate duration 6 to 18 months; longer where the owner requires continuity",
+    text: "Standard mandate duration 6 to 18 months; longer where the customer requires continuity",
   },
   {
     figure: "In writing",
@@ -55,12 +55,12 @@ const jsonld = {
     drawing="building"
     crumbs={crumbs}
   />
-  <Intro opening="Some results cannot wait for a new hire or another report: a cost base growing faster than revenue, an acquisition to be integrated while hospitals continue to treat patients, open audit findings, or a new company that must be operational by a fixed date. In these situations, CENTROVEA™ takes the responsibility itself.">
+  <Intro opening="Some results cannot wait for a new hire or another report: a cost base growing faster than revenue, an acquisition to be integrated while healthcare organisations continue to treat patients, open audit findings, or a new company that must be operational by a fixed date. In these situations, CENTROVEA™ takes the responsibility itself.">
     <p>
       CENTROVEA™ executes owner-aligned mandates under contracted executive
       authority in businesses with intensive operations, where performance
       depends on governance, execution discipline, culture and capital control.
-      The focus is on hospital and healthcare networks, technical facility
+      The focus is on healthcare organisations, integrated technical facility
       management and regulated infrastructure. What these environments share is
       what CENTROVEA™ Core is built for: regulated, non-interruptible and
       asset-intensive operations. Where CENTROVEA™ assumes the operator role
@@ -93,7 +93,7 @@ const jsonld = {
   >
     <ul>
       <li>
-        <strong>Consultancy:</strong> provides analysis and recommendations.
+        <strong>Advisory:</strong> provides analysis and recommendations.
         Responsibility for implementation remains with the organisation.
       </li>
       <li>
@@ -189,7 +189,7 @@ const jsonld = {
     <ul>
       <li>
         <strong>Before signing:</strong> operational due diligence and decision
-        bases for investors and owners, before capital is committed.
+        bases for investors, boards and owners, before capital is committed.
       </li>
       <li>
         <strong>After closing:</strong> integration of acquired units into
@@ -207,13 +207,124 @@ const jsonld = {
       </li>
     </ul>
   </Section>
+  <Section id="practices" title="Practices">
+    <p>
+      CENTROVEA™ has specialised capabilities in operating performance and cost,
+      governance and transaction readiness, technical infrastructure, and
+      company building including organisation. Each practice is offered as a
+      defined mandate. Every mandate begins with standard Operating Diagnostic.
+    </p>
+    <details id="performance-cost">
+      <summary>Operating Performance & Cost</summary>
+      <div>
+        <p>
+          <em>
+            P&L, contract economics and working capital under one steering logic
+          </em>
+        </p>
+        <p>
+          CENTROVEA™ takes executive and interim responsibility for units and
+          platforms whose results depend on overhead, contract and cost
+          structures. It treats these structures as levers that can be
+          controlled, not as fixed givens. Typical situations are:
+        </p>
+        <ul>
+          <li>falling margins;</li>
+          <li>
+            service-contract and cost bases that are rising faster than revenue;
+          </li>
+          <li>loss of control over working capital.</li>
+        </ul>
+        <p>
+          The mandate restructures contracts and the cost base, and leaves
+          behind a steering system that management continues to use. Typical
+          duration: 6 to 18 months, exceptions apply.
+        </p>
+        <p>
+          <a href={`${MGMT}performance-cost/`}>More →</a>
+        </p>
+      </div>
+    </details>
+    <details id="governance-transactions">
+      <summary>Governance & Transaction Readiness</summary>
+      <div>
+        <p>
+          <em>Decision integrity before capital and ownership decisions</em>
+        </p>
+        <p>
+          This mandate establishes clear roles for shareholders, the board and
+          executives, and sets readiness gates before any irreversible
+          investment. It covers operational due diligence, and integration and
+          separation, all handed over in a state that is ready for due
+          diligence. It includes integrating or separating individual sites
+          while operations continue. Typical duration: operational due diligence
+          in 4 to 8 weeks, and integration or separation in 6 to 18 months,
+          exceptions apply.
+        </p>
+        <p>
+          <a href={`${MGMT}governance-transactions/`}>More →</a>
+        </p>
+      </div>
+    </details>
+    <details id="asset-governance">
+      <summary>Technical Infrastructure & Asset Governance Board</summary>
+      <div>
+        <p>
+          <em>
+            Owner-side control of assets, obligations and service contracts
+          </em>
+        </p>
+        <p>
+          This mandate provides governance of lifecycle, compliance and service
+          contracts for technical infrastructure, nonmedical and medical
+          technology and property portfolios. It covers the asset and obligation
+          register, tendering, contract management and the steering of service
+          providers, including the closure of open audit findings. CENTROVEA™
+          steers these services; it does not deliver them. Typical duration: 6
+          to 12 months, followed by monthly steering if required.
+        </p>
+        <p>
+          <a href={`${MGMT}asset-governance/`}>More →</a>
+        </p>
+      </div>
+    </details>
+    <details id="company-building">
+      <summary>Company Building & Organisation</summary>
+      <div>
+        <p>
+          <em>
+            From concept to a licensed platform, and the organisation that
+            carries it
+          </em>
+        </p>
+        <p>
+          This mandate builds new operating units, platforms and cross-border
+          subsidiaries in a fixed order:
+        </p>
+        <ul>
+          <li>rules and decision rights before headcount;</li>
+          <li>billing capability before growth.</li>
+        </ul>
+        <p>
+          It covers organisational design, the definition of executive and
+          specialist roles and a structured selection process as part of
+          building the organisation, and the move from founder-centred to
+          institutional execution. The goal is leadership that holds under a
+          successor. Typical duration: 6 to 18 months, exceptions apply.
+        </p>
+        <p>
+          <a href={`${MGMT}company-building/`}>More →</a>
+        </p>
+      </div>
+    </details>
+  </Section>
   <Section id="diagnostic" title="Entry: the Operating Diagnostic">
     <p>
       When a short-term advisory mandate comes before full operational
       deployment, it serves as a structured diagnostic phase. The same
       contractual discipline and authority framework applies as for a full
       mandate. It is a defined first step towards execution, not advice in
-      isolation. The firm's distinctive value lies in turning consulting-grade
+      isolation. The firm's distinctive value lies in turning advisory-grade
       knowledge into results that are actually executed in operations.
     </p>
     <p>
@@ -240,7 +351,7 @@ const jsonld = {
     tint
   >
     <p>
-      Every mandate normally starts in a fixed sequence, and its content is
+      Every mandate by default starts in a fixed sequence, and its content is
       agreed with management. Exceptions may apply, depending on the structure
       and extent of the engagement.
     </p>
@@ -269,133 +380,21 @@ const jsonld = {
       is complete, and any capital commitment before its approval gate.
     </p>
   </Section>
-  <Section id="practices" title="Practices">
-    <p>
-      CENTROVEA™ has specialised capabilities in operating performance and cost,
-      governance and transaction readiness, technical infrastructure, and
-      company building and organisation. Each practice is offered as a defined
-      mandate. Every mandate normally begins with an Operating Diagnostic.
-    </p>
-    <details id="performance-cost">
-      <summary>Operating Performance & Cost</summary>
-      <div>
-        <p>
-          <em>
-            P&L, contract economics and working capital under one steering logic
-          </em>
-        </p>
-        <p>
-          CENTROVEA™ takes executive and interim responsibility for units and
-          platforms whose results depend on overhead, contract and cost
-          structures. It treats these structures as levers that can be
-          controlled, not as fixed givens. Typical situations are:
-        </p>
-        <ul>
-          <li>falling margins;</li>
-          <li>
-            service-contract and non-medical cost bases that are rising faster
-            than revenue;
-          </li>
-          <li>loss of control over working capital.</li>
-        </ul>
-        <p>
-          The mandate restructures contracts and the cost base, and leaves
-          behind a steering system that management continues to use. Typical
-          duration: 6 to 18 months.
-        </p>
-        <p>
-          <a href={`${MGMT}performance-cost/`}>More →</a>
-        </p>
-      </div>
-    </details>
-    <details id="governance-transactions">
-      <summary>Governance & Transaction Readiness</summary>
-      <div>
-        <p>
-          <em>Decision integrity before capital and ownership decisions</em>
-        </p>
-        <p>
-          This mandate establishes clear roles for shareholders, the board and
-          executives, and sets readiness gates before any irreversible
-          investment. It covers operational due diligence, and integration and
-          separation, all handed over in a state that is ready for due
-          diligence. It includes integrating or separating hospitals and
-          healthcare sites while patient care continues. Typical duration:
-          operational due diligence in 4 to 8 weeks, and integration or
-          separation in 6 to 18 months.
-        </p>
-        <p>
-          <a href={`${MGMT}governance-transactions/`}>More →</a>
-        </p>
-      </div>
-    </details>
-    <details id="asset-governance">
-      <summary>Technical Infrastructure & Asset Governance</summary>
-      <div>
-        <p>
-          <em>
-            Owner-side control of assets, obligations and service contracts
-          </em>
-        </p>
-        <p>
-          This mandate provides governance of lifecycle, compliance and service
-          contracts for technical infrastructure, medical technology and
-          property portfolios. It covers the asset and obligation register,
-          tendering, contract management and the steering of service providers,
-          including the closure of open audit findings. CENTROVEA™ steers these
-          services; it does not deliver them. Typical duration: 6 to 12 months,
-          followed by monthly steering if required.
-        </p>
-        <p>
-          <a href={`${MGMT}asset-governance/`}>More →</a>
-        </p>
-      </div>
-    </details>
-    <details id="company-building">
-      <summary>Company Building & Organisation</summary>
-      <div>
-        <p>
-          <em>
-            From concept to a licensed platform, and the organisation that
-            carries it
-          </em>
-        </p>
-        <p>
-          This mandate builds new companies, platforms and cross-border
-          subsidiaries in a fixed order:
-        </p>
-        <ul>
-          <li>rules and decision rights before headcount;</li>
-          <li>billing capability before growth.</li>
-        </ul>
-        <p>
-          It covers organisational design, the definition of executive and
-          specialist roles and a structured selection process as part of
-          building the organisation, and the move from founder-centred to
-          institutional execution. The goal is leadership that holds under a
-          successor. Typical duration: 6 to 18 months.
-        </p>
-        <p>
-          <a href={`${MGMT}company-building/`}>More →</a>
-        </p>
-      </div>
-    </details>
-  </Section>
   <Section id="fees" title="Fees" tint>
     <p>
       CENTROVEA™ does not work with standard rates. Every mandate is priced
       individually, because every business situation is different. The fee
-      follows from the scope of work needed to deliver the result to a high
-      standard, the seniority of the people the mandate requires, and the
-      involvement of third parties where necessary. It is invoiced as a monthly
-      mandate fee for the agreed scope and authority. An optional performance
-      component, linked to the objectives of the mandate, can be added. Both are
-      fixed in writing before deployment. CENTROVEA™ has no ties to service
-      providers, manufacturers or intermediaries and accepts no commissions;
-      recommendations on services and providers are made solely in the client's
-      interest. A mandate is a bounded commitment: it is limited in scope and
-      time, creates no long-term employment obligation for the client, and ends
-      with a planned handover to permanent management.
+      follows from the scope of professional work needed to deliver the result
+      to a high standard, the seniority of the people the mandate requires, and
+      the involvement of third parties where necessary. It is invoiced as a
+      monthly mandate fee for the agreed scope and authority. An optional
+      performance component, linked to the objectives of the mandate, can be
+      added. Both are fixed in writing before deployment. CENTROVEA™ has no ties
+      to service providers, manufacturers or intermediaries and accepts no
+      commissions; recommendations on services and providers are made solely in
+      the client's interest. A mandate is a bounded commitment: it is limited in
+      scope and time, creates no long-term employment obligation for the client,
+      and ends with a planned handover to permanent management.
     </p>
   </Section>
   <Section id="how-we-operate" title="How We Operate">
@@ -438,23 +437,63 @@ const jsonld = {
       a partner firm that brings CENTROVEA™ into its own engagement.
     </p>
   </Section>
-  <Section id="selected-mandates" title="Selected Mandates" wide deep>
+  <Section id="experience" title="Experience and Discretion" wide deep>
     <p>
-      The following mandates were led by Kristian Fodor. They are described in
-      anonymised form; client names and detailed figures are disclosed only in
-      individual presentations under a non-disclosure agreement.
+      The mandates led by CENTROVEA™ are subject to confidentiality agreements
+      with the owners and boards that awarded them. Their experience is
+      therefore presented by type and order of magnitude, not by client.
     </p>
-    <div slot="after">
-      <div class="mt-8 grid items-start gap-5 lg:grid-cols-2">
-        {(await cases("management")).map((c) => (
-          <CaseCard entry={c} />
-        ))}
-      </div>
-      <p class="mt-8">
-        References and further detail are provided in person, once mutual
-        interest has been established and with the client's consent.
-      </p>
+    <div class="grid gap-5 md:grid-cols-2">
+      <Subhead title="Where CENTROVEA™ Core has worked" class="card">
+        <ul>
+          <li>
+            healthcare organisations, including acquisitions, carve-outs and
+            changes of ownership;
+          </li>
+          <li>
+            technical facility management and biomedical engineering services;
+          </li>
+          <li>
+            newly founded and regulated organisations, from concept to licence
+            and market launch;
+          </li>
+          <li>regulated financial services;</li>
+          <li>
+            technology companies preparing for industrialisation and scale-up.
+          </li>
+        </ul>
+      </Subhead>
+      <Subhead title="Typical outcomes" class="card !mt-0">
+        <ul>
+          <li>
+            recurring maintenance and service-contract costs reduced by
+            approximately 15 to 20 percent;
+          </li>
+          <li>receivable periods roughly halved;</li>
+          <li>
+            acquired healthcare facilities integrated under common standards
+            without interruption of care;
+          </li>
+          <li>
+            new entities brought from inception to operating profitability
+            within two years;
+          </li>
+          <li>
+            governance and decision rights established before irreversible
+            capital commitments.
+          </li>
+        </ul>
+      </Subhead>
     </div>
+    <p>
+      <strong>Project summaries on request.</strong> Detailed summaries of
+      comparable mandates are provided once mutual interest has been
+      established. The Operating Diagnostic gives a first, concrete view of how
+      CENTROVEA™ works, before any mandate is signed.
+    </p>
+    <a href={dialogue("management")} class="btn btn-neutral !mt-10 min-w-44">
+      Dialogue
+    </a>
   </Section>
   <Section id="focus" title="Focus" class="v-focus" wide>
     <p>

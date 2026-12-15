@@ -1,0 +1,41 @@
+---
+// Glass box for one business line (Core in blue, Code in light blue), as on the home page.
+// Sits on a .deep section; the default slot is the body text.
+interface Props {
+  href: string;
+  line: "management" | "engineering";
+  name: string;
+  label: string;
+  audience?: string;
+  button: string;
+}
+const { href, line, name, label, audience, button } = Astro.props;
+---
+
+<a
+  href={href}
+  data-reveal
+  class="tilt glass group relative flex flex-col overflow-hidden rounded-[2.25rem] p-7 sm:p-11"
+>
+  <span class="glare"></span>
+  <span
+    class:list={[
+      "orb -top-20 -right-20 size-64 opacity-60 transition-opacity duration-700 group-hover:opacity-100",
+      line === "management" ? "orb-brand" : "orb-sky",
+    ]}
+    aria-hidden="true"
+  ></span>
+  <h2 class="relative !text-[1.9rem] sm:!text-[2.4rem]">
+    {name}{" "}
+    <span class="mt-2 block font-sans text-[1.05rem] font-semibold tracking-normal text-accent">
+      {label}
+    </span>
+  </h2>
+  <p class:list={["relative mt-7", !audience && "mb-9"]}>
+    <slot />
+  </p>
+  {audience && (
+    <p class="relative mt-5 mb-9 font-semibold text-ink">{audience}</p>
+  )}
+  <span class={`btn btn-${line} relative mt-auto self-start`}>{button}</span>
+</a>

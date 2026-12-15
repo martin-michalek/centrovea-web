@@ -1,6 +1,5 @@
 ---
 name: "Lucia K."
-initials: LK
 summary: "Lucia’s competence areas are process design and optimisation, quality management and ISO standards, risk assessment, environmental safety and information security, with particular depth in healthcare."
 order: 7
 ---

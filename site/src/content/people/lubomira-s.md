@@ -1,6 +1,5 @@
 ---
 name: "Lubomira S."
-initials: LS
 summary: "Lubomira’s competence areas are healthcare law, labour law, and financial and tax law, together with HR and healthcare administration."
 order: 9
 ---

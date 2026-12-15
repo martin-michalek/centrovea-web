@@ -3,11 +3,12 @@
 interface Props {
   title: string;
   id?: string;
+  class?: string;
 }
-const { title, id } = Astro.props;
+const { title, id, class: look } = Astro.props;
 ---
 
-<div class="sub">
+<div class:list={["sub", look]}>
   <h3 id={id}>{title}</h3>
   <slot />
 </div>

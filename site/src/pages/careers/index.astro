@@ -1,0 +1,90 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import Section from "../../components/Section.astro";
+import Intro from "../../components/Intro.astro";
+import LineBox from "../../components/LineBox.astro";
+import Cta from "../../components/CTA.astro";
+const p = {
+  title: "Careers",
+  metaTitle: "Careers · CENTROVEA™",
+  description:
+    "Careers for operating executives, specialists and senior software engineers at CENTROVEA™.",
+};
+---
+
+<Base {...p}>
+  <PageHero title={p.title} drawing="chess" />
+  <Intro opening="At CENTROVEA™, we see sustainable and inclusive growth as a complex but rewarding challenge. It calls for commitment, passion, innovative thinking and natural curiosity. It also calls for a wide range of skills, some natural and others built through experience or education. This combination of talent and expertise is what brings about significant and lasting change.">
+    <p>
+      By joining CENTROVEA™, you become part of a mission to change how
+      organisations are run. Your work will help transform our focus industries
+      and the organisations within them through modern technology and
+      progressive strategies. Its impact will reach well beyond client work, and
+      will contribute to solving some of today's most pressing problems.
+    </p>
+    <p>
+      Every colleague, whatever their role, contributes to our shared success
+      and to lasting progress. Exceptional talent is not limited by any
+      boundary. We hire for competence, not only for formal qualifications, and
+      we value potential and ability regardless of personal history or
+      educational path.
+    </p>
+    <p>
+      Career paths at CENTROVEA™ are as varied as the people who follow them. We
+      value experience gained on the job, in internships or in academic study.
+      Our team brings together new talent entering the profession and seasoned
+      professionals with many years of experience. We welcome people with new
+      ideas, different perspectives and broad life experience who are ready to
+      take on new challenges.
+    </p>
+    <p>
+      Join an organisation that has an impact every day, with a culture of
+      inclusion, collaboration, continuous development and high performance.
+    </p>
+  </Intro>
+  <Section id="who-joins" title="Who Joins CENTROVEA™" wide deep>
+    <p>
+      CENTROVEA™ welcomes experienced professionals who share our standards of
+      delivery and discretion. We work with:
+    </p>
+    <ul>
+      <li>
+        <strong>Operating executives and specialists</strong> with executive or
+        second-level management experience in healthcare organisations,
+        technical facility management or regulated infrastructure.
+      </li>
+      <li>
+        <strong>Software engineers</strong> with at least seven years of
+        professional coding experience, senior-level expertise in at least one
+        of our technologies, and the ability to work in English with clients in
+        the DACH region and across Europe.
+      </li>
+    </ul>
+    <div slot="after" class="mt-12 grid gap-5 lg:grid-cols-2">
+      <LineBox
+        href="/careers/executives/"
+        line="management"
+        name="CENTROVEA™ Core"
+        label="Operating Executives"
+        button="Executive careers →"
+      >
+        For executives and senior managers who have carried responsibility for
+        results in healthcare organisations, technical facility management or
+        regulated infrastructure.
+      </LineBox>
+      <LineBox
+        href="/careers/engineers/"
+        line="engineering"
+        name="CENTROVEA™ Code"
+        label="Software Engineers"
+        button="Engineering careers →"
+      >
+        For senior software engineers with at least seven years of professional
+        coding experience who build, modernise and operate systems for demanding
+        clients.
+      </LineBox>
+    </div>
+  </Section>
+  <Cta interest="careers" />
+</Base>

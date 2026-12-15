@@ -1,6 +1,5 @@
 ---
 name: "Radovan F."
-initials: RF
 summary: "Radovan’s competence areas are metrology and calibration, quality management systems, environmental safety and information security."
 order: 6
 ---

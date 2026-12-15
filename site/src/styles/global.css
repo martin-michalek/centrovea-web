@@ -257,7 +257,7 @@
 
     /* Opening text of a page: the first paragraph is the statement */
     .opening {
-        @apply font-display text-[1.35rem] leading-snug font-semibold text-ink sm:text-[1.7rem];
+        @apply font-display text-[1.2rem] leading-snug font-semibold text-ink sm:text-[1.4rem];
         letter-spacing: -0.02em;
     }
 

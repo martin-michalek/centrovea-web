@@ -1,6 +1,5 @@
 ---
 name: "Martin M."
-initials: MM
 summary: "Martin’s competence areas are backend engineering in Java and the Spring ecosystem, database systems (PostgreSQL, Oracle, MongoDB and Redis), testing and quality assurance, DevOps and continuous delivery, and the modernisation of legacy systems."
 order: 5
 ---

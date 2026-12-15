@@ -64,7 +64,6 @@ export const collections = {
     loader: md("people"),
     schema: z.object({
       name: z.string(),
-      initials: z.string(),
       // opening of the profile: the whole text on cards, continued by the body in the full profile
       summary: z.string(),
       order: z.number(),

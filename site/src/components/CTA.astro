@@ -4,9 +4,11 @@ import { dialogue } from "../lib/content";
 interface Props {
   line?: "management" | "engineering";
   interest?: string;
+  // Question and reply above the button; defaults to the line's text, "" for the headline only.
+  text?: string;
 }
-const { line, interest = line } = Astro.props;
-const [question, ...rest] = line ? site.cta[line].split(/(?<=\?) /) : [];
+const { line, interest = line, text = line && site.cta[line] } = Astro.props;
+const [question, ...rest] = text ? text.split(/(?<=\?) /) : [];
 ---
 
 <section class="wrap py-20 sm:py-24">

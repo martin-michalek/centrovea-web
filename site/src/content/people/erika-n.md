@@ -1,6 +1,5 @@
 ---
 name: "Erika N."
-initials: EN
 summary: "Erika’s competence areas are strategic procurement, customer service management, and administrative and business efficiency in international settings."
 order: 8
 ---

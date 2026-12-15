@@ -1,4 +1,4 @@
-# Check report (staging, 26 pages)
+# Check report (staging, 29 pages)
 
 - ✅ No prices
 - ✅ No email links
@@ -13,7 +13,7 @@
 - ✅ Founder quote exactly once
 - ✅ Address complete
 - ✅ Banned strings
-- ✅ Banned strings in the three new mandate cards
+- ✅ Banned strings in the three new mandate cases
 - ✅ Clarity repeats nothing
 - ✅ Titles up to 60, descriptions up to 155 characters
 - ⚠️ Forbidden names: not checked, set FORBIDDEN_NAMES to the path of the list
@@ -26,13 +26,12 @@
 - **Pilot Pod notice**
   - five: /what-we-do/software-engineering/, /what-we-do/software-engineering/delivery-pod/
 - **Framework notice**
-  - 30 days: /what-we-do/software-engineering/
   - two weeks: /what-we-do/software-engineering/
 - **Operating Diagnostic**
   - 3 to 8: /what-we-do/management-services/
   - three to eight: /what-we-do/management-services/
 - **Profiles**
-  - 48 hours: /what-we-do/software-engineering/, /what-we-do/software-engineering/delivery-pod/, /what-we-do/software-engineering/modernisation-sprint/, /what-we-do/software-engineering/operation-and-support/, /what-we-do/software-engineering/references/, /what-we-do/software-engineering/senior-engineer-on-demand/
+
 - **Start**
   - 10 working days: /what-we-do/software-engineering/, /what-we-do/software-engineering/delivery-pod/, /what-we-do/software-engineering/senior-engineer-on-demand/
 - **Answer**

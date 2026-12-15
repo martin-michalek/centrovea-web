@@ -359,7 +359,7 @@ Excluded from the first 90 days: any reorganisation before the assessment is com
 CENTROVEA™ takes executive and interim responsibility for units and platforms whose results depend on overhead, contract and cost structures. It treats these structures as levers that can be controlled, not as fixed givens. Typical situations are:
 
 - falling margins;
-- service-contract and non-medical cost bases that are rising faster than revenue;
+- service-contract and nonmedical cost bases that are rising faster than revenue;
 - loss of control over working capital.
 
 The mandate restructures contracts and the cost base, and leaves behind a steering system that management continues to use. Typical duration: 6 to 18 months.

@@ -1,0 +1,19 @@
+---
+// Placeholder: the online Software Engineer Profile form goes here.
+import Base from "../../../layouts/Base.astro";
+import PageHero from "../../../components/PageHero.astro";
+const p = {
+  title: "Software Engineer Profile",
+  metaTitle: "Software Engineer Profile · CENTROVEA™",
+  description:
+    "Online Software Engineer Profile for senior engineers who would like to work with CENTROVEA™ Code.",
+};
+const crumbs = [
+  { label: "Careers", href: "/careers/" },
+  { label: "CENTROVEA™ Code", href: "/careers/engineers/" },
+];
+---
+
+<Base {...p} crumbs={crumbs}>
+  <PageHero title={p.title} line="engineering" crumbs={crumbs} />
+</Base>

@@ -6,10 +6,7 @@ interface Props {
 }
 const { entry } = Astro.props;
 const c = entry.data;
-const href =
-  c.line === "management"
-    ? `${MGMT}#${entry.id}`
-    : `${ENG}references/#${entry.id}`;
+const href = `${c.line === "management" ? MGMT : ENG}#experience`;
 ---
 
 <a href={href} class="card tilt group flex flex-col" data-reveal>

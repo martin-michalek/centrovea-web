@@ -1,6 +1,5 @@
 ---
 name: "Jake S."
-initials: JS
 summary: "Jake’s competence areas are cross-border business and market entry in Central Europe, M&A transactions, and institutional leadership."
 order: 10
 ---

@@ -25,7 +25,7 @@ A CENTROVEA™ delivery pod takes ownership of a defined part of the client's de
 ## Process
 
 - Introductory call
-- Profiles within 48 hours
+- Profiles within 2 working days
 - Start within 10 working days
 - Delivery and handover
 

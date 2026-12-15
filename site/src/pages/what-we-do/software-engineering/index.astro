@@ -7,11 +7,10 @@ import Steps from "../../../components/Steps.astro";
 import Subhead from "../../../components/Subhead.astro";
 import Facts from "../../../components/Facts.astro";
 import { Content as Faq } from "../../../content/faq.md";
-import CaseTeaser from "../../../components/CaseTeaser.astro";
 import Person from "../../../components/Person.astro";
 import Cta from "../../../components/CTA.astro";
 import site from "../../../data/site.json";
-import { ENG, cases, people, products } from "../../../lib/content";
+import { ENG, people, products } from "../../../lib/content";
 const p = {
   title: "Software Engineering Services",
   metaTitle: "Software Engineering Services · CENTROVEA™",
@@ -24,7 +23,7 @@ const facts = [
     unit: "years",
     text: "7+ years of professional coding experience per engineer",
   },
-  { figure: "48", unit: "hours", text: "Profiles within 48 hours" },
+  { figure: "2", unit: "days", text: "Profiles within 2 working days" },
   { figure: "10", unit: "days", text: "Start within 10 working days" },
   {
     figure: "In writing",
@@ -33,9 +32,6 @@ const facts = [
 ];
 const crumbs = [{ label: "What We Do", href: "/what-we-do/" }];
 const lead = (await people()).find((x) => x.data.lead === "engineering")!;
-const teasers = (await cases("engineering")).filter((c) =>
-  ["railway", "publisher", "public-health"].includes(c.id),
-);
 const cities = [
   ["Bratislava", "Europe/Bratislava"],
   ["Vienna", "Europe/Vienna"],
@@ -138,18 +134,6 @@ const jsonld = {
       ))}
     </div>
   </Section>
-  <Section id="references" title="References" wide tint>
-    <div slot="after">
-      <div class="grid gap-5 md:grid-cols-3">
-        {teasers.map((c) => (
-          <CaseTeaser entry={c} />
-        ))}
-      </div>
-      <a class="link mt-6" href={`${ENG}references/`}>
-        References →
-      </a>
-    </div>
-  </Section>
   <Section
     id="ai-assisted-delivery"
     title="AI-Assisted Delivery Under Engineering Control"
@@ -179,12 +163,12 @@ const jsonld = {
       <li>the involvement of third parties, where necessary.</li>
     </ul>
     <p>
-      This is how established professional services firms work. A price is only
-      reliable once the scope is understood. A published rate would say nothing
-      about what a specific result costs, and a package price would fit no
-      client exactly. Every proposal therefore sets out the scope, the team, the
-      timeline and the price in one document, agreed in writing before work
-      begins, so that the client decides on a complete and binding basis.
+      A price is only reliable once the scope is understood. A published rate
+      would say nothing about what a specific result costs, and a package price
+      would fit no client exactly. Every proposal therefore sets out the scope,
+      the team, the timeline and the price in one document, agreed in writing
+      before work begins, so that the client decides on a complete and binding
+      basis.
     </p>
   </Section>
   <Section id="how-we-operate" title="How We Operate" tint>
@@ -214,8 +198,7 @@ const jsonld = {
     <p>
       All work results and intellectual property pass to the client on payment.
       CENTROVEA™ contracts as a service provider responsible for delivery, never
-      as personnel leasing. In Switzerland, engagements are contracted as a
-      defined work package under Swiss law (Auftrag or Werkvertrag).
+      as personnel leasing.
     </p>
     <p>
       Engineers work only in the client’s repositories and systems, with access
@@ -230,13 +213,33 @@ const jsonld = {
     <Steps
       items={[
         "Introductory call",
-        "Profiles within 48 hours",
+        "Profiles within 2 working days",
         "Written scope",
         "Start within 10 working days",
         "Delivery in the client's rhythm",
         "Handover",
       ]}
     />
+  </Section>
+  <Section id="engineering-ownership" title="Engineering, Owned End to End">
+    <p>
+      CENTROVEA™ engineers use modern tooling, including AI-assisted
+      development, wherever it makes the work faster or better. The
+      responsibility for the result stays with the engineer. Every line of code
+      we deliver has been read, understood and reviewed by a senior engineer
+      before it leaves our hands.
+    </p>
+    <p>
+      Our deliverables pass structured code review, automated testing and a
+      documented release check. We know what we deliver, why it is built the way
+      it is, and how it behaves in operation. That lets us explain, maintain and
+      extend it for as long as our clients need.
+    </p>
+    <p>
+      <strong>
+        AI speeds up our work. It does not replace engineering judgement.
+      </strong>
+    </p>
   </Section>
   <Section
     id="technologies"
@@ -325,9 +328,9 @@ const jsonld = {
     <p data-draft="true">
       CENTROVEA™ engineers work from Bratislava, in the same time zone as
       Vienna, Munich and Zurich, and one hour ahead of London and Dublin.
-      Stand-ups take place at the client’s time, and no work is handed over
+      Stand-ups take place at the client’s time. No work is handed over
       overnight. Workshops and critical phases take place on site in the DACH
-      region when required.
+      region when required and after mutual agreement.
     </p>
     <ul
       slot="after"
@@ -355,6 +358,48 @@ const jsonld = {
   </Section>
   <Section id="faq" title="Frequently Asked Questions">
     <Faq />
+  </Section>
+  <Section id="experience" title="Experience and Discretion" wide deep>
+    <p>
+      CENTROVEA™ Code works under non-disclosure agreements that protect its
+      clients’ systems, code, data and business. Its experience is therefore
+      presented by type and order of magnitude, not by client.
+    </p>
+    <div class="grid gap-5 md:grid-cols-2">
+      <Subhead title="Where CENTROVEA™ Code works" class="card">
+        <ul>
+          <li>digital publishing and e-commerce platforms;</li>
+          <li>systems for infrastructure clients;</li>
+          <li>industrial and technical systems;</li>
+          <li>
+            long-term senior capacity within the delivery teams of partner
+            firms.
+          </li>
+        </ul>
+      </Subhead>
+      <Subhead title="Typical outcomes" class="card !mt-0">
+        <ul>
+          <li>
+            legacy platforms operated and modernised step by step while in
+            production;
+          </li>
+          <li>
+            page load times reduced from several seconds to below one second;
+          </li>
+          <li>automated testing introduced where none existed;</li>
+          <li>
+            senior engineering capacity provided without interruption since
+            2024.
+          </li>
+        </ul>
+      </Subhead>
+    </div>
+    <p>
+      <strong>Project summaries on request.</strong> Detailed summaries of
+      comparable engagements are provided once mutual interest has been
+      established. The Pilot Pod gives four weeks of real work on the client’s
+      own backlog, before any longer commitment.
+    </p>
   </Section>
   <Section id="focus" title="Focus" class="v-focus" wide tint>
     <p>

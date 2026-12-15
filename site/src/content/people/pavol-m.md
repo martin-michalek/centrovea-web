@@ -1,6 +1,5 @@
 ---
 name: "Pavol M."
-initials: PM
 summary: "Pavol’s core competencies are full-stack software engineering and architecture, both for greenfield systems and for decomposing legacy monoliths into modular, cloud-based platforms."
 order: 4
 ---

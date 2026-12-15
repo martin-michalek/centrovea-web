@@ -1,0 +1,47 @@
+---
+import Base from "../../../layouts/Base.astro";
+import PageHero from "../../../components/PageHero.astro";
+import Section from "../../../components/Section.astro";
+import Cta from "../../../components/CTA.astro";
+const p = {
+  title: "Careers · CENTROVEA™ Code",
+  metaTitle: "Careers · CENTROVEA™ Code",
+  description:
+    "Careers at CENTROVEA™ Code for senior software engineers with at least seven years of professional coding experience.",
+};
+const crumbs = [{ label: "Careers", href: "/careers/" }];
+---
+
+<Base {...p} crumbs={crumbs}>
+  <PageHero title={p.title} line="engineering" crumbs={crumbs} />
+  <Section id="profile" title="Software Engineer Profile">
+    <p>
+      Senior software engineers who would like to work with CENTROVEA™ are
+      invited to complete our online Software Engineer Profile. It asks about
+      your experience, your technologies, the projects you have delivered and
+      how you prefer to work. Every question is written in plain English and
+      explained with a short example, so you can answer precisely in your own
+      words. You can save your progress and return to it later.
+    </p>
+    <p>
+      Please complete the profile yourself and share only what you are free to
+      disclose. Do not include confidential information about your current or
+      former employers or their clients. Projects may be described in anonymised
+      form.
+    </p>
+    <p>
+      Your answers reach CENTROVEA™ directly when you submit the form. No
+      separate application or email is needed. We review every profile
+      personally and contact you if there is a fit with our current or upcoming
+      engagements.
+    </p>
+    <p class="text-[15px]">
+      Your data is used only for recruitment and kept only for the period stated
+      in our <a href="/privacy-policy/">Privacy Policy</a>.
+    </p>
+    <a class="btn btn-engineering !mt-10" href="/careers/engineers/profile/">
+      Start the online profile questionnaire
+    </a>
+  </Section>
+  <Cta line="engineering" interest="careers" text="" />
+</Base>

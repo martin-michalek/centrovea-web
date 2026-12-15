@@ -8,7 +8,6 @@ const cols: [string, [string, string][]][] = [
     [
       ["Management Services", MGMT],
       ["Software Engineering Services", ENG],
-      ["References", `${ENG}references/`],
       ...sectors.map((s): [string, string] => [
         s.data.title,
         `/sectors/${s.id}/`,

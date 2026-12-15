@@ -6,13 +6,13 @@ No. CENTROVEA™ takes responsibility for an agreed scope, delivered by its own 
 
 The client. All work results and intellectual property pass to the client on payment. <span data-draft="true">CENTROVEA™ signs the client's NDA before the first technical conversation.</span>
 
-### <span data-draft="true">In which languages does CENTROVEA™ work?</span>
+### In which languages does CENTROVEA™ work?
 
-English is the working language of every engagement. The engineers who work directly with the client do so in English at professional working level. Within the engineering team, German is currently at a basic level. Contract and steering meetings can be held in German, led by Kristian Fodor together with CENTROVEA™'s technical lead.
+English is the working language of every engagement. The engineers who work directly with the client do so in English at professional working level.
 
-### <span data-draft="true">Can CENTROVEA™ engineers work on site?</span>
+### Can CENTROVEA™ engineers work on site?
 
-Yes, for kick-offs, workshops and critical phases. Most of the work is delivered remotely from Bratislava.
+Yes, for kick-offs, workshops and critical phases, based on prior mutual agreement with the client. Most of the work is delivered remotely from Bratislava.
 
 ### How are engagements contracted in Switzerland?
 
@@ -20,7 +20,7 @@ As a defined work package under Swiss law (Auftrag or Werkvertrag), with CENTROV
 
 ### How can an engagement be ended?
 
-The Pilot Pod can be ended with five working days' notice. Framework agreements have a notice period of 30 days, followed by an orderly handover. Senior Engineer on Demand has a minimum term of one month and a notice period of two weeks. Operation and Support has a minimum term of six months, followed by three months' notice, which includes a structured handover.
+The Pilot Pod can be ended with five working days' notice. Framework agreements have a notice period of 30-60 days, depending on the engagement, followed by an orderly handover. Senior Engineer on Demand has a minimum term of one month and a notice period of two weeks. Operation and Support has a minimum term of six months, followed by three months' notice, which includes a structured handover.
 
 ### <span data-draft="true">Why does CENTROVEA™ not publish prices?</span>
 

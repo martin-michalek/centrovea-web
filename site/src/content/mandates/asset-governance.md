@@ -1,12 +1,12 @@
 ---
 title: "Technical Infrastructure & Asset Governance"
-subline: "Owner-side control of assets, obligations and service contracts"
+subline: "Board / Owner-side control of assets, obligations and service contracts"
 order: 3
 related: [hospital-network, insurance-unit]
 draft: true
 ---
 
-This mandate provides governance of lifecycle, compliance and service contracts for technical infrastructure, medical technology and property portfolios. It covers the asset and obligation register, tendering, contract management and the steering of service providers, including the closure of open audit findings. CENTROVEA™ steers these services; it does not deliver them. The mandate builds lasting owner-side control over assets, obligations and service providers. Where the aim is to change the economics of a unit, the Operating Performance & Cost mandate applies.
+This mandate provides governance of lifecycle, compliance and service contracts for technical infrastructure, nonmedical and medical technology and property portfolios. It covers the asset and obligation register, tendering, contract management and the steering of service providers, including the closure of open audit findings. CENTROVEA™ steers these services; it does not deliver them. The mandate builds lasting owner-side control over assets, obligations and service providers. Where the aim is to change the economics of a unit, the Operating Performance & Cost mandate applies.
 
 ## When it is needed
 
@@ -21,4 +21,8 @@ This mandate provides governance of lifecycle, compliance and service contracts 
 
 ## How it starts
 
-Normally with an [Operating Diagnostic →](/what-we-do/management-services/#diagnostic)
+By default, with an [Operating Diagnostic →](/what-we-do/management-services/#diagnostic)
+
+## Project summaries
+
+Summaries for this type of mandate are available on request, once mutual interest has been established.

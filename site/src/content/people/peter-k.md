@@ -1,6 +1,5 @@
 ---
 name: "Peter K."
-initials: PK
 summary: "Peter’s competence areas are EU funds and fundraising, regional policy, smart mobility, research and development, and digital transformation."
 order: 3
 ---

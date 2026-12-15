@@ -25,7 +25,7 @@ An experienced CENTROVEA™ engineer joins the client's team to close a defined 
 ## Process
 
 - Introductory call
-- Profile within 48 hours, with a technical interview on request
+- Profile within 2 working days, with a technical interview on request
 - Start within 10 working days
 - Monthly review
 

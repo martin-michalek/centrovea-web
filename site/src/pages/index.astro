@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import HeroScene from "../components/HeroScene.astro";
 import Principles from "../components/Principles.astro";
 import Cta from "../components/CTA.astro";
+import LineBox from "../components/LineBox.astro";
 import site from "../data/site.json";
 const jsonld = {
   "@type": "Organization",
@@ -69,33 +70,16 @@ const jsonld = {
       </p>
       <div class="mt-12 grid gap-5 lg:grid-cols-2">
         {site.services.map((s) => (
-          <a
+          <LineBox
             href={s.href}
-            data-reveal
-            class="tilt glass group relative flex flex-col overflow-hidden rounded-[2.25rem] p-7 sm:p-11"
+            line={s.key as "management" | "engineering"}
+            name={s.name}
+            label={s.label}
+            audience={s.audience}
+            button={s.button}
           >
-            <span class="glare"></span>
-            <span
-              class:list={[
-                "orb -top-20 -right-20 size-64 opacity-60 transition-opacity duration-700 group-hover:opacity-100",
-                s.key === "management" ? "orb-brand" : "orb-sky",
-              ]}
-              aria-hidden="true"
-            ></span>
-            <h2 class="relative !text-[1.9rem] sm:!text-[2.4rem]">
-              {s.name}{" "}
-              <span class="mt-2 block font-sans text-[1.05rem] font-semibold tracking-normal text-accent">
-                {s.label}
-              </span>
-            </h2>
-            <p class="relative mt-7">{s.text}</p>
-            <p class="relative mt-5 mb-9 font-semibold text-ink">
-              {s.audience}
-            </p>
-            <span class={`btn btn-${s.key} relative mt-auto self-start`}>
-              {s.button}
-            </span>
-          </a>
+            {s.text}
+          </LineBox>
         ))}
       </div>
     </div>
@@ -108,11 +92,8 @@ const jsonld = {
           {site.quote}
         </blockquote>
         <figcaption class="mt-9 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <span class="disc !size-14 !text-[1.1rem]" aria-hidden="true">
-            KF
-          </span>
           <span class="font-semibold text-ink">Kristian Fodor</span>
-          <a class="link" href="/who-we-are/#kristian-fodor">
+          <a class="link" href="/who-we-are/#kristian-f">
             Read profile →
           </a>
         </figcaption>

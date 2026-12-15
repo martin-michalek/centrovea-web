@@ -16,8 +16,12 @@ CENTROVEA™ takes executive and interim responsibility for units and platforms 
 
 ## Typical duration
 
-6 to 18 months.
+6 to 18 months, exceptions apply.
 
 ## How it starts
 
-Normally with an [Operating Diagnostic →](/what-we-do/management-services/#diagnostic)
+By default, with an [Operating Diagnostic →](/what-we-do/management-services/#diagnostic)
+
+## Project summaries
+
+Summaries for this type of mandate are available on request, once mutual interest has been established

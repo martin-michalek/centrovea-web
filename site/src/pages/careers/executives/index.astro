@@ -1,0 +1,107 @@
+---
+import Base from "../../../layouts/Base.astro";
+import PageHero from "../../../components/PageHero.astro";
+import Section from "../../../components/Section.astro";
+import Cta from "../../../components/CTA.astro";
+const p = {
+  title: "Careers · CENTROVEA™ Core",
+  metaTitle: "Careers · CENTROVEA™ Core",
+  description:
+    "Careers at CENTROVEA™ Core for executives and senior managers in healthcare, technical facility management and regulated infrastructure.",
+};
+const crumbs = [{ label: "Careers", href: "/careers/" }];
+---
+
+<Base {...p} crumbs={crumbs}>
+  <PageHero title={p.title} line="management" crumbs={crumbs} />
+  <Section id="who-joins" title="Who Joins CENTROVEA™ Core">
+    <p>
+      CENTROVEA™ Core takes contractual responsibility for results in regulated,
+      non-interruptible and asset-intensive operations. It delivers that
+      responsibility through senior people who have carried it before.
+    </p>
+    <p>
+      Those who join CENTROVEA™ Core have held executive or second-level
+      management responsibility in healthcare organisations, technical facility
+      management or regulated infrastructure. They have run operations, not only
+      advised on them. They decide on facts, work within agreed authority, and
+      hand over an organisation that performs without them.
+    </p>
+  </Section>
+  <Section id="what-they-bring" title="What they bring" tint>
+    <p>
+      Depth in at least one of the four CENTROVEA™ Core disciplines; experience
+      across several is an advantage.
+    </p>
+    <ul>
+      <li>
+        <strong>Operating Performance &amp; Cost:</strong> cost bases, service
+        contracts and working capital restructured, with results that can be
+        stated in figures.
+      </li>
+      <li>
+        <strong>Governance &amp; Transaction Readiness:</strong> units prepared,
+        integrated or separated in acquisitions, carve-outs and changes of
+        ownership, while operations continued.
+      </li>
+      <li>
+        <strong>Technical Infrastructure &amp; Asset Governance:</strong>
+        owner-side control of assets, operator obligations and service
+        providers, ideally from both sides of the contract.
+      </li>
+      <li>
+        <strong>Company Building &amp; Organisation:</strong> companies,
+        licensed platforms or organisations built, or the move from
+        founder-centred to institutional execution led.
+      </li>
+    </ul>
+  </Section>
+  <Section id="what-core-offers" title="What CENTROVEA™ Core offers">
+    <ul>
+      <li>Mandates with a written scope, agreed authority and a clear end.</li>
+      <li>
+        Work at shareholder, board, executive and second-level management level.
+      </li>
+      <li>
+        A firm that carries contractual accountability for the outcome, together
+        with the mandate lead.
+      </li>
+      <li>
+        Access to CENTROVEA™ Code, where a mandate needs software and
+        engineering capacity.
+      </li>
+      <li>Engagements within the Visegrad region and beyond.</li>
+    </ul>
+  </Section>
+  <Section id="profile" title="Operating Management Profile" tint>
+    <p>
+      Senior managers and executives who would like to work with CENTROVEA™ Core
+      are invited to complete the online Operating Management Profile. It covers
+      the responsibility you have carried, the sectors and regulations you know,
+      your experience in each of the four CENTROVEA™ Core disciplines, the roles
+      and mandates you have led, and four short management challenges. Every
+      question is written in plain English and explained with a short example.
+      You can save your progress and return to it later.
+    </p>
+    <p>
+      Answer only what you are free to disclose. Describe organisations, owners
+      and transactions by type and size, not by name. Your confidentiality
+      obligations to current and former employers remain in force, and
+      CENTROVEA™ respects them.
+    </p>
+    <p>
+      Your answers reach CENTROVEA™ directly when you submit the form. No
+      separate application or email is needed. Every profile is reviewed
+      personally at partner level. Where there is a fit, CENTROVEA™ invites you
+      to a confidential conversation.
+    </p>
+    <p class="text-[15px]">
+      Your data is used only for recruitment and kept only for the period stated
+      in our <a href="/privacy-policy/">Privacy Policy</a>.
+    </p>
+    <a class="btn btn-management !mt-10" href="/careers/executives/profile/">
+      Start the online profile questionnaire
+    </a>
+  </Section>
+  <Cta line="management" interest="careers" text="" />
+</Base>

@@ -158,6 +158,8 @@ const labels = [
   "Show available slots",
   "Explore CENTROVEA™ Core →",
   "Explore CENTROVEA™ Code →",
+  "Start the online profile questionnaire",
+  "Start the online profile",
   "Cookie Settings",
   "Accept all",
   "Necessary only",
@@ -292,19 +294,17 @@ check(
       .map((s) => `${p.path}: ${s}`),
   ),
 );
-const mgmt = get("/what-we-do/management-services/").main;
 check(
-  "Banned strings in the three new mandate cards",
+  "Banned strings in the three new mandate cases",
   ["facilities-carve-out", "outpatient-succession", "residential-care"].flatMap(
     (id) => {
-      const c = mgmt.match(
-        new RegExp(`<article id="${id}".*?</article>`, "s"),
-      )?.[0];
-      return c
-        ? ["hospitals", "breast", "rehabilitation"]
-            .filter((s) => c.includes(s))
-            .map((s) => `${id}: ${s}`)
-        : [`${id} missing`];
+      const c = readFileSync(
+        new URL(`../src/content/cases/${id}.md`, import.meta.url),
+        "utf8",
+      );
+      return ["hospitals", "breast", "rehabilitation"]
+        .filter((s) => c.includes(s))
+        .map((s) => `${id}: ${s}`);
     },
   ),
 );

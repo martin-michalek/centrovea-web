@@ -22,15 +22,7 @@ const { Content } = await render(entry);
         : "card flex flex-col gap-6 sm:!p-10",
   ]}
 >
-  <div class:list={[mode === "card" && "flex items-center gap-4"]}>
-    <span
-      class:list={["disc", mode === "full" && "!size-20 !text-[1.7rem]"]}
-      aria-hidden="true"
-    >
-      {p.initials}
-    </span>
-    {mode === "card" && <h3>{p.name}</h3>}
-  </div>
+  {mode === "card" && <h3>{p.name}</h3>}
   <div class:list={["min-w-0 flex-1", mode === "card" && "flex flex-col"]}>
     {mode !== "card" && <h3 class="!text-[1.7rem]">{p.name}</h3>}
     {mode !== "card" && p.role && (

@@ -18,7 +18,7 @@ const sectors = await getCollection("sectors", (s) => s.data.visible);
 
 <Base {...p}>
   <PageHero title={p.title} />
-  <Intro opening="CENTROVEA™ Management Services (CENTROVEA™) works in two areas:">
+  <Intro opening="CENTROVEA™ works in two areas:">
     <ul>
       <li>
         CENTROVEA™ Core: owner-aligned mandates under contracted executive
@@ -29,18 +29,15 @@ const sectors = await getCollection("sectors", (s) => s.data.visible);
         complex technical systems.
       </li>
     </ul>
-    <p>
-      The two services are presented below as Part A and Part B, each with its
-      own page.
-    </p>
+    <p>The two services are presented below, each with its own page.</p>
   </Intro>
   <section class="pb-24 sm:pb-32">
     <div class="wrap grid gap-5 lg:grid-cols-2">
-      {site.services.map((s, i) => (
+      {site.services.map((s) => (
         <article
           data-reveal
           class:list={[
-            "deep flex flex-col rounded-[2.25rem] p-7 sm:p-11",
+            "deep @container flex flex-col rounded-[2.25rem] p-7 sm:p-11",
             "blue",
             s.key === "management" && "navy",
           ]}
@@ -52,13 +49,7 @@ const sectors = await getCollection("sectors", (s) => s.data.visible);
             ]}
             aria-hidden="true"
           ></div>
-          <p class="eyebrow">Part {"AB"[i]}</p>
-          <h2 class="mt-4 !text-[2rem] sm:!text-[2.5rem]">
-            {s.name}{" "}
-            <span class="mt-2 block font-sans text-[1.05rem] font-semibold tracking-normal text-accent">
-              {s.label}
-            </span>
-          </h2>
+          <h2 class="whitespace-nowrap !text-[min(2.5rem,4.8cqi)]">{s.menu}</h2>
           <p class="mt-4">{s.hub}</p>
           <ul class="mt-5 mb-8 border-t border-line">
             {s.offers.map((o) => (
@@ -133,7 +124,12 @@ const sectors = await getCollection("sectors", (s) => s.data.visible);
           <li>
             <strong>Where information stays.</strong> Confidentiality is agreed
             before the first detailed conversation, and client information is
-            handled under European data-protection rules.
+            handled under data-protection rules.
+          </li>
+          <li>
+            <strong>How the work is checked.</strong>
+            Every deliverable is reviewed by a senior person before it reaches
+            the client. Tools, including AI, never replace that judgement.
           </li>
           <li>
             <strong>How the disciplines connect.</strong> Where an operating
