@@ -55,7 +55,7 @@ if (crumbs.length) {
     <meta property="og:image" content={abs("/social.png")} />
     <meta property="og:url" content={url} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#f1f7fc" />
+    <meta name="theme-color" content="#050d18" />
     <title>{metaTitle}</title>
     {data.length > 0 && (
       <script
@@ -68,20 +68,11 @@ if (crumbs.length) {
       />
     )}
     <script is:inline>
-      // before the first paint, after every page change and on a click on the dark mode button
+      // before the first paint and after every page change
       (() => {
-        const apply = () => {
-          const root = document.documentElement;
-          root.classList.add("js");
-          const dark = localStorage.getItem("theme") === "dark";
-          root.classList.toggle("dark", dark);
-          document.querySelector('meta[name="theme-color"]').content = dark
-            ? "#050d18"
-            : "#f1f7fc";
-        };
+        const apply = () => document.documentElement.classList.add("js");
         apply();
         document.addEventListener("astro:after-swap", apply);
-        document.addEventListener("themechange", apply);
       })();
     </script>
     <ClientRouter />

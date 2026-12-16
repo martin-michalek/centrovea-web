@@ -273,11 +273,9 @@
     rim.position.set(5, -2, 4);
     scene.add(rim);
 
-    // Colours of the white and the dark palette. Light adds up on a dark background only, so on white it is painted normally.
+    // Light adds up on the dark background
     const paint = () => {
-      const dark = document.documentElement.classList.contains("dark");
-      const blending = dark ? THREE.AdditiveBlending : THREE.NormalBlending;
-      (scene.background as THREE.Color).set(dark ? "#050d18" : "#f1f7fc");
+      (scene.background as THREE.Color).set("#050d18");
       scene.fog!.color.copy(scene.background as THREE.Color);
       [
         halo.material,
@@ -285,14 +283,12 @@
         ring.material,
         ...shells.map((s) => s.m.material as THREE.ShaderMaterial),
       ].forEach((m) => {
-        m.blending = blending;
+        m.blending = THREE.AdditiveBlending;
       });
-      ring.material.color.set(dark ? "#7fd0f5" : "#0078c0");
-      sparkMat.uniforms.uC.value.set(dark ? "#5cc3ef" : "#0093d1");
+      ring.material.color.set("#7fd0f5");
+      sparkMat.uniforms.uC.value.set("#5cc3ef");
       shells.forEach(({ m }) =>
-        (m.material as THREE.ShaderMaterial).uniforms.uC.value.set(
-          dark ? "#5cc3ef" : "#0093d1",
-        ),
+        (m.material as THREE.ShaderMaterial).uniforms.uC.value.set("#5cc3ef"),
       );
       if (!raf) loop();
     };
@@ -356,7 +352,6 @@
         raf = requestAnimationFrame(loop);
     };
     paint();
-    document.addEventListener("themechange", paint);
     requestAnimationFrame(() => canvas.classList.add("opacity-100"));
     const onVis = () => {
       if (!document.hidden && visible && !raf) loop();
@@ -366,7 +361,6 @@
     cleanup = () => {
       cancelAnimationFrame(raf);
       io.disconnect();
-      document.removeEventListener("themechange", paint);
       removeEventListener("resize", fit);
       removeEventListener("pointermove", onMove);
       document.removeEventListener("visibilitychange", onVis);

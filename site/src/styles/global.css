@@ -2,9 +2,6 @@
 @import "@fontsource-variable/inter-tight";
 @import "@fontsource-variable/manrope";
 
-/* The white palette is the default; the button in the header sets class "dark" on <html> */
-@custom-variant dark (&:where(.dark, .dark *));
-
 /* CENTROVEA CI palette: #005EA8 (Management), #0093D1 (Engineering), #A3A4A6 grey, #000 black */
 @theme {
     --color-brand: #005ea8;
@@ -13,15 +10,15 @@
     --color-sky-deep: #007bb0; /* white text on it passes WCAG AA */
     --color-sky-soft: #5cc3ef;
     --color-grey: #a3a4a6;
-    --color-ink: #0a1624;
-    --color-body: #465160;
-    --color-accent: #005ea8;   /* links and highlights */
-    --color-card: #ffffff;
-    --color-page: #ffffff;
-    --color-deep: #f1f7fc;     /* heroes, tinted sections, footer */
+    --color-ink: #fff;
+    --color-body: rgba(255, 255, 255, .8);
+    --color-accent: #5cc3ef;   /* links and highlights */
+    --color-card: rgba(255, 255, 255, .06);
+    --color-page: #07101c;
+    --color-deep: #050d18;     /* heroes, tinted sections, footer */
     --color-night: #050d18;
-    --color-mist: #f3f6f9;
-    --color-line: #e2e7ed;
+    --color-mist: #0b1726;
+    --color-line: rgba(255, 255, 255, .14);
     --font-sans: "Inter Tight Variable", ui-sans-serif, system-ui, sans-serif;
     --font-display: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -29,23 +26,7 @@
 
 @layer base {
     :root {
-        color-scheme: light;
-        --grid: rgba(0, 58, 107, .06);
-    }
-
-    .dark {
         color-scheme: dark;
-        --color-page: #07101c;
-        --color-deep: #050d18;
-        --color-mist: #0b1726;
-    }
-
-    .dark, .blue {
-        --color-ink: #fff;
-        --color-body: rgba(255, 255, 255, .8);
-        --color-accent: #5cc3ef;
-        --color-line: rgba(255, 255, 255, .14);
-        --color-card: rgba(255, 255, 255, .06);
         --fig-a: #fff;
         --fig-b: #5cc3ef;
         --grid: rgba(255, 255, 255, .05);
@@ -162,13 +143,8 @@
     }
 
     .glass {
-        background: linear-gradient(140deg, rgba(255, 255, 255, .88), rgba(255, 255, 255, .55));
-        @apply border border-white shadow-[0_30px_60px_-40px_rgba(0,58,107,.45)] backdrop-blur-xl;
-    }
-
-    .dark .glass {
         background: linear-gradient(140deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .03));
-        @apply border-white/15 shadow-none;
+        @apply border border-white/15 backdrop-blur-xl;
     }
 
     .tag {
@@ -451,9 +427,6 @@
     position: absolute;
     border-radius: 9999px;
     animation: drift 18s ease-in-out infinite alternate;
-}
-
-.dark .orb, .blue .orb {
     mix-blend-mode: screen;
 }
 
