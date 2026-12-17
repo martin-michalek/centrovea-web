@@ -1,4 +1,4 @@
-# Draft texts waiting for Kristian's approval (44)
+# Draft texts waiting for Kristian's approval (48)
 
 ## /404.html
 
@@ -57,6 +57,16 @@
 17. CENTROVEA™ provides a replacement with the same profile. Documentation and code review on every change ensure that knowledge stays in the client's repositories.
 18. How is the client's code protected?
 19. Work takes place only in the client's repositories and systems, on company-managed encrypted devices, under an NDA that outlasts the engagement. Access is granted, and can be withdrawn, by the client.
+
+## /careers/engineers/profile/
+
+1. How we handle your data Who is responsible: CENTROVEA™ Management Services s.r.o. ("CENTROVEA™"). Purpose: To plan engagements and to create your anonymised profile for prospective clients. Nothing else. Who sees it: CENTROVEA™ management only. Clients receive only the anonymised profile you approved. Answers marked Internal use only never leave CENTROVEA™. How long we keep it: Profile data while you work with CENTROVEA™, deleted within 3 months after that unless you ask us to keep it. Your rights: You can see, correct or delete your data and withdraw your consent at any time by telling CENTROVEA™. Your rights under the GDPR remain unaffected.
+2. Preview version: this form is not connected yet, so nothing has been sent. Your answers stay saved in this browser for 3 days.
+
+## /careers/executives/profile/
+
+1. Question and why we ask: the bold line is the question; the grey line below it says how your answer helps. ?: opens What we mean: the question in plain words, what exactly we want to know and what a good answer contains. Example: a short sample answer, shown in grey in the answer field. All examples are invented; describe your own experience. *: Essential: questions marked with a star must be answered. All other questions are optional, but every answer improves the match. Not sure?: Write "n/a" if a question does not apply, or write your question into the answer field.
+2. Preview version: this form is not connected yet, so nothing has been sent. Your answers stay saved in this browser for 3 days.
 
 ## /what-we-do/management-services/asset-governance/
 

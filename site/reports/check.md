@@ -41,4 +41,4 @@
 
 - Operating Mandates: /what-we-do/, /who-we-are/
 - Diagnostic phase: /what-we-do/management-services/
-- assessment: /who-we-are/, /what-we-do/management-services/
+- assessment: /who-we-are/, /what-we-do/management-services/, /careers/executives/profile/

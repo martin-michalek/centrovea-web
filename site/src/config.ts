@@ -6,3 +6,5 @@ export const flags = {
 };
 
 export const FORM_ENDPOINT = ""; // URL that receives the Dialogue form (POST). Empty = the form sends nothing.
+export const PROFILE_ENDPOINT = ""; // URL that receives the Software Engineer Profile (POST). Empty = the form sends nothing.
+export const MANAGEMENT_PROFILE_ENDPOINT = ""; // URL that receives the Operating Management Profile (POST). Empty = the form sends nothing.

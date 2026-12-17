@@ -19,6 +19,7 @@
     --color-night: #050d18;
     --color-mist: #0b1726;
     --color-line: rgba(255, 255, 255, .14);
+    --color-error: #ff8a80;    /* form errors, readable on the dark page */
     --font-sans: "Inter Tight Variable", ui-sans-serif, system-ui, sans-serif;
     --font-display: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -552,4 +553,52 @@
 
 .v-subs .sub + .sub {
     margin-top: 1rem;
+}
+
+/* Dropdowns: own chevron with room from the border. Where the browser supports
+   customizable selects (Chromium), the list opens below the field, styled like the page. */
+select {
+    appearance: none;
+    padding-right: 3rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235cc3ef' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1.1rem center;
+    background-size: 1.1rem;
+    cursor: pointer;
+}
+@supports (appearance: base-select) {
+    select,
+    ::picker(select) {
+        appearance: base-select;
+    }
+    select::picker-icon {
+        display: none;
+    }
+    ::picker(select) {
+        margin-block: 6px;
+        padding: 0.375rem;
+        border: 1px solid var(--color-line);
+        border-radius: 1rem;
+        background: var(--color-mist);
+        color: var(--color-ink);
+        box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8);
+    }
+    select option {
+        min-height: 44px;
+        padding: 0.5rem 0.9rem;
+        border-radius: 0.6rem;
+    }
+    select option:hover,
+    select option:focus-visible {
+        background: color-mix(in srgb, var(--color-sky) 22%, transparent);
+        outline: none;
+    }
+    select option:checked {
+        color: var(--color-accent);
+        font-weight: 600;
+    }
+    select option[value=""] {
+        color: var(--color-grey);
+        font-weight: inherit;
+    }
 }

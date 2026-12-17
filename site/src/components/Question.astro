@@ -1,0 +1,107 @@
+---
+// One questionnaire item: number, question, "Why we ask", a "?" with "What we mean", then the answer field.
+// Default control is a textarea named `id`; pass `short` for a one-line input, or a slot for anything else.
+// The example `ex` is shown only as the field's placeholder (or pass `placeholder` directly).
+// `words` sets a word limit with a live counter (see lib/profile-form.ts).
+import { emailPattern, field } from "../lib/form";
+import Help from "./Help.astro";
+interface Props {
+  id: string;
+  no: string;
+  q: string;
+  why?: string;
+  mean?: string | string[];
+  ex?: string;
+  internal?: boolean;
+  optional?: boolean;
+  required?: boolean;
+  short?: boolean;
+  rows?: number;
+  placeholder?: string;
+  type?: string;
+  autocomplete?: string;
+  words?: number;
+}
+const {
+  id,
+  no,
+  q,
+  why,
+  mean,
+  ex,
+  internal,
+  optional,
+  required,
+  short,
+  rows = 3,
+  placeholder = ex,
+  type,
+  autocomplete,
+  words,
+} = Astro.props;
+// examples are written in quotes; the placeholder shows them without
+const hintText = placeholder && `e.g. ${placeholder.replaceAll('"', "")}`;
+const custom = Astro.slots.has("default");
+const Head = custom ? "p" : "label";
+---
+
+<div class="q">
+  <div class="relative flex items-start gap-2">
+    <Head
+      class="block text-[16px] font-semibold text-ink"
+      {...(custom ? { id: `${id}-q` } : { for: id })}
+    >
+      <span class="mr-2 text-accent">{no}</span>
+      {q}
+      {required && " *"}
+      {internal && <span class="tag">Internal use only</span>}
+      {optional && <span class="tag">Optional</span>}
+    </Head>
+    {mean && (
+      <Help id={`${id}-help`} label={`What we mean: ${no}`}>
+        {typeof mean === "string" && <p>{mean}</p>}
+        {Array.isArray(mean) && (
+          <ul class="list-disc space-y-1 pl-5">
+            {mean.map((m) => (
+              <li>{m}</li>
+            ))}
+          </ul>
+        )}
+      </Help>
+    )}
+  </div>
+  {why && <p class="mt-1 text-[15px] text-grey">{why}</p>}
+  <div class="mt-3">
+    {custom ? (
+      <slot />
+    ) : short ? (
+      <input
+        id={id}
+        name={id}
+        type={type}
+        pattern={type === "email" ? emailPattern : undefined}
+        autocomplete={autocomplete}
+        required={required}
+        placeholder={hintText}
+        class={field}
+      />
+    ) : (
+      <textarea
+        id={id}
+        name={id}
+        rows={rows}
+        required={required}
+        placeholder={hintText}
+        class={field}
+        data-words={words}
+        aria-describedby={words && `${id}-count`}
+        data-desc={words && `${id}-count`}
+      />
+    )}
+    {words && (
+      <p id={`${id}-count`} class="mt-1 text-right text-[14px] text-grey">
+        0 / {words} words
+      </p>
+    )}
+  </div>
+</div>

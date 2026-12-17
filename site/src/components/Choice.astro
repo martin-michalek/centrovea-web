@@ -1,0 +1,60 @@
+---
+// Single (radio) or multiple (checkbox) choice for a Question slot. An option equal to `other` reveals a
+// "Please specify" field (max. 100 words) that is required while that option is chosen.
+// `label` names the question in the list of answers that need attention (lib/profile-form.ts).
+import { field } from "../lib/form";
+interface Props {
+  name: string;
+  label: string;
+  options: (string | [value: string, text: string])[];
+  multiple?: boolean;
+  required?: boolean;
+  other?: string;
+}
+const { name, label, options, multiple, required, other } = Astro.props;
+const opts = options.map((o) => (typeof o === "string" ? [o, o] : o));
+---
+
+<div class="space-y-1" aria-labelledby={`${name}-q`} role="group">
+  {opts.map(([value, text], i) => (
+    <label class="flex min-h-11 items-center gap-3">
+      <input
+        type={multiple ? "checkbox" : "radio"}
+        name={name}
+        value={value}
+        id={i === 0 ? name : undefined}
+        required={required && !multiple && i === 0}
+        data-one-of={required && multiple && i === 0 ? "" : undefined}
+        data-label={i === 0 ? label : undefined}
+        data-error={i === 0 ? "Please choose one option." : undefined}
+        class="size-5 shrink-0 accent-brand"
+      />
+      {text}
+    </label>
+  ))}
+  {other && (
+    <div data-specify={name} data-when={other} hidden class="pt-2">
+      <label class="mb-1.5 block text-[15px]" for={`${name}_other`}>
+        Please specify *
+      </label>
+      <textarea
+        id={`${name}_other`}
+        name={`${name}_other`}
+        rows="2"
+        required
+        disabled
+        data-words="100"
+        data-label={`${label}: please specify`}
+        aria-describedby={`${name}_other-count`}
+        data-desc={`${name}_other-count`}
+        class={field}
+      />
+      <p
+        id={`${name}_other-count`}
+        class="mt-1 text-right text-[14px] text-grey"
+      >
+        0 / 100 words
+      </p>
+    </div>
+  )}
+</div>

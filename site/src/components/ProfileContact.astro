@@ -1,0 +1,124 @@
+---
+// Contact details shared by the profile questionnaires. Never part of the profile.
+// Management asks K1 to K7; engineers only K1 to K3, with the phone optional.
+import Question from "./Question.astro";
+import Choice from "./Choice.astro";
+interface Props {
+  line: "engineering" | "management";
+}
+const { line } = Astro.props;
+const mgt = line === "management";
+const part = "scroll-mt-28 space-y-9 border-t border-line pt-14";
+const languages = [
+  "English",
+  "German",
+  "Slovak",
+  "Czech",
+  "Hungarian",
+  "Polish",
+  "Other, please specify",
+];
+const sources = [
+  "Recommendation",
+  "CENTROVEA™ website",
+  "LinkedIn",
+  "Event or conference",
+  "Search firm or partner firm",
+  "Other, please specify",
+];
+---
+
+<section id="contact" class={part}>
+  <h2>Contact details</h2>
+  <p>
+    We need these details to contact you. They never appear in your profile and
+    are never passed to a client.
+  </p>
+  <Question
+    id="k1"
+    no="K1"
+    q="Your full name."
+    why="To address you correctly."
+    mean="First name and surname, as you would like to be addressed. Academic titles are optional."
+    ex='"Jana Novak"'
+    autocomplete="name"
+    required
+    short
+  />
+  <Question
+    id="k2"
+    no="K2"
+    q="Your email address."
+    why="For our reply and the invitation to a conversation."
+    mean="A private address you check regularly. Please do not use the email address of your current employer."
+    type="email"
+    autocomplete="email"
+    required
+    short
+  />
+  <Question
+    id="k3"
+    no="K3"
+    q="Your mobile phone number, with country code."
+    why="For arranging a call."
+    mean="Include the country code."
+    ex='"+421 900 000 000"'
+    type="tel"
+    autocomplete="tel"
+    required={mgt}
+    short
+  />
+  {mgt && (
+    <>
+      <Question
+        id="k4"
+        no="K4"
+        q="Country and city where you live."
+        why="Mandates require presence on site; travel time matters."
+        mean="Your main place of residence."
+        ex='"Slovakia, Bratislava"'
+        required
+        short
+      />
+      <Question
+        id="k5"
+        no="K5"
+        q="Link to your professional online profile (for example LinkedIn)."
+        why="Lets us prepare for the conversation."
+        mean="Optional. A public profile is enough; no CV is needed at this stage."
+        ex='"linkedin.com/in/..."'
+        short
+      />
+      <Question
+        id="k6"
+        no="K6"
+        q="Preferred language for a personal conversation."
+        why="We hold the first conversation in the language you prefer, where we can."
+        mean="Choose one."
+        required
+      >
+        <Choice
+          name="k6"
+          label="K6 Preferred language for a conversation"
+          options={languages}
+          other="Other, please specify"
+          required
+        />
+      </Question>
+      <Question
+        id="k7"
+        no="K7"
+        q="How did you hear about CENTROVEA™?"
+        why="Helps us understand which channels reach senior professionals."
+        mean="Choose one and add a short note if useful. If a person recommended us, you may give their role, not their name."
+      >
+        <Choice
+          name="k7"
+          label="K7 How did you hear about CENTROVEA™?"
+          options={sources}
+          other="Other, please specify"
+        />
+      </Question>
+    </>
+  )}
+</section>

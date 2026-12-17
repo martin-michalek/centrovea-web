@@ -4,6 +4,7 @@ import PageHero from "../../components/PageHero.astro";
 import Drawing from "../../components/Drawing.astro";
 import countries from "../../data/countries.json";
 import { FORM_ENDPOINT } from "../../config";
+import { emailPattern } from "../../lib/form";
 const p = {
   title: "Dialogue",
   metaTitle: "Dialogue · CENTROVEA™",
@@ -187,6 +188,7 @@ const cities = [
                 id="em"
                 name="email"
                 type="email"
+                pattern={emailPattern}
                 required
                 autocomplete="email"
                 class={field}

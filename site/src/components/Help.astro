@@ -1,0 +1,120 @@
+---
+// "?" button with a "What we mean"-style panel. Place inside a `relative` row; the panel opens below that row.
+interface Props {
+  id: string;
+  label: string;
+  title?: string;
+}
+const { id, label, title = "What we mean" } = Astro.props;
+---
+
+<div class="help shrink-0">
+  <button
+    type="button"
+    aria-expanded="false"
+    aria-controls={id}
+    aria-label={label}
+    class="-my-2.5 inline-flex size-11 items-center justify-center"
+  >
+    <span
+      class="inline-flex size-6 items-center justify-center rounded-full border border-accent text-[13px] font-bold text-accent transition"
+      aria-hidden="true"
+    >
+      ?
+    </span>
+  </button>
+  <div
+    id={id}
+    class="help-panel absolute top-full left-0 z-20 mt-3 block w-full max-w-xl space-y-2 rounded-2xl border border-line bg-mist/60 p-5 backdrop-blur-[2px] text-[15px] font-normal shadow-[0_30px_60px_-20px_rgba(0,0,0,.8)]"
+  >
+    <p class="font-semibold text-ink">{title}</p>
+    <slot />
+  </div>
+</div>
+
+<style is:global>
+  /* opens on hover (mouse) or click/tap, closes on Escape or a click elsewhere */
+  .help-panel {
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 0.15s 0.2s,
+      visibility 0s 0.35s;
+  }
+  /* arrow on the top edge, pointing at the "?" (--arrow-x is set by the script) */
+  .help-panel::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: calc(var(--arrow-x, 24px) - 7px);
+    width: 14px;
+    height: 14px;
+    border: inherit;
+    border-width: 1px 0 0 1px;
+    background: inherit;
+    transform: rotate(45deg);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+  }
+  .help[data-open] .help-panel {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.15s;
+  }
+  @media (hover: hover) {
+    .help:hover .help-panel {
+      visibility: visible;
+      opacity: 1;
+      transition: opacity 0.15s 0.1s;
+    }
+    .help:hover button > span {
+      background: var(--color-accent);
+      color: var(--color-page);
+    }
+  }
+  .help[data-open] button > span {
+    background: var(--color-accent);
+    color: var(--color-page);
+  }
+</style>
+
+<script>
+  const close = (except?: Element | null) =>
+    document.querySelectorAll(".help[data-open]").forEach((h) => {
+      if (h === except) return;
+      delete (h as HTMLElement).dataset.open;
+      h.querySelector("button")!.setAttribute("aria-expanded", "false");
+    });
+  // points the arrow at the "?"; if the "?" sits past the panel's max width, shifts the panel under it
+  const aim = (h: Element) => {
+    const panel = h.querySelector<HTMLElement>(".help-panel")!;
+    panel.style.left = "";
+    const q = h.querySelector("button > span")!.getBoundingClientRect();
+    const box = panel.getBoundingClientRect();
+    let x = q.left + q.width / 2 - box.left;
+    const shift = Math.max(0, x - (box.width - 24));
+    if (shift) panel.style.left = `${shift}px`;
+    panel.style.setProperty("--arrow-x", `${x - shift}px`);
+  };
+  document.addEventListener("pointerover", (e) => {
+    const h = (e.target as Element).closest(".help");
+    if (h) aim(h);
+  });
+  document.addEventListener("click", (e) => {
+    const btn = (e.target as Element).closest(".help > button");
+    const help = (e.target as Element).closest(".help");
+    close(help);
+    if (!btn) return;
+    const h = btn.parentElement as HTMLElement;
+    aim(h);
+    const open = !("open" in h.dataset);
+    if (open) h.dataset.open = "";
+    else delete h.dataset.open;
+    btn.setAttribute("aria-expanded", String(open));
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const h = document.querySelector(".help[data-open]");
+    close();
+    h?.querySelector("button")!.focus();
+  });
+</script>

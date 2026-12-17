@@ -1,0 +1,88 @@
+---
+// End of a profile questionnaire: Submit button, save status, list of answers that need attention.
+// Works with `initProfileForm` from lib/profile-form.ts; the styles cover the whole `#profile-form`.
+interface Props {
+  line: "engineering" | "management";
+  endpoint: string;
+}
+const { line, endpoint } = Astro.props;
+---
+
+<div aria-hidden="true" class="absolute left-[-9999px]">
+  <label>
+    Website
+    <input name="website" tabindex="-1" autocomplete="off" />
+  </label>
+</div>
+
+<div class="border-t border-line pt-10">
+  <button type="submit" class={`btn btn-${line}`}>
+    Submit profile
+  </button>
+  <p class="mt-4 text-[15px]">Fields marked * are required.</p>
+  <div class="mt-2 flex flex-wrap items-center gap-x-4">
+    <p id="saved" class="text-[15px]" aria-live="polite"></p>
+    <button type="button" id="forget" hidden class="link text-[15px]">
+      Delete saved answers
+    </button>
+  </div>
+  <p id="form-status" role="status" class="mt-4 font-semibold text-ink"></p>
+  <div
+    id="missing"
+    hidden
+    tabindex="-1"
+    class="mt-4 rounded-2xl border-2 border-error p-5 text-[15px]"
+  >
+    <p class="font-semibold text-ink">Please check these answers:</p>
+    <ul class="mt-2 list-disc space-y-1 pl-5"></ul>
+  </div>
+  {!endpoint && (
+    <p
+      id="preview-note"
+      hidden
+      data-draft="true"
+      class="mt-4 font-semibold text-ink"
+    >
+      Preview version: this form is not connected yet, so nothing has been sent.
+      Your answers stay saved in this browser for 3 days.
+    </p>
+  )}
+</div>
+
+<style is:global>
+  #profile-form .tag {
+    margin-left: 0.6rem;
+    display: inline-block;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    padding: 0 0.6rem;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    vertical-align: 0.15em;
+  }
+  #profile-form .field-error {
+    margin-top: 0.5rem;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  #profile-form .field-error::before {
+    content: "!";
+    display: inline-grid;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-right: 0.5rem;
+    border-radius: 50%;
+    background: var(--color-error);
+    color: var(--color-page);
+    font-size: 13px;
+  }
+  #profile-form input:is([type="checkbox"], [type="radio"])[aria-invalid] {
+    outline: 2px solid var(--color-error);
+    outline-offset: 2px;
+  }
+</style>

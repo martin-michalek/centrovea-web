@@ -1,7 +1,13 @@
 ---
-// Placeholder: the online Operating Management Profile form goes here.
+// Online version of the Operating Management Profile v2.0, Stage 1 (initial profile).
 import Base from "../../../layouts/Base.astro";
 import PageHero from "../../../components/PageHero.astro";
+import Question from "../../../components/Question.astro";
+import Choice from "../../../components/Choice.astro";
+import ProfileSubmit from "../../../components/ProfileSubmit.astro";
+import ProfileContact from "../../../components/ProfileContact.astro";
+import { MANAGEMENT_PROFILE_ENDPOINT } from "../../../config";
+import { field, label } from "../../../lib/form";
 const p = {
   title: "Operating Management Profile",
   metaTitle: "Operating Management Profile · CENTROVEA™",
@@ -12,8 +18,1113 @@ const crumbs = [
   { label: "Careers", href: "/careers/" },
   { label: "CENTROVEA™ Core", href: "/careers/executives/" },
 ];
+const lead =
+  "Stage 1: Initial profile. It takes about 30 to 40 minutes. You can save your progress and return later.";
+
+const offer = [
+  [
+    "Mandates that fit",
+    "We propose you only where your experience, sectors and preferences match the situation.",
+  ],
+  [
+    "A clear mandate",
+    "Every mandate has a written scope, agreed authority and a clear end, fixed before deployment.",
+  ],
+  [
+    "A firm behind you",
+    "CENTROVEA™ carries contractual accountability for the outcome together with the mandate lead, and brings in specialists and engineering capacity where the mandate needs them.",
+  ],
+  [
+    "Fair assessment",
+    "Every applicant answers the same questions and is assessed against the same published criteria. Case versions exist for healthcare and for other sectors, so no background is at a disadvantage.",
+  ],
+  [
+    "Your profile, your control",
+    "Nothing about you is shown to any client before you have approved it in writing.",
+  ],
+  [
+    "Discretion",
+    "Your answers are treated confidentially and are used only to assess a possible collaboration.",
+  ],
+];
+const steps = [
+  [
+    "",
+    "You complete Stage 1 online. It takes about 30 to 40 minutes. You can save your progress and return later.",
+  ],
+  [
+    "",
+    "CENTROVEA™ reviews it personally at partner level, against the same criteria for every applicant.",
+  ],
+  [
+    "First conversation",
+    "Where there is a fit, we invite you to a confidential conversation of about 60 minutes. Names, references and details are discussed there, not in the form.",
+  ],
+  [
+    "Stage 2",
+    "After the conversation you receive a personal link to Stage 2, the full profile with four management challenges.",
+  ],
+  [
+    "You approve your profile",
+    "CENTROVEA™ drafts your executive profile for mandate proposals. You review it and confirm it in writing before any client sees it.",
+  ],
+];
+const criteria = [
+  [
+    "Scale and level of responsibility",
+    "the size of what you have led, and at which level.",
+  ],
+  [
+    "Depth in the four disciplines",
+    "how far your ratings are supported by evidence.",
+  ],
+  [
+    "Results and their durability",
+    "measurable results, and what remained after you left.",
+  ],
+  [
+    "Judgement and problem solving",
+    "how you structure and sequence a problem; assessed mainly in the four challenges.",
+  ],
+  [
+    "Governance and integrity",
+    "how you use and respect authority, and how you deal with rules and conflicts.",
+  ],
+  [
+    "Leadership and handover",
+    "how you lead people, decide against resistance and make yourself replaceable.",
+  ],
+  [
+    "Sector and regulatory fit",
+    "the operating environments and rules you know from the inside.",
+  ],
+];
+const rules = [
+  [
+    "Discretion",
+    "Describe employers, owners, targets, buyers and service providers by type, size and country, never by name. Use the approved descriptions below.",
+  ],
+  [
+    "No confidential details",
+    "No deal values, prices, contract terms, internal documents or names of colleagues. Give results as ranges or approximate figures. Your confidentiality obligations to current and former employers remain in force; CENTROVEA™ respects them.",
+  ],
+  [
+    "Your own role",
+    "Separate clearly what you decided and did yourself from what your team, the board or advisers did.",
+  ],
+  [
+    "Numbers",
+    'Give orders of magnitude wherever possible: revenue or budget, staff, sites, beds, asset value, savings, duration. Write "approx." when you estimate.',
+  ],
+  [
+    "Honesty",
+    "Rate your experience as it is today. A mandate that does not fit you harms the client, CENTROVEA™ and your own reputation.",
+  ],
+  [
+    "Internal only",
+    "Questions marked Internal use only are read only by CENTROVEA™ and never appear in your profile.",
+  ],
+];
+const anyOther =
+  " – or any other organisation or service environment you operated in";
+const describe = [
+  [
+    "Employer or client organisation",
+    `"private hospital group, 6 hospitals, approx. 2,500 staff, Czech Republic" or "regional water utility, approx. 800 staff, Slovakia"${anyOther}`,
+  ],
+  [
+    "Owner",
+    '"private equity fund", "international healthcare group", "infrastructure fund", "municipality", "founding family"',
+  ],
+  [
+    "Transaction",
+    `"acquisition of 4 outpatient centres, revenue 20 to 30 million EUR, 2022" or "carve-out of a building-services division, approx. 600 staff, 2021"${anyOther}`,
+  ],
+  [
+    "Service provider",
+    `"integrated technical facility management provider", "medical technology service company", "lift and HVAC maintenance company"${anyOther}`,
+  ],
+  [
+    "Authority or regulator",
+    `"regional public health authority", "fire safety authority", "energy regulator"${anyOther}`,
+  ],
+  [
+    "Colleagues",
+    'by role only: "the CFO", "the medical director", "the plant manager", "the supervisory board"',
+  ],
+];
+const reading = [
+  [
+    "Question and why we ask",
+    "the bold line is the question; the grey line below it says how your answer helps.",
+  ],
+  [
+    "?",
+    "opens What we mean: the question in plain words, what exactly we want to know and what a good answer contains.",
+  ],
+  [
+    "Example",
+    "a short sample answer, shown in grey in the answer field. All examples are invented; describe your own experience.",
+  ],
+  [
+    "*",
+    "Essential: questions marked with a star must be answered. All other questions are optional, but every answer improves the match.",
+  ],
+  [
+    "Not sure?",
+    'Write "n/a" if a question does not apply, or write your question into the answer field.',
+  ],
+];
+
+// 0 to 4 scale of Part B and Part C
+const scale = [
+  ["0", "0 · no experience"],
+  ["1", "1 · contributed"],
+  ["2", "2 · led part of it"],
+  ["3", "3 · led it fully"],
+  ["4", "4 · led it repeatedly or at group level"],
+];
+const levels = [
+  ["0", "No experience", "You have not worked on this."],
+  [
+    "1",
+    "Contributed",
+    "You worked on it as a team member; the decisions were taken by others.",
+  ],
+  [
+    "2",
+    "Led part of it",
+    "You owned a defined workstream with your own decisions or budget, and reported to the overall lead.",
+  ],
+  [
+    "3",
+    "Led it fully",
+    "You were accountable end to end, took the decisions within your authority and answered for the result to the owner, board or CEO.",
+  ],
+  [
+    "4",
+    "Led it repeatedly or at group level",
+    "You led it fully at least twice, in different organisations or situations, or for several units or countries at once.",
+  ],
+];
+const year = new Date().getFullYear();
+
+const a2 = [
+  ["a2_total", "In total (years)", "e.g. 18"],
+  ["a2_exec", "Executive level (years)", "e.g. 9"],
+  ["a2_second", "Second management level (years)", "e.g. 7"],
+];
+const a4 = [
+  [
+    "a4_revenue",
+    "Revenue or budget (EUR, range)",
+    "e.g. 80 to 120 million",
+    true,
+  ],
+  ["a4_staff", "Staff (approx.)", "e.g. approx. 1,500", true],
+  ["a4_sites", "Sites or facilities", "e.g. 9", true],
+  [
+    "a4_assets",
+    "Asset value (EUR, range, if relevant)",
+    "e.g. approx. 200 million",
+    false,
+  ],
+] as const;
+const sectors = [
+  "Hospitals and hospital networks",
+  "Outpatient, diagnostic and rehabilitation networks",
+  "Long-term and residential care",
+  "Technical facility management",
+  "Biomedical engineering and medical technology services",
+  "Property and real estate portfolios",
+  "Energy, water and utilities",
+  "Transport and traffic infrastructure",
+  "Telecommunications and data centres",
+  "Regulated financial services",
+  "Technology and industrial companies",
+  "Public administration",
+  "Other, please specify",
+];
+const sectorCols = "lg:grid-cols-[2fr_1.3fr_0.7fr_0.85fr_1.4fr]";
+
+const disciplines = [
+  {
+    id: "c1g",
+    name: "Operating Performance & Cost",
+    tag: "P&L, contract economics and working capital under one steering logic.",
+    ex: "Cost-base analysis and restructuring: 3",
+    items: [
+      "Cost-base analysis and restructuring",
+      "Non-personnel and procurement cost",
+      "Service and maintenance contracts steered against their terms",
+      "Receivables and working capital",
+      "P&L steering and KPI system",
+      "Margin turnaround of a unit",
+    ],
+    levels: [
+      "analysed contract data for a cost programme led by the CFO.",
+      "renegotiated all maintenance contracts of one site within a group programme.",
+      "led the cost programme of a 5-site group and reported results to the board.",
+      "led cost programmes in two groups, or across a group in three countries.",
+    ],
+  },
+  {
+    id: "c2g",
+    name: "Governance & Transaction Readiness",
+    tag: "Decision integrity before capital and ownership decisions.",
+    ex: "Operational due diligence (buy or sell side): 3",
+    items: [
+      "Operational due diligence (buy or sell side)",
+      "Post-merger integration",
+      "Carve-out or separation by a fixed cut-off date",
+      "Readiness gates before investment decisions",
+      "Separation of shareholder, board and executive roles",
+      "Reporting to supervisory bodies and investors",
+    ],
+    levels: [
+      "prepared data for the data room of an acquisition.",
+      "led the integration of procurement and IT after an acquisition.",
+      "led the whole integration of an acquired company as integration lead.",
+      "led integrations or carve-outs in several transactions.",
+    ],
+  },
+  {
+    id: "c3g",
+    name: "Technical Infrastructure & Asset Governance",
+    tag: "Owner-side control of assets, obligations and service contracts.",
+    ex: "Asset and obligation register: 3",
+    items: [
+      "Asset and obligation register",
+      "Operator obligations, inspections and certifications",
+      "Tendering and steering of service providers",
+      "Commissioning of new, extended or relocated units",
+      "Closing audit and inspection findings",
+      "Medical technology lifecycle",
+      "Property portfolio governance",
+      "Maintenance and facility management systems (CAFM)",
+    ],
+    levels: [
+      "took part in an inspection and helped close findings.",
+      "built the asset register for one site.",
+      "was accountable for assets, operator obligations and service providers of a whole organisation.",
+      "did so for several organisations, or for a portfolio across regions.",
+    ],
+  },
+  {
+    id: "c4g",
+    name: "Company Building & Organisation",
+    tag: "From concept to a licensed platform, and the organisation that carries it.",
+    ex: "Founding a company or subsidiary: 3",
+    items: [
+      "Founding a company or subsidiary",
+      "Licences and registrations",
+      "Organisation design and role definitions",
+      "Selection of executives and specialists",
+      "Move from founder-centred to institutional execution",
+      "Succession in a family or founder-led company",
+      "Cross-border subsidiaries",
+      "Billing and revenue capability",
+    ],
+    levels: [
+      "supported the licence application of a new company.",
+      "built one function, for example finance and billing, of a new company.",
+      "built a company from concept to operation as managing director.",
+      "built several companies or subsidiaries, or led a group-wide reorganisation.",
+    ],
+  },
+];
+const names = disciplines.map((d) => d.name);
+
+const confirm = [
+  'All information I give is accurate and complete to the best of my knowledge, and all numbers are accurate or marked "approx.".',
+  "No names of organisations, owners, transaction parties or persons, and no confidential figures or documents, are in my answers.",
+];
+const part = "scroll-mt-28 space-y-9 border-t border-line pt-14";
+const h3 = "text-[1.5rem] text-ink";
 ---
 
 <Base {...p} crumbs={crumbs}>
-  <PageHero title={p.title} line="management" crumbs={crumbs} />
+  <PageHero title={p.title} line="management" crumbs={crumbs} lead={lead} />
+
+  <section class="py-20 sm:py-28">
+    <div class="wrap max-w-[920px] space-y-12">
+      <div class="space-y-6">
+        <h2>Why this matters to you</h2>
+        <p>
+          CENTROVEA™ Core takes contractual responsibility for results in
+          regulated, non-interruptible and asset-intensive operations:
+          healthcare organisations, technical facility management and regulated
+          infrastructure. Owners and boards choose a mandate lead on evidence:
+          comparable situations, the authority held, and results that remained
+          after the person left.
+        </p>
+        <p>
+          Your answers allow CENTROVEA™ to propose you only for mandates that
+          match your experience, and to decline those that do not. They also
+          become the basis of your executive profile for mandate proposals,
+          which you review and approve before anyone outside CENTROVEA™ sees it.
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class={h3}>What's in it for you</h3>
+        <ul class="space-y-3">
+          {offer.map(([t, d]) => (
+            <li>
+              <span class="font-semibold text-ink">{t}. </span>
+              {d}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class={h3}>How it works</h3>
+        <ol class="list-decimal space-y-3 pl-6">
+          {steps.map(([t, d]) => (
+            <li>
+              {t && <span class="font-semibold text-ink">{t}. </span>}
+              {d}
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class={h3}>How we assess your profile</h3>
+        <p>
+          Every applicant is assessed against the same seven criteria, by two
+          assessors independently and without seeing your name. The criteria
+          are:
+        </p>
+        <ul class="space-y-3">
+          {criteria.map(([t, d]) => (
+            <li>
+              <span class="font-semibold text-ink">{t}: </span>
+              {d}
+            </li>
+          ))}
+        </ul>
+        <p>
+          Your age, gender, nationality, origin and personal circumstances play
+          no role. Language skills are considered only where a mandate requires
+          them.
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class={h3}>Six simple rules</h3>
+        <ul class="space-y-3">
+          {rules.map(([t, d]) => (
+            <li>
+              <span class="font-semibold text-ink">{t}. </span>
+              {d}
+            </li>
+          ))}
+        </ul>
+        <div class="glass rounded-3xl p-6">
+          <p class="font-semibold text-ink">
+            Approved ways to describe organisations and people
+          </p>
+          <dl class="mt-3 space-y-3 text-[15px]">
+            {describe.map(([t, d]) => (
+              <div>
+                <dt class="font-semibold text-ink">Instead of a name: {t}</dt>
+                <dd>{d}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class={h3}>How to read each question</h3>
+        <ul class="space-y-3" data-draft="true">
+          {reading.map(([t, d]) => (
+            <li>
+              <span class="font-semibold text-ink">{t}: </span>
+              {d}
+            </li>
+          ))}
+        </ul>
+        <p class="text-[15px]">
+          Your answers are kept in this browser as you type, so you can close
+          the page and continue later on the same device. They are deleted 3
+          days after your last change, or when you submit the profile.
+        </p>
+      </div>
+
+      <form
+        id="profile-form"
+        data-profile="mgt"
+        class="space-y-16"
+        method="post"
+        action={MANAGEMENT_PROFILE_ENDPOINT || undefined}
+        novalidate
+      >
+        <ProfileContact line="management" />
+
+        <section id="part-a" class={part}>
+          <h2>Part A: Background, responsibility and availability</h2>
+          <p>
+            This part tells us in a few minutes who you are, what you have been
+            responsible for, and when you could start.
+          </p>
+          <Question
+            id="t1"
+            no="A1"
+            q="Your main operating background."
+            why="We show you examples and case versions from an environment you know, so that your answers can be compared fairly."
+            mean="Choose the environment in which you gained most of your management experience. Healthcare means hospitals, outpatient, diagnostic, rehabilitation and care organisations. Non-healthcare means for example technical facility management, energy, water and utilities, transport and traffic infrastructure, telecommunications and data centres, real estate, industrial and technology companies. Both options are valued equally."
+            required
+          >
+            <Choice
+              name="t1"
+              label="A1 Your main operating background"
+              options={[
+                ["H", "Healthcare"],
+                [
+                  "N",
+                  "Non-healthcare (regulated infrastructure, technical facility management, industry and other sectors)",
+                ],
+                ["B", "Both, about equally"],
+              ]}
+              required
+            />
+          </Question>
+          <Question
+            id="a1"
+            no="A2"
+            q="Your current or most recent role, as you would describe it to a board: title and scope."
+            why="Boards search for a role and a scope, not a CV."
+            mean="Your title plus one line on what you were responsible for. Use a title that an owner would recognise, not an internal grade."
+            ex='"Chief Operating Officer of a private hospital group: operations, technical services and procurement for 5 hospitals."'
+            words={60}
+            rows={2}
+            required
+          />
+          <Question
+            id="a2"
+            no="A3"
+            q="Years of management experience: in total, at executive level, and at second management level."
+            why="Mandates are led at executive or second management level."
+            mean="Give three numbers. Executive level means managing director, board member or C-level (CEO, COO, CFO, CTO and similar). Second management level means reporting directly to that level, for example head of a division, region or company director. Count only years with line responsibility for people or budget."
+            required
+          >
+            <div class="grid gap-4 sm:grid-cols-3">
+              {a2.map(([id, l, ex]) => (
+                <div>
+                  <label class={label} for={id}>
+                    {l} *
+                  </label>
+                  <input
+                    id={id}
+                    name={id}
+                    type="number"
+                    min="0"
+                    max="60"
+                    inputmode="numeric"
+                    required
+                    placeholder={ex}
+                    data-label={`A3 ${l}`}
+                    class={field}
+                  />
+                </div>
+              ))}
+            </div>
+          </Question>
+          <Question
+            id="a3"
+            no="A4"
+            q="The highest level of responsibility you have held."
+            why="Defines which mandates you can lead."
+            mean="Choose the highest level you have held for at least 12 months. Supervisory or shareholder body means a seat on a supervisory or advisory body, or a shareholder representative role."
+            required
+          >
+            <Choice
+              name="a3"
+              label="A4 The highest level of responsibility"
+              options={[
+                "Supervisory or shareholder body",
+                "Statutory board member or managing director",
+                "C-level executive (not statutory)",
+                "Second management level",
+                "Head of function or department",
+              ]}
+              required
+            />
+          </Question>
+          <Question
+            id="a4"
+            no="A5"
+            q="The largest responsibility you have carried, as ranges."
+            why="Owners compare the scale of their business with yours."
+            mean="The largest unit you were personally accountable for, not the group around it. Give ranges: annual revenue or budget, number of staff, number of sites or facilities, and value of technical assets if relevant."
+            required
+          >
+            <div class="grid gap-4 sm:grid-cols-2">
+              {a4.map(([id, l, ex, req]) => (
+                <div>
+                  <label class={label} for={id}>
+                    {l}
+                    {req && " *"}
+                  </label>
+                  <input
+                    id={id}
+                    name={id}
+                    required={req}
+                    placeholder={ex}
+                    data-label={`A5 ${l}`}
+                    class={field}
+                  />
+                </div>
+              ))}
+            </div>
+          </Question>
+          <Question
+            id="a8"
+            no="A6"
+            q="Languages and your level in each."
+            why="Mandates are carried out in the language of the client organisation."
+            mean="For each language, your level: basic, independent (you can take part in meetings), fluent (you can lead negotiations and a board meeting), or native. Rate how well you speak, not only how well you read."
+            required
+          >
+            <div
+              class="hidden grid-cols-2 gap-3 px-1 pb-2 text-[14px] font-semibold text-ink sm:grid"
+              aria-hidden="true"
+            >
+              <span>Language</span>
+              <span>Level</span>
+            </div>
+            <ol class="space-y-3" aria-labelledby="a8-q">
+              {[1, 2, 3, 4].map((n) => (
+                <li class="grid gap-3 rounded-2xl border border-line p-4 sm:grid-cols-2 sm:border-0 sm:p-0">
+                  <input
+                    id={`a8_lang_${n}`}
+                    name={`a8_lang_${n}`}
+                    aria-label={`Language ${n}`}
+                    placeholder={n === 1 ? "e.g. Slovak" : "Language"}
+                    required={n === 1}
+                    data-label={`A6 Language ${n}`}
+                    data-quiet
+                    class={field}
+                  />
+                  <select
+                    id={`a8_level_${n}`}
+                    name={`a8_level_${n}`}
+                    aria-label={`Level of language ${n}`}
+                    required={n === 1}
+                    data-label={`A6 Level of language ${n}`}
+                    data-quiet
+                    class={field}
+                  >
+                    <option value="">Level</option>
+                    {["Basic", "Independent", "Fluent", "Native"].map((l) => (
+                      <option>{l}</option>
+                    ))}
+                  </select>
+                </li>
+              ))}
+            </ol>
+          </Question>
+          <Question
+            id="a10"
+            no="A7"
+            q="Earliest start date for a mandate, and how many days per month you can commit."
+            why="Mandates start 2 to 4 weeks after signature."
+            mean="Two things: the first day you could start, and your capacity in days per month (full time is about 20 days per month). If this will change over time, describe how."
+            ex='"From 1 April 2027. 10 days per month at first, full time from July 2027."'
+            words={50}
+            rows={2}
+            required
+          />
+          <Question
+            id="a12"
+            no="A8"
+            q="Your current commitments: role, notice period, other mandates and board seats."
+            why="Avoids conflicts of interest and unrealistic start dates."
+            mean="What takes your time today and when it becomes free: your current role, its notice period, and any other mandates and seats on supervisory or advisory bodies you hold (by type of organisation, not by name)."
+            ex='"COO in a hospital group, notice period 3 months. Member of the supervisory board of a regional utility."'
+            words={80}
+            internal
+            required
+          />
+          <Question
+            id="a15"
+            no="A9"
+            q="Is there anything that could prevent you from holding a director or officer role, or that a regulator's fitness and propriety review would ask about?"
+            why="Required in regulated sectors; protects all parties."
+            mean="For example a disqualification as director, ongoing personal insolvency, or proceedings related to your professional conduct. Answer yes or no only. If yes, we discuss it personally and in confidence; do not write details here."
+            internal
+            required
+          >
+            <Choice
+              name="a15"
+              label="A9 Anything that could prevent a director role"
+              options={["No", "Yes, I would like to discuss it personally"]}
+              required
+            />
+          </Question>
+        </section>
+
+        <section id="part-b" class={part}>
+          <h2>Part B: Sectors</h2>
+          <p>
+            CENTROVEA™ Core works in regulated, non-interruptible and
+            asset-intensive operations. This part shows which of them you know
+            from the inside. Experience in any sector counts.
+          </p>
+          <Question
+            id="b1"
+            no="B1"
+            q="Your experience by sector."
+            why="Matches you to the sectors in which mandates arise."
+            mean="For each sector where you have worked, give your depth on the 0 to 4 scale, the years you worked in it, the last year you worked in it, and the highest role you held there. Leave rows empty where you have no experience."
+            required
+          >
+            <p class="mb-4 text-[15px]">
+              Scale: 0 = no experience · 1 = contributed as a team member · 2 =
+              led part of it · 3 = led it fully · 4 = led it several times, or
+              at group or board level
+            </p>
+            <div
+              class:list={[
+                "hidden gap-3 px-1 pb-2 text-[14px] font-semibold text-ink lg:grid",
+                sectorCols,
+              ]}
+              aria-hidden="true"
+            >
+              <span>Sector</span>
+              <span>Depth 0-4</span>
+              <span>Years</span>
+              <span>Last year</span>
+              <span>Highest role</span>
+            </div>
+            <ul class="space-y-3" aria-labelledby="b1-q">
+              {sectors.map((s, i) => (
+                <li
+                  class:list={[
+                    "grid grid-cols-2 items-center gap-3 rounded-2xl border border-line p-4 lg:border-0 lg:p-0",
+                    sectorCols,
+                  ]}
+                  data-other-row={i === sectors.length - 1 ? "" : undefined}
+                >
+                  <span class="col-span-2 font-semibold text-ink lg:col-span-1 lg:font-normal">
+                    {s}
+                  </span>
+                  <select
+                    id={`b1_${i + 1}_depth`}
+                    name={`b1_${i + 1}_depth`}
+                    aria-label={`${s}: depth`}
+                    data-depth
+                    data-check={i === 0 ? "" : undefined}
+                    data-label={
+                      i === 0
+                        ? "B1 Rate at least one sector from 1 to 4"
+                        : undefined
+                    }
+                    data-quiet
+                    class:list={[field, "col-span-2 lg:col-span-1"]}
+                  >
+                    <option value="">Depth</option>
+                    {scale.map(([v, l]) => (
+                      <option value={v}>{l}</option>
+                    ))}
+                  </select>
+                  <input
+                    name={`b1_${i + 1}_years`}
+                    type="number"
+                    min="0"
+                    max="60"
+                    inputmode="numeric"
+                    aria-label={`${s}: years`}
+                    placeholder="Years"
+                    class={field}
+                  />
+                  <input
+                    name={`b1_${i + 1}_last`}
+                    type="number"
+                    min="1970"
+                    max={year}
+                    inputmode="numeric"
+                    aria-label={`${s}: last year`}
+                    placeholder="Year"
+                    class={field}
+                  />
+                  <input
+                    name={`b1_${i + 1}_role`}
+                    aria-label={`${s}: highest role`}
+                    placeholder={i === 0 ? "e.g. COO" : "Highest role"}
+                    class:list={[field, "col-span-2 lg:col-span-1"]}
+                  />
+                </li>
+              ))}
+            </ul>
+            <div id="b1-other" hidden class="pt-4">
+              <label class={label} for="b1_other">
+                Please specify *
+              </label>
+              <textarea
+                id="b1_other"
+                name="b1_other"
+                rows="2"
+                required
+                disabled
+                data-words="100"
+                data-label="B1 Other sector: please specify"
+                aria-describedby="b1_other-count"
+                data-desc="b1_other-count"
+                class={field}
+              ></textarea>
+              <p
+                id="b1_other-count"
+                class="mt-1 text-right text-[14px] text-grey"
+              >
+                0 / 100 words
+              </p>
+            </div>
+          </Question>
+        </section>
+
+        <section id="part-c" class={part}>
+          <h2>Part C: The four CENTROVEA™ Core disciplines</h2>
+          <p>
+            CENTROVEA™ Core delivers four types of mandate. Rate your experience
+            in each of them. The level definitions below apply to all four
+            grids; the "?" next to each grid shows them again with short
+            examples for its discipline.
+          </p>
+          <div class="glass rounded-3xl p-6">
+            <p class="font-semibold text-ink">How to rate yourself</p>
+            <dl class="mt-3 space-y-3 text-[15px]">
+              {levels.map(([n, t, d]) => (
+                <div>
+                  <dt class="font-semibold text-ink">
+                    {n} · {t}
+                  </dt>
+                  <dd>{d}</dd>
+                </div>
+              ))}
+            </dl>
+            <p class="mt-4 text-[15px]">
+              <span class="font-semibold text-ink">Please note: </span>
+              Ratings of 3 or 4 are discussed with you in the first conversation
+              and must be supported by examples in Stage 2. A careful, accurate
+              rating counts for more than a high one.
+            </p>
+          </div>
+          {disciplines.map((d, k) => (
+            <div class="space-y-6 pt-4">
+              <div>
+                <h3 class={h3}>{d.name}</h3>
+                <p class="mt-1">{d.tag}</p>
+              </div>
+              <Question
+                id={d.id}
+                no={`C${k + 1}`}
+                q={`Rate your experience in ${d.name}.`}
+                why="Shows where your depth lies within the discipline."
+                mean={[
+                  "Rate each item on the 0 to 4 scale. Rate what you did yourself, not what your organisation did.",
+                  ...levels.map(
+                    ([n, t, def]) =>
+                      `${n} · ${t}: ${def}${+n ? ` For example: ${d.levels[+n - 1]}` : ""}`,
+                  ),
+                  `Example answer: "${d.ex}"`,
+                ]}
+                required
+              >
+                <ul class="divide-y divide-line" aria-labelledby={`${d.id}-q`}>
+                  {d.items.map((item, i) => (
+                    <li class="grid items-center gap-2 py-3 sm:grid-cols-[1fr_17rem] sm:gap-6">
+                      <label for={`${d.id}_${i + 1}`}>{item}</label>
+                      <select
+                        id={`${d.id}_${i + 1}`}
+                        name={`${d.id}_${i + 1}`}
+                        required
+                        data-label={`C${k + 1} ${item}`}
+                        data-quiet
+                        class={field}
+                      >
+                        <option value="">Rating 0-4</option>
+                        {scale.map(([v, l]) => (
+                          <option value={v}>{l}</option>
+                        ))}
+                      </select>
+                    </li>
+                  ))}
+                </ul>
+              </Question>
+            </div>
+          ))}
+        </section>
+
+        <section id="part-d" class={part}>
+          <h2>Part D: Your signature result</h2>
+          <p>
+            One example, described in four short steps. Owners and boards choose
+            a mandate lead on a comparable situation, the authority held, and a
+            result that remained.
+          </p>
+          <Question
+            id="s1a"
+            no="D1"
+            q="Your most significant result as a manager. (a) The situation: what was wrong, or what had to be achieved, and by when?"
+            why="Owners decide on comparable situations and lasting results. This one example tells us more than a CV."
+            mean="Choose one result from the last 15 years that you are proudest of and that best shows what you can do for an owner or board. Describe the organisation by type and size only."
+            ex='"Regional water utility, approx. 800 staff: maintenance cost had grown 30% in 4 years and two treatment plants had open findings from the regulator; the owner wanted both solved within 18 months."'
+            words={100}
+            rows={4}
+            required
+          />
+          <Question
+            id="s1b"
+            no="D2"
+            q="(b) Your role and authority: your position, to whom you reported, and what you could decide alone."
+            why="Mandates are defined by authority."
+            mean="Your title, your reporting line, and the limits of your own decisions as ranges."
+            ex='"Technical director, member of the management board, reporting to the supervisory board; decided alone on contracts up to half a million EUR."'
+            words={100}
+            rows={3}
+            required
+          />
+          <Question
+            id="s1c"
+            no="D3"
+            q="(c) What you did yourself, in order."
+            why="Separates your contribution from the team's."
+            mean="Only your own actions, in the order you took them. Start each line with a verb."
+            ex='"Built a register of all assets and obligations; retendered 35 maintenance contracts; set up monthly steering with the providers; closed all findings with the regulator."'
+            words={200}
+            rows={6}
+            required
+          />
+          <Question
+            id="s1d"
+            no="D4"
+            q="(d) The result, with numbers or ranges, and what remained after you left."
+            why="Results that last are the core of every CENTROVEA™ mandate."
+            mean="Measurable results with the time to reach them, and what still works without you."
+            ex='"Maintenance cost down approx. 15% in 14 months; all findings closed; the register and the monthly steering are still in use, run by my former deputy."'
+            words={200}
+            rows={6}
+            required
+          />
+          <Question
+            id="s1e"
+            no="D5"
+            q="Which of the four CENTROVEA™ Core disciplines does this result belong to?"
+            why="Links your result to the four types of mandate."
+            mean="Choose one or more."
+            required
+          >
+            <Choice
+              name="s1e"
+              label="D5 Disciplines of this result"
+              options={names}
+              multiple
+              required
+            />
+          </Question>
+        </section>
+
+        <section id="part-e" class={part}>
+          <h2>Part E: Preferences and motivation</h2>
+          <p>This part helps us propose only mandates that you want.</p>
+          <Question
+            id="f1"
+            no="E1"
+            q="Rank the four disciplines in which you would most like to lead mandates."
+            why="Matching."
+            mean="1 = most preferred. Rank only those you would accept."
+            required
+          >
+            <ol class="space-y-3" aria-labelledby="f1-q">
+              {[1, 2, 3, 4].map((n) => (
+                <li class="flex items-center gap-3">
+                  <span class="w-5 shrink-0 font-semibold text-ink">{n}.</span>
+                  <select
+                    id={`f1_${n}`}
+                    name={`f1_${n}`}
+                    aria-label={`Rank ${n}`}
+                    required={n === 1}
+                    data-check={n > 1 ? "" : undefined}
+                    data-label={`E1 Rank ${n}`}
+                    data-quiet
+                    class={field}
+                  >
+                    <option value="">
+                      {n === 1 ? "Most preferred discipline" : "Not ranked"}
+                    </option>
+                    {names.map((d) => (
+                      <option>{d}</option>
+                    ))}
+                  </select>
+                </li>
+              ))}
+            </ol>
+          </Question>
+          <Question
+            id="f2"
+            no="E2"
+            q="The roles you are open to."
+            why="Not every mandate needs a lead."
+            mean="Tick all that apply."
+            internal
+            required
+          >
+            <Choice
+              name="f2"
+              label="E2 The roles you are open to"
+              options={[
+                "Mandate lead",
+                "Member of a CENTROVEA™ mandate team",
+                "Specialist for a defined workstream",
+                "Expert input to Operating Diagnostics",
+                "Supervisory, board or advisory role",
+              ]}
+              multiple
+              required
+            />
+          </Question>
+          <Question
+            id="f4"
+            no="E3"
+            q="Preferred mandate length and intensity."
+            why="Planning."
+            mean="Preferred duration in months, days per month, and the share of work on site versus remote."
+            ex='"6 to 12 months, 12 to 15 days per month, approx. 70% on site."'
+            words={100}
+            rows={2}
+            internal
+            required
+          />
+          <Question
+            id="f5"
+            no="E4"
+            q="Why CENTROVEA™, and why now?"
+            why="Motivation."
+            mean="Two or three sentences in your own words."
+            ex='"After 15 years in line roles I want to take responsibility for defined results in several organisations, with a firm that stands behind the mandate."'
+            words={100}
+            internal
+            required
+          />
+        </section>
+
+        <section id="confirmation" class={part}>
+          <h2>Confirmation and data protection</h2>
+          <fieldset class="space-y-3">
+            <legend class="mb-3">
+              Please confirm each statement before you submit. Statements 1 to 3
+              are required; the last one is optional.
+            </legend>
+            {confirm.map((c, i) => (
+              <div>
+                <label class="flex min-h-11 gap-3">
+                  <input
+                    id={`g${i + 1}`}
+                    name={`g${i + 1}`}
+                    type="checkbox"
+                    required
+                    data-label={`Statement ${i + 1}`}
+                    data-error="Please confirm this statement."
+                    class="mt-1 size-5 shrink-0 accent-brand"
+                  />
+                  <span>
+                    {i + 1}. {c} *
+                  </span>
+                </label>
+              </div>
+            ))}
+            <div>
+              <label class="flex min-h-11 gap-3">
+                <input
+                  id="g3"
+                  name="g3"
+                  type="checkbox"
+                  required
+                  data-label="Statement 3"
+                  data-error="Please confirm this statement."
+                  class="mt-1 size-5 shrink-0 accent-brand"
+                />
+                <span>
+                  3. I agree that CENTROVEA™ stores and uses my answers to
+                  assess a possible collaboration. My data is kept only for the
+                  period stated in the{" "}
+                  <a href="/privacy-policy/">Privacy Policy</a>, and I can
+                  withdraw this consent at any time. *
+                </span>
+              </label>
+            </div>
+            <div>
+              <label class="flex min-h-11 gap-3">
+                <input
+                  id="g4"
+                  name="g4"
+                  type="checkbox"
+                  class="mt-1 size-5 shrink-0 accent-brand"
+                />
+                <span>
+                  4. CENTROVEA™ may contact me about future mandates that match
+                  my profile. (optional)
+                </span>
+              </label>
+            </div>
+          </fieldset>
+        </section>
+
+        <ProfileSubmit
+          line="management"
+          endpoint={MANAGEMENT_PROFILE_ENDPOINT}
+        />
+      </form>
+    </div>
+  </section>
 </Base>
+
+<script>
+  import { initProfileForm } from "../../../lib/profile-form";
+
+  function initProfile() {
+    const form = document.getElementById(
+      "profile-form",
+    ) as HTMLFormElement | null;
+    if (form?.dataset.profile !== "mgt") return;
+    const depths = [
+      ...form.querySelectorAll<HTMLSelectElement>("[data-depth]"),
+    ];
+    const otherRow = [
+      ...form.querySelectorAll<HTMLInputElement>("[data-other-row] [name]"),
+    ];
+    const otherBox = document.getElementById("b1-other")!;
+    const ranks = [
+      ...form.querySelectorAll<HTMLSelectElement>("select[name^=f1_]"),
+    ];
+    initProfileForm(form, {
+      key: "centrovea-mgt-profile",
+      thanks:
+        "Thank you. Stage 1 of your profile has reached CENTROVEA™. Every profile is reviewed personally at partner level; where there is a fit, we will contact you within ten working days.",
+      validate() {
+        // B1: at least one sector rated 1 to 4; the "Other" row needs a description
+        depths[0].setCustomValidity(
+          depths.some((d) => +d.value > 0)
+            ? ""
+            : "Please rate at least one sector from 1 to 4.",
+        );
+        const other = otherRow.some((f) => f.value);
+        otherBox.hidden = !other;
+        otherBox.querySelector("textarea")!.disabled = !other;
+        // F1: each discipline once
+        ranks.forEach((r, i) =>
+          r.setCustomValidity(
+            r.value && ranks.slice(0, i).some((x) => x.value === r.value)
+              ? "Each discipline can be ranked only once."
+              : "",
+          ),
+        );
+      },
+    });
+  }
+  document.addEventListener("astro:page-load", initProfile);
+</script>

@@ -1,7 +1,13 @@
 ---
-// Placeholder: the online Software Engineer Profile form goes here.
+// Online version of the Software Engineer Profile Questionnaire v1.6 (Parts A to F, without the two annexes).
 import Base from "../../../layouts/Base.astro";
 import PageHero from "../../../components/PageHero.astro";
+import Question from "../../../components/Question.astro";
+import Help from "../../../components/Help.astro";
+import ProfileSubmit from "../../../components/ProfileSubmit.astro";
+import ProfileContact from "../../../components/ProfileContact.astro";
+import { PROFILE_ENDPOINT } from "../../../config";
+import { field, label } from "../../../lib/form";
 const p = {
   title: "Software Engineer Profile",
   metaTitle: "Software Engineer Profile · CENTROVEA™",
@@ -12,8 +18,1193 @@ const crumbs = [
   { label: "Careers", href: "/careers/" },
   { label: "CENTROVEA™ Code", href: "/careers/engineers/" },
 ];
+const lead =
+  "Your answers become a one-page, anonymised profile that presents your best work to technology companies in Switzerland, Germany and Austria. Plan 45 to 60 minutes. Short notes are fine; precise facts matter more than polished wording.";
+
+const rules = [
+  [
+    "Anonymity",
+    'Your personal details never appear in the profile. Clients see only your code (for example "CTRV-SWE-100").',
+  ],
+  [
+    "Confidentiality",
+    "Never write names of clients, end clients, products or colleagues. Describe them by type instead, using the examples below.",
+  ],
+  [
+    "Numbers",
+    'Give results with numbers wherever you know them (users, transactions, response times, uptime, defects, team size). If you are estimating, write "approx.".',
+  ],
+  [
+    "Honesty",
+    "Rate your skills as they are today. An overstated skill puts you on the wrong project and costs everyone the client.",
+  ],
+  [
+    "Internal only",
+    "Questions marked Internal use only are for CENTROVEA™ Management Services. They help us plan and protect you, and they never appear in a client profile.",
+  ],
+];
+const describe = [
+  [
+    "Client type and country",
+    '"Nordic digital consultancy", "German digital publisher", "Swiss industrial manufacturer"',
+  ],
+  [
+    "End client by sector",
+    '"road infrastructure operator", "e-commerce retailer", "medical device maker"',
+  ],
+  [
+    "System by function",
+    '"traffic monitoring platform", "e-book distribution system", "order management backend"',
+  ],
+];
+
+type Q = {
+  id: string;
+  q: string;
+  why?: string;
+  mean?: string | string[];
+  ex?: string;
+  internal?: boolean;
+  optional?: boolean;
+  required?: boolean;
+  short?: boolean;
+  rows?: number;
+};
+const no = (q: Q) => q.id.toUpperCase();
+
+const partA: Q[] = [
+  {
+    id: "a1",
+    q: 'Your role title as you would describe it to a CTO (for example "Senior Backend Engineer, .NET and integration").',
+    why: "The title is the first line a client reads. It must match how technical buyers search for people.",
+    mean: "The job title that best describes what you do today, plus your main technology or focus. Use a title that a technical manager would type into a search, not your internal company grade.",
+    ex: '"Senior Backend Engineer, Java and Kafka" or "Full-stack Developer, .NET and React".',
+    required: true,
+    short: true,
+  },
+  {
+    id: "a2",
+    q: "Total years of professional software development.",
+    why: 'Clients use experience as a first filter for "senior".',
+    mean: "Count all years in which you were paid to write software: as an employee, contractor or freelancer. Do not count your studies, unless you worked as a developer at the same time (then say so). One number is enough.",
+    ex: '"9 years (since 2017)".',
+    required: true,
+    short: true,
+  },
+  {
+    id: "a3",
+    q: "Years at senior level (owning design decisions, mentoring, leading a component).",
+    why: "Shows the client you can work without close supervision, which is what they pay a senior rate for.",
+    mean: "Years in which you made technical decisions yourself, for example: you designed a component, reviewed other people's code, guided junior colleagues, or were the main person responsible for one part of the system. Your official title does not matter.",
+    ex: '"5 years (since 2021): design of the integration layer, code reviews, mentoring of 2 juniors".',
+    rows: 2,
+  },
+  {
+    id: "a4",
+    q: "Highest education and field (please include the school name, if possible).",
+    why: "Some clients, especially in medtech and industry, check the formal background.",
+    mean: "Your highest finished degree, the field of study and the school. If you did not finish a degree, write what you studied and for how long. Certificates belong in D10.",
+    ex: '"Master\'s degree (Ing.), Computer Science, Technical University of Košice, 2015".',
+    rows: 2,
+  },
+  {
+    id: "a5",
+    q: "Earliest date you can start a new engagement, and how many hours per month you can offer.",
+    why: "A concrete start date is often the deciding factor for a client under deadline pressure.",
+    mean: "Two things: (1) the first day you could start working for a new client, and (2) how many hours per month you can work on client projects. Full time is about 160 hours per month, half time about 80. If your hours will change over time, describe how.",
+    ex: '"From 1 March 2027. 80 hours per month at first, 160 hours per month from June 2027."',
+    rows: 2,
+  },
+  {
+    id: "a6",
+    q: "Willingness to work on site in Switzerland, Germany, Austria or elsewhere (maximum days per month).",
+    why: "Many clients want a kick-off or regular days on site. We only offer what you agree to.",
+    mean: "Would you travel to the client's office? Write the maximum number of days per month, and any countries you do not want to travel to. Remote work stays the normal case; this question is about visits, for example a kick-off week. Your general preference (remote, hybrid, on site) goes in E7.",
+    ex: '"Yes, up to 3 days per month in Switzerland, Germany and Austria; not in the first month of a project."',
+    rows: 2,
+  },
+  {
+    id: "a7",
+    q: "Preferred working hours and any fixed constraints.",
+    why: "Lets us plan stand-ups and meetings that fit your life, before we commit to a client.",
+    mean: "The hours of the day in which you can work and join calls, and anything fixed that limits them: another job, studies, family duties, regular appointments. You do not need to explain private reasons; just give the time windows (Central European Time).",
+    ex: '"Mon to Fri, 17:00 to 21:00 CET, because of another job. Short calls before 09:00 are possible."',
+    internal: true,
+    rows: 2,
+  },
+  {
+    id: "a8",
+    q: "Spoken languages with level (A1 to C2, or native): English, German, others.",
+    why: "German is often a must in Switzerland and Germany. Honest levels avoid surprises in the first meeting.",
+    mean: "For each language, your level on the European scale: A1 to A2 = basic, B1 to B2 = independent (B2 means you can follow and take part in technical meetings), C1 to C2 = fluent, or native. Rate how well you speak, not only how well you read.",
+    ex: '"Slovak: native. English: B2 (daily stand-ups and code reviews). German: A2."',
+    rows: 2,
+  },
+  {
+    id: "a9",
+    q: "Do you hold a security clearance, or have you passed a client background check? (yes/no and type only)",
+    why: "Some infrastructure and public-sector-adjacent clients require it.",
+    mean: "A security clearance is an official permission to work with classified (secret) state information, for example from the Slovak National Security Authority (NBÚ). A background check is a check a client made before giving you access to its systems, for example of your criminal record. Answer yes or no and give only the type. Never write details.",
+    ex: '"Clearance: no. Background check: yes, criminal record check for an energy client in 2022."',
+    internal: true,
+    rows: 2,
+  },
+];
+const partA2: Q[] = [
+  {
+    id: "a11",
+    q: "Current commitments: when does your current project end, and do you have notice periods to respect?",
+    why: "Prevents us from promising a start date you cannot keep.",
+    mean: "Tell us what takes your working time today and when it becomes free: your current project or job, its expected end date, and any notice period (the time you must still work after you resign or end a contract).",
+    ex: '"Current project runs until at least 06/2027. Notice period: 2 months. I can reduce to 20 hours per week from 03/2027."',
+    internal: true,
+    rows: 2,
+  },
+  {
+    id: "a12",
+    q: "Do you have any non-compete or non-solicitation obligations from earlier employers or contracts?",
+    why: "Protects you and CENTROVEA™ from offering you to a client you are not allowed to work for.",
+    mean: 'A non-compete clause says that you may not work for competitors of a former employer or client for a certain time. A non-solicitation clause says that you may not work directly for its clients, or take away its employees. Please check your current and earlier contracts. If you are not sure, write "not sure"; we can look at the clause together, confidentially.',
+    ex: '"No." or "Yes: I may not work directly for clients of my current employer until 12 months after I leave."',
+    internal: true,
+    rows: 2,
+  },
+  {
+    id: "a13",
+    q: "In one sentence: the kind of problem you are best at solving.",
+    why: "This often becomes the opening line of your profile. Think of what colleagues usually ask you for help with.",
+    mean: 'Not a list of technologies, but the type of problem that people bring to you. Be specific: which situation and which kind of system. A general phrase such as "complex problem solving" is true for every senior engineer and does not help a client choose you.',
+    ex: '"Making slow, fragile integrations between many systems fast and reliable."',
+    rows: 2,
+  },
+];
+const yesNo = [
+  ["a10_eu", "EU/EFTA citizen"],
+  ["a10_passport", "Valid passport"],
+];
+
+const areas = [
+  ["Languages", "C#, Java, Kotlin, TypeScript, Python, Go, C++"],
+  ["Backend frameworks", ".NET, Spring, Node.js, Django, Quarkus"],
+  ["Frontend", "React, Angular, Vue, design systems"],
+  ["Mobile", "Kotlin, Swift, Flutter, React Native"],
+  ["Databases", "PostgreSQL, SQL Server, Oracle, MongoDB, Redis"],
+  [
+    "Messaging & event streaming",
+    "Kafka, RabbitMQ, MQTT, JMS, Azure Service Bus",
+  ],
+  [
+    "Communication protocols & APIs",
+    "REST, gRPC, GraphQL, SOAP, WebSocket, OPC UA, EDI",
+  ],
+  ["Cloud", "Azure, AWS, GCP: name the services"],
+  [
+    "DevOps, version control and CI/CD",
+    "Git, GitHub, GitLab, Jenkins, GitHub Actions, Docker, Kubernetes, Terraform",
+  ],
+  [
+    "Testing and quality",
+    "JUnit, xUnit, Playwright, Selenium, SonarQube, test automation",
+  ],
+  ["Security", "OAuth/OIDC, Keycloak, secure coding, OWASP"],
+  ["Data and AI", "data pipelines, ML models, LLM integration"],
+  [
+    "Architecture",
+    "microservices, event-driven, domain-driven design, legacy migration",
+  ],
+  ["Embedded or industrial", "PLC, SCADA, real-time, IoT protocols"],
+  [
+    "Collaboration and project tools",
+    "Jira, Confluence, YouTrack, Azure Boards, Trello",
+  ],
+  ["Other", "anything important not listed above"],
+];
+const levels = [
+  ["1", "1 · used with guidance"],
+  ["2", "2 · productive on my own"],
+  ["3", "3 · can design and review"],
+  ["4", "4 · expert"],
+  ["✓", "✓ · tools only"],
+];
+const year = new Date().getFullYear();
+const b2Hints = [
+  "e.g. Kotlin: my strongest language; I like how safe and readable it makes code.",
+  "e.g. Kafka: I have designed and run event-driven systems with it in production.",
+];
+
+const ai: Q[] = [
+  {
+    id: "b4",
+    q: "Which generative AI tools or models do you use in your work, for which tasks, and how often?",
+    why: "Clients increasingly ask how teams use AI to deliver faster and safely. Concrete examples set you apart.",
+    mean: 'Generative AI means tools that create text, code or images from a prompt: coding assistants (for example GitHub Copilot, Cursor), chat assistants (for example ChatGPT, Claude, Gemini) or models that your company runs itself. For each tool, name the tasks (writing code or tests, explaining legacy code, documentation, reviews, analysing errors), how often you use it (daily, weekly, rarely) and how you check its output. "I do not use AI at work" or "my client does not allow it" is a complete and valid answer.',
+    ex: '"GitHub Copilot daily for boilerplate code and unit tests; a company-approved chat assistant weekly to explain legacy code and draft documentation. I review and test every suggestion; design decisions stay with me."',
+    rows: 4,
+  },
+  {
+    id: "b5",
+    q: "Have you built software that uses generative AI models, for example a chatbot, a document search or an automated workflow? What did you build, and what was your part?",
+    why: "More and more clients want AI features in their own products. Hands-on experience in building them is rare and in demand.",
+    mean: 'This question is about building with AI, not about using it as a helper. For example: connecting an application to a model through an API (OpenAI, Azure OpenAI, Anthropic, open-source models), retrieval-augmented generation (RAG: the model answers from the company\'s own documents), designing prompts, measuring the quality of answers, or keeping cost and response times under control. Private projects count too; just say that they were private. If you have not done this, write "no".',
+    ex: '"Yes, one internal project, 4 months: a search assistant over approx. 20,000 support tickets (RAG with a vector database). I built the import pipeline and the API; we measured answer quality on 200 test questions."',
+    rows: 4,
+  },
+  {
+    id: "b6",
+    q: "Which rules or policies on the use of AI did you have to follow to protect sensitive company or client data?",
+    why: "Clients in Switzerland and Germany are very strict about data leaving their systems. Engineers who already know such rules are trusted faster.",
+    mean: 'Rules set by your employer or your client, written or only spoken, for example: only approved AI tools; public chat tools blocked; no source code, passwords, personal data or customer data in prompts; company (enterprise) accounts that do not use your input for training; AI only on a locally or company-hosted model; AI forbidden completely; AI-generated code must be marked or reviewed extra. For each rule, say who set it (employer or client) and whether it was written. If there were no rules, write "none"; that is also a useful answer.',
+    ex: '"Client rule, written: only the company Copilot licence; public chat tools blocked in the network; no customer data or passwords in any prompt. My employer had no own rule."',
+    internal: true,
+    rows: 4,
+  },
+  {
+    id: "b7",
+    q: "In which areas of your work, and in which business areas, did these rules apply?",
+    why: "Shows us in which kinds of work you have practised handling sensitive data carefully.",
+    mean: "Name the activities and the business areas in which the rules mattered, for example: writing and reviewing code, writing tests, analysing production logs or incidents, working with customer, financial or patient data, writing documentation or tickets, preparing client presentations. Also say where AI was allowed and where it was not.",
+    ex: '"Coding and unit tests: allowed with the approved tool. Analysis of production logs and anything with customer orders: AI forbidden, because the logs contained personal data."',
+    internal: true,
+    rows: 3,
+  },
+  {
+    id: "b8",
+    q: "What problems did these rules cause in your daily work, and how did you deal with them?",
+    why: "Every security rule has a cost. How you handle it shows your judgement, which is exactly what security-conscious clients look for.",
+    mean: "First the problem, as concretely as you can: slower work, a tool you could not use, extra steps such as removing data before asking a question, unclear rules, different rules at different clients. Then what you did: for example anonymised test data, asking the security officer for approval, a local model, or proposing a clearer rule to the client. If you were sometimes unsure whether something was allowed, tell us how you decided. Describing a difficulty openly is exactly what we ask for; nobody is judged for it.",
+    ex: '"Log analysis took much longer without AI. I wrote a small script that removes names and e-mail addresses from the logs, and the client\'s security officer approved using the approved assistant on the cleaned logs. Analysis time fell from approx. 2 hours to 30 minutes per incident."',
+    internal: true,
+    rows: 4,
+  },
+];
+
+// Project 1 shows the full explanations; projects 2 to 5 show the short reminder (`hint`).
+const projectQs: (Q & { hint: string })[] = [
+  {
+    id: "c1",
+    q: "Client type, industry and country (no names).",
+    why: "Clients look first for projects similar to their own business.",
+    mean: 'Describe the client without names: what kind of company (for example software consultancy, manufacturer, retailer), its industry and its country. If you worked through an intermediary, describe both: the company you worked for and the company that used the system. Use the "Approved ways to describe clients and projects" above.',
+    ex: '"German software consultancy, working for a logistics company, Germany."',
+    hint: "No names: type of company, industry, country.",
+    short: true,
+  },
+  {
+    id: "c2",
+    q: 'Period: from (MM/YYYY) to (MM/YYYY or "ongoing"), and the share of your working time on it (for example 100% or 50%).',
+    why: "Shows how recent and how deep the experience is.",
+    mean: 'The month you started and the month you finished. If the project is still running, write "ongoing". Then the share of your working time that this project took. Projects may overlap; if you worked on several projects in parallel, give each one its share. We calculate the duration ourselves.',
+    ex: '"From 03/2022 to ongoing; about 60% of my working time (in parallel with Project 3)."',
+    hint: 'From MM/YYYY to MM/YYYY or "ongoing"; share of your working time (for example 50%).',
+    short: true,
+  },
+  {
+    id: "c3",
+    q: 'Your role and the team size (for example "Senior backend engineer in a team of 7").',
+    why: "Separates your role from the team's achievement.",
+    mean: "Your role on this project (not your job title in the company), and how many people were in the team, with their roles if you know them. Say if you led anyone.",
+    ex: '"Senior backend engineer in a team of 7 (4 developers, 1 tester, 1 analyst, 1 product owner); technical lead for 2 developers."',
+    hint: "Your role on this project, and the number of people in the team.",
+    rows: 2,
+  },
+  {
+    id: "c4",
+    q: "The problem and the biggest challenge: what did the client need, what made it hard, and how was it solved? (2 to 4 sentences)",
+    why: "A hard problem solved is more convincing than a list of tasks.",
+    mean: "Tell the story of the project in short, for a reader who does not know it: (1) what the client needed (the business goal), (2) what made it hard, for example old code, unclear requirements, many integrations, high load or a strict deadline, and (3) how the main challenge was solved.",
+    ex: '"The client needed one hub that collects orders from 12 web shops. Each shop used a different data format, and two had unreliable APIs. We built one adapter per shop with automatic retries and a queue for failed messages, so no order was lost."',
+    hint: "Goal, what made it hard, how it was solved (2 to 4 sentences).",
+    rows: 4,
+  },
+  {
+    id: "c5",
+    q: "What you personally did: design decisions, components built, people mentored.",
+    why: "The client hires you, not the former team. This is the most-read line of each project.",
+    mean: "Only your own work, not the team's. Start each line with an active verb (designed, built, migrated, reviewed, mentored) and say exactly what. Typical areas: architecture and design decisions, features you built, integrations, performance work, code reviews, mentoring, planning and splitting tasks, talking with the client.",
+    ex: '"Designed the boundaries between 6 microservices and how they exchange messages. Built the billing integration. Reviewed all pull requests of 2 junior developers."',
+    hint: "Only your own work; start each line with a verb (designed, built, migrated, mentored).",
+    rows: 4,
+  },
+  {
+    id: "c6",
+    q: "Technologies used (main ones only).",
+    why: "Connects the project to your skills table in Part B.",
+    mean: "The main languages, frameworks, databases, tools and platforms that you used yourself on this project. Add versions where they matter, for example in a migration. 5 to 10 items are enough.",
+    ex: '"Java 21, Spring Boot 3, PostgreSQL, Kafka, Docker, OpenShift."',
+    hint: "Main technologies you used yourself; 5 to 10 items.",
+    short: true,
+  },
+  {
+    id: "c7",
+    q: 'Measurable result: performance, cost, uptime, delivery time, users, defects (numbers or "approx.").',
+    why: "Numbers turn a claim into proof.",
+    mean: 'What was better at the end because of your work? Ideally write it as before → after, with numbers. Think of performance improvement, cost reduction, uptime, delivery time, the number of concurrent users the system handles, or defects fixed (for example as reported by SonarQube or a similar tool). Process facts such as "two-week sprints" or "monthly releases" are not results. If you do not know the exact number, estimate it and write "approx.". If nothing was measured, describe the visible effect in one line.',
+    ex: "Event latency cut from approx. 2 s to under 100 ms; system handles approx. 5,000 concurrent users instead of 800; SonarQube critical issues reduced from 140 to 0; zero unplanned downtime during the switchover.",
+    hint: '"Before → after", with numbers or "approx.". Sprint length or release rhythm is not a result.',
+    rows: 3,
+  },
+  {
+    id: "c8",
+    q: "Scale: users, transactions, data volume, sites or devices.",
+    why: "Tells the client you can handle systems of their size.",
+    mean: "How big was the system? Give the number of users (in total and at the same time), requests or events per second, and data volume. If the system worked across several physical locations, give the number of sites, for example offices, plants or hospitals. If it controlled or collected data from hardware, give the number of devices, for example sensors, controllers or terminals. Also count the connected systems, meaning other software it exchanged data with. If relevant, say how you handled growth, for example scaling, caching or load tests.",
+    ex: '"Approx. 2,000 users, up to 300 at the same time; approx. 500 events per second; 200 GB database; 15 sites; approx. 400 connected devices (sensors and controllers); 6 connected systems."',
+    hint: "Users (total and at the same time), events per second, data volume, devices.",
+    rows: 2,
+  },
+  {
+    id: "c9",
+    q: "Constraints: safety-critical, 24/7 operation, security and data protection, regulation, legacy code, tight deadline.",
+    why: "Experience under pressure is exactly what most clients need help with.",
+    mean: [
+      "Safety-critical: a software error could injure people or damage equipment (for example traffic control, medical devices, vehicles).",
+      "24/7 operation: the system must run day and night; you had on-call duty or short maintenance windows.",
+      "Security and data protection: sensitive or personal data, strict access control, encryption.",
+      "Regulation: the work had to follow a law or a formal standard, for example GDPR (personal data), NIS2 (cyber security), IEC 62304 (medical software) or IEC 62443 (industrial security).",
+      "Legacy code: old, poorly documented or untested code.",
+      "Tight deadline: a fixed date that could not move.",
+    ],
+    ex: '"24/7 operation with a 1-hour monthly maintenance window; personal health data under GDPR; legacy code from 2005 without tests."',
+    hint: "Which applied: safety-critical, 24/7, security and data protection, regulation, legacy code, deadline?",
+    rows: 2,
+  },
+  {
+    id: "c10",
+    q: "What would the client's technical lead say about your work? (one honest sentence)",
+    why: "Helps us describe your working style credibly. Never quoted as a client statement.",
+    mean: "Imagine the client's technical lead or product owner describes you to a colleague. Write one honest sentence as they would say it. This is your own estimate, not a quote. If you have a real written text from them, put it in C10a.",
+    ex: '"Reliable; asks the right questions early and leaves the code cleaner than before."',
+    hint: "One honest sentence: your guess of what their tech lead would say.",
+    internal: true,
+    short: true,
+  },
+  {
+    id: "c10a",
+    q: "Do you have a written reference or recommendation from this client that you may share with us? Paste it here.",
+    why: "A written reference supports your profile in client talks. It stays internal unless you agree otherwise.",
+    mean: 'A real text written by someone at the client, for example a LinkedIn recommendation, an e-mail praising your work, a reference letter or a formal evaluation. Paste it here. If you have none, write "no".',
+    ex: '"Yes: e-mail from the product owner, 2025: …"',
+    hint: 'A real written text from the client, or "no".',
+    internal: true,
+    rows: 2,
+  },
+];
+const c11 = {
+  q: "May this project be described in anonymised form?",
+  why: "We never use a project you or the contract do not allow.",
+  mean: '"Anonymised" means that we describe the project without any names, so that no reader can identify the client, the end client or the product. Answer "no" if your contract or NDA forbids even this, or if you are not comfortable with it. Answer "unsure" if you do not know; we will clarify it with you.',
+  hint: "Can we describe it without any names?",
+};
+const projects = [1, 2, 3, 4, 5];
+
+const partC2: Q[] = [
+  {
+    id: "c12",
+    q: "Which one project are you proudest of, and why? (3 to 5 sentences)",
+    why: "This often becomes the headline story of your profile and the first topic in a client interview.",
+    mean: "Pick one project from your whole career; it may also be one of the projects above. Explain what made it special for you: the hardest problem, what you personally contributed, what changed because of it, and what you learned. Write it as a short story.",
+    ex: '"A payment integration for 20 web shops that had to go live in 6 weeks. I designed the retry logic and the monitoring. We went live on time and no payment was lost. I learned how much good monitoring saves in the first weeks after go-live."',
+    rows: 5,
+  },
+  {
+    id: "c13",
+    q: "Have you modernised or migrated a legacy system? If so, from what to what, and how did you keep it running during the change?",
+    why: "Modernisation is one of the most frequent reasons clients buy external senior capacity.",
+    mean: 'Modernisation means moving an existing system to newer technology, architecture or infrastructure: a new language version, a new framework, from one big application to several services, from own servers to the cloud, or a database change. Tell us from what to what, your role, and how the old system kept working during the change (for example step by step behind a proxy, both versions in parallel, feature flags). If you never did this, write "no".',
+    ex: '"From a PHP monolith to Java services. We moved one module at a time while both versions ran in parallel; there was no unplanned downtime."',
+    rows: 4,
+  },
+  {
+    id: "c14",
+    q: "Have you taken over a system with poor documentation and become productive in it? If yes, how long did that take?",
+    why: "Clients worry about ramp-up time. A real example answers that worry before it is asked.",
+    mean: "A system you joined without good documentation, tests or people who knew it. Tell us how you learned it (reading code, debugging, drawing diagrams, asking users) and how long it took until you could deliver changes on your own. Two times can help: your first small change, and when you were fully productive.",
+    ex: '"A 10-year-old logistics system with no documentation. First fix after 2 weeks; fully productive after approx. 4 months. I drew diagrams of the main flows, which the team still uses."',
+    rows: 4,
+  },
+];
+const c15 = [
+  [
+    "c15a",
+    "(a) What exactly went wrong? Name the specific cause, not only the symptom.",
+  ],
+  [
+    "c15b",
+    "(b) What was your solution? Say what you did or proposed, and what the result was.",
+  ],
+  [
+    "c15c",
+    "(c) Which solution would, in your professional judgement, have solved the problem but was not implemented? Why was it not implemented, and what happened as a result?",
+  ],
+  ["c15d", "(d) What did you learn, and what do you do differently today?"],
+];
+
+const partD: Q[] = [
+  {
+    id: "d1",
+    q: "Industries you know well enough to talk to a client's business people (for example traffic and infrastructure, publishing and e-commerce, industry and IoT, medtech, logistics).",
+    why: "Domain knowledge shortens onboarding and is often the reason a client picks one engineer over another.",
+    mean: "Industries (business areas) in which you understand how the business works, its words and its typical processes, so you can talk with the client's non-technical people. Only industries you really worked in. Add one line on what you know about each.",
+    ex: '"Logistics: warehouse processes, shipping, tracking. E-commerce: orders, payments, returns."',
+  },
+  {
+    id: "d2",
+    q: "Regulations or standards you have worked under (for example IEC 62304, ISO 13485, IEC 62443, GDPR, ISO 27001).",
+    why: "Regulated clients, such as medtech and infrastructure, can only consider engineers with this experience.",
+    mean: 'A regulation is a law, for example the GDPR for personal data. A standard is a formal set of rules that a company follows or is certified for, for example ISO 27001 for information security. Include them even if you only followed rules that came from them, for example when you handled personal or health data. Write what each meant in your daily work. If none applies, write "none".',
+    ex: '"GDPR: health data, access logging, deleting data on request. ISO 27001: client security audits, secure coding rules."',
+  },
+  {
+    id: "d3",
+    q: "Development methods you have used (Scrum, Kanban, SAFe, other) and your typical role in them.",
+    why: "Shows you can join the client's process without friction.",
+    mean: "How the teams you worked in organised their work, and what you did in that process: for example developer, Scrum Master, estimating, refining tasks with the product owner, planning releases.",
+    ex: '"Scrum with two-week sprints: developer; I also prepare refinement and split epics into tasks. Kanban for maintenance work."',
+  },
+  {
+    id: "d4",
+    q: "How you document your work and hand it over (examples of what you produce).",
+    why: "CENTROVEA™ delivers systems built for handover. This is a key difference from a staffing agency.",
+    mean: "What you write or draw so that others can understand, operate and take over your work: for example README files, architecture or sequence diagrams, API documentation (OpenAPI), decision records, operations manuals (runbooks), handover sessions. Name the tools.",
+    ex: '"Architecture and sequence diagrams in draw.io; OpenAPI specifications; a runbook for each service; a recorded handover session before I leave a project."',
+  },
+];
+const d5 = [
+  ["review", "Code review on every change", ""],
+  ["unit", "Unit tests", "Tool, e.g. JUnit 5, Mockito"],
+  ["integration", "Integration tests", "Tool"],
+  ["e2e", "End-to-end tests", "Tool"],
+  ["static", "Static analysis", "Tool"],
+  ["coverage", "Test coverage measured", "Approx. %"],
+  ["other", "Other, please specify", "Max. 100 words"],
+];
+const partD2: Q[] = [
+  {
+    id: "d6",
+    q: "Experience working inside a client's team remotely: tools, rituals, how you report progress.",
+    why: "Most of our engagements are remote from Bratislava. Proven remote routines build trust.",
+    mean: "How you work as a remote member of a client's team: the communication tools, the regular meetings, and how the client knows what you are doing (ticket updates, demos, status messages).",
+    ex: '"Slack and Teams; daily stand-up and sprint demo; I update Jira every day and send a short weekly status to the product owner."',
+  },
+  {
+    id: "d7",
+    q: "Experience leading or mentoring: how many people, for how long.",
+    why: "Clients value seniors who make their own team stronger.",
+    mean: "Leading means being formally or informally responsible for other people's work (team lead, tech lead). Mentoring means helping others grow: code reviews with explanations, pair programming, onboarding new colleagues. Both count, also without a title. Give numbers.",
+    ex: '"Informal mentor of 3 junior developers for 2 years (reviews, pairing). Tech lead of a team of 4 for 8 months."',
+  },
+  {
+    id: "d8",
+    q: "One example of presenting to a client, or resolving a technical disagreement with one.",
+    why: "Swiss and German clients expect engineers who can explain and defend a technical choice.",
+    mean: "One real situation in which you presented a technical idea to a client, or in which you and the client disagreed about a technical choice. What was the question, how did you argue, what was decided, and what happened afterwards?",
+    ex: '"The client wanted a new database product for one feature. I showed with a small prototype that the existing PostgreSQL could handle it. The client agreed and saved the licence and extra operations work."',
+    rows: 4,
+  },
+  {
+    id: "d9",
+    q: "Experience with clients in Switzerland, Germany, Austria, the Nordics or the US.",
+    why: "Familiarity with the client's working culture is a real advantage in the first weeks.",
+    mean: "Countries of clients you worked for directly or inside their team, also remotely. Add how long, and one thing you learned about working with them.",
+    ex: '"Germany, 3 years, remote: very detailed specifications, strict punctuality in meetings. Sweden, 2 years: flat hierarchy, engineers decide a lot themselves."',
+  },
+  {
+    id: "d10",
+    q: "Certifications with year (cloud, Scrum, security, other).",
+    why: "Some clients use certifications as a formal checklist item.",
+    mean: 'Official certificates that required an exam, for example AWS Certified Developer, Oracle Certified Professional Java, Professional Scrum Master or Certified Kubernetes Administrator, with the year. If you have none, write "none".',
+    ex: '"Oracle Certified Professional, Java SE 11 (2021); Professional Scrum Master I (2023)."',
+    rows: 2,
+  },
+  {
+    id: "d11",
+    q: "Talks, publications, open-source contributions or side projects worth mentioning. Describe them in words; please do not paste links here.",
+    why: "Shows curiosity and depth beyond project work. Clients must not be able to identify you from the profile, so send any links to us separately.",
+    mean: "Work outside client projects that shows your interest in the field: talks at conferences or meetups, articles, open-source contributions, hackathons, your own apps. Describe them in words only, without links or names.",
+    ex: '"Contributor to an open-source Java testing library (approx. 10 merged pull requests). Talk on event streaming at a local developer meetup, 2024."',
+    optional: true,
+  },
+];
+
+const partE: Q[] = [
+  {
+    id: "e1",
+    q: "Name your three strongest professional strengths, each with one short real example.",
+    why: 'Strengths with examples become the "why this engineer" part of your profile.',
+    mean: 'Three things you do better than most engineers. For each, give one concrete situation that proves it: what happened and what you did. Avoid general words without an example, such as "team player".',
+    ex: '"Debugging under pressure: within 2 days I found a memory leak that crashed production every night, using heap dumps."',
+    rows: 5,
+  },
+  {
+    id: "e2",
+    q: "What kind of project would challenge you most, in a good way? What do you want to learn in the next 12 months?",
+    why: "We use this to choose clients for you, and to agree your sponsored course or certification.",
+    mean: "Two parts. (1) The type of project that would motivate you: industry, size, technical challenge, your role. (2) What you want to learn in the next 12 months, for example architecture, leading people, a new industry. Technologies you already named in B3 do not need to be repeated.",
+    ex: '"A large distributed system where I own the architecture of one area. Learn: cloud architecture and leading a small team."',
+    rows: 4,
+  },
+  {
+    id: "e3",
+    q: "Which kinds of tasks or roles would you prefer not to take on, or are you not the right person for?",
+    why: "Saying no early protects you from a poor fit and protects the client relationship.",
+    mean: "Tasks or roles that you do not enjoy, or where others are better than you: for example pure frontend work, manual testing, long-term on-call duty at night, project management, working without code reviews. This question is about kinds of work. Industries or clients that you want to avoid go in E8.",
+    ex: '"Pure frontend and UI design; long-term night on-call duty."',
+    internal: true,
+  },
+  {
+    id: "e4",
+    q: "If a client's CTO had 30 seconds to decide on you, what one sentence would you want them to read?",
+    why: "Your own words often make the best opening line of the profile.",
+    mean: "One sentence that tells a technical decision maker why you are worth hiring. A13 asks for the type of problem you solve; here you can add your working style and the value you bring. At most about 30 words.",
+    ex: '"Backend engineer who turns fragile legacy systems into clean, well-tested services, and explains every step so that the client\'s team can take over."',
+    rows: 2,
+  },
+];
+const partE2: Q[] = [
+  {
+    id: "e5",
+    q: "Preferred project length (for example 3, 6 or 12+ months).",
+    why: "Lets us match you to engagements of the right size.",
+    mean: "How long you like to stay on one client project. Give a range or a minimum.",
+    ex: '"6 to 12 months; at least 3 months."',
+    internal: true,
+    short: true,
+  },
+  {
+    id: "e6",
+    q: "Preferred team setup: alone in a client team, as part of a CENTROVEA™ pod, or as technical lead.",
+    why: "Helps us offer the setup in which you perform best.",
+    mean: "Three options: (a) alone in a client team: you are the only CENTROVEA™ engineer in the client's team; (b) CENTROVEA™ pod: a small team of CENTROVEA™ engineers working together for one client; (c) technical lead: you lead and are responsible for the technical work of others. You may name more than one, in order of preference.",
+    ex: '"1. CENTROVEA™ pod. 2. Alone in a client team."',
+    internal: true,
+    rows: 2,
+  },
+  {
+    id: "e7",
+    q: "Remote, hybrid or on site, and the maximum travel you accept.",
+    why: "We only commit to what you have agreed to.",
+    mean: "Your general preference for where you work: remote (from home or our office), hybrid (regular visits to the client) or on site. Add the maximum travel you accept: how often, how long, and where. A6 asks about visits for a concrete project; here we ask what you prefer in general.",
+    ex: '"Remote. Trips of 2 to 3 days are fine, at most once a month, within Europe."',
+    internal: true,
+    rows: 2,
+  },
+  {
+    id: "e8",
+    q: "Industries, clients or products you do not want to work for, for any reason.",
+    why: "Respecting personal limits keeps motivation and quality high.",
+    mean: "Industries, types of clients or products you do not want to work for, for personal, ethical or career reasons, for example gambling or tobacco. You do not need to explain why. Kinds of tasks belong in E3.",
+    ex: '"Gambling and online betting."',
+    internal: true,
+    rows: 2,
+  },
+];
+
+const confirm = [
+  "No client, end-client, product or colleague names are in my answers.",
+  "No confidential figures, internal system names or code are included.",
+  'All numbers are accurate or marked "approx.".',
+  "I agree that CENTROVEA™ uses my answers to create an anonymised profile for prospective clients, and that I will review and approve it before it is sent.",
+];
+const data = [
+  [
+    "Who is responsible",
+    'CENTROVEA™ Management Services s.r.o. ("CENTROVEA™").',
+  ],
+  [
+    "Purpose",
+    "To plan engagements and to create your anonymised profile for prospective clients. Nothing else.",
+  ],
+  [
+    "Who sees it",
+    "CENTROVEA™ management only. Clients receive only the anonymised profile you approved. Answers marked Internal use only never leave CENTROVEA™.",
+  ],
+  [
+    "How long we keep it",
+    "Profile data while you work with CENTROVEA™, deleted within 3 months after that unless you ask us to keep it.",
+  ],
+  [
+    "Your rights",
+    "You can see, correct or delete your data and withdraw your consent at any time by telling CENTROVEA™. Your rights under the GDPR remain unaffected.",
+  ],
+];
+const part = "scroll-mt-28 space-y-9 border-t border-line pt-14";
+const ghost =
+  "btn border border-line text-ink hover:border-sky hover:bg-sky/10";
 ---
 
 <Base {...p} crumbs={crumbs}>
-  <PageHero title={p.title} line="engineering" crumbs={crumbs} />
+  <PageHero title={p.title} line="engineering" crumbs={crumbs} lead={lead} />
+
+  <section class="py-20 sm:py-28">
+    <div class="wrap max-w-[920px]">
+      <div class="space-y-6">
+        <h2>Before you start</h2>
+        <ul class="space-y-3">
+          {rules.map(([t, d]) => (
+            <li>
+              <span class="font-semibold text-ink">{t}. </span>
+              {d}
+            </li>
+          ))}
+        </ul>
+        <div class="glass rounded-3xl p-6">
+          <p class="font-semibold text-ink">
+            Approved ways to describe clients and projects
+          </p>
+          <dl class="mt-3 space-y-3 text-[15px]">
+            {describe.map(([t, d]) => (
+              <div>
+                <dt class="font-semibold text-ink">Instead of a name: {t}</dt>
+                <dd>{d}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <p class="text-[15px]">
+          Write "n/a" if a question does not apply. Answer in English where
+          possible. Your answers are kept in this browser as you type, so you
+          can close the page and continue later on the same device. They are
+          deleted 3 days after your last change, or when you submit the profile.
+        </p>
+      </div>
+
+      <form
+        id="profile-form"
+        data-profile="swe"
+        class="mt-16 space-y-16"
+        method="post"
+        action={PROFILE_ENDPOINT || undefined}
+        novalidate
+      >
+        <ProfileContact line="engineering" />
+
+        <section id="part-a" class={part}>
+          <h2>Part A: Basics and availability</h2>
+          <p>
+            This part tells a client in ten seconds who you are and whether you
+            can start. It also gives us the facts we need to plan engagements
+            responsibly.
+          </p>
+          {partA.map((q) => (
+            <Question no={no(q)} {...q} />
+          ))}
+          <Question
+            id="a10"
+            no="A10"
+            q="Are you an EU/EFTA citizen? Do you hold a valid passport?"
+            why="Needed for the official posting notification when you work on site in Switzerland. We do not need your nationality or any documents."
+            mean="Inside the EU, the EFTA countries and Switzerland, a national ID card is enough to travel and work on site. A passport is needed for some other countries, for example the UK or the US."
+            internal
+          >
+            <div class="grid gap-3 sm:grid-cols-2" aria-labelledby="a10-q">
+              {yesNo.map(([n, l]) => (
+                <fieldset class="rounded-2xl border border-line p-4">
+                  <legend class="px-1 text-[15px] font-semibold text-ink">
+                    {l}
+                  </legend>
+                  <div class="flex gap-6">
+                    {["yes", "no"].map((v) => (
+                      <label class="flex min-h-11 items-center gap-2">
+                        <input
+                          type="radio"
+                          name={n}
+                          value={v}
+                          class="size-5 accent-brand"
+                        />
+                        {v}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              ))}
+            </div>
+          </Question>
+          {partA2.map((q) => (
+            <Question no={no(q)} {...q} />
+          ))}
+        </section>
+
+        <section id="part-b" class={part}>
+          <div class="relative flex items-center gap-2">
+            <h2>Part B: Technical skills</h2>
+            <Help
+              id="skills-help"
+              label="How to fill in the table"
+              title="How to fill in the table"
+            >
+              <ul class="list-disc space-y-1 pl-5">
+                <li>
+                  Level: 1 = used with guidance, 2 = productive on my own, 3 =
+                  can design and review others' work, 4 = expert, others come to
+                  me. If you hesitate between two levels, choose the lower one.
+                </li>
+                <li>
+                  For collaboration and project tools, choose ✓ instead of a
+                  level.
+                </li>
+                <li>
+                  Years used: the total years you used the technology in paid
+                  work, not the time since you first tried it.
+                </li>
+                <li>Last used: the year, for example {year}.</li>
+                <li>Example row: Languages · Java · 4 · 9 · {year}.</li>
+              </ul>
+            </Help>
+          </div>
+          <p>
+            This part lets a client check at a glance whether your skills match
+            their technology. Enter one technology per row and rate each one
+            separately. Rate only skills you have used in paid work, and leave
+            out anything you used just once.
+          </p>
+
+          <div>
+            <div
+              class="hidden gap-3 px-1 pb-2 text-[14px] font-semibold text-ink lg:grid lg:grid-cols-[1.3fr_1.5fr_1.2fr_0.8fr_0.85fr_2.75rem]"
+              aria-hidden="true"
+            >
+              <span>Area</span>
+              <span>Technology or skill</span>
+              <span>Level</span>
+              <span>Years</span>
+              <span>Last used</span>
+              <span></span>
+            </div>
+            <ol id="skills" class="space-y-3"></ol>
+            <template id="skill-row">
+              <li class="grid gap-3 rounded-2xl border border-line p-4 sm:grid-cols-2 lg:grid-cols-[1.3fr_1.5fr_1.2fr_0.8fr_0.85fr_2.75rem] lg:border-0 lg:p-0">
+                <select name="skill_area" aria-label="Area" class={field}>
+                  <option value="">Area</option>
+                  {areas.map(([a, ex]) => (
+                    <option data-ex={`e.g. ${ex}`}>{a}</option>
+                  ))}
+                </select>
+                <input
+                  name="skill_name"
+                  aria-label="Technology or skill"
+                  placeholder="Technology or skill"
+                  class={field}
+                />
+                <select name="skill_level" aria-label="Level" class={field}>
+                  <option value="">Level</option>
+                  {levels.map(([v, l]) => (
+                    <option value={v}>{l}</option>
+                  ))}
+                </select>
+                <input
+                  name="skill_years"
+                  type="number"
+                  min="0"
+                  max="50"
+                  inputmode="numeric"
+                  aria-label="Years used"
+                  placeholder="Years"
+                  class={field}
+                />
+                <input
+                  name="skill_last"
+                  type="number"
+                  min="1980"
+                  max={year}
+                  inputmode="numeric"
+                  aria-label="Last used (year)"
+                  placeholder="Year"
+                  class={field}
+                />
+                <button
+                  type="button"
+                  data-remove-skill
+                  aria-label="Remove this technology"
+                  class="inline-flex size-11 items-center justify-center self-center rounded-full border border-line text-ink transition hover:border-sky hover:bg-sky/10 max-lg:justify-self-end"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="size-5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 6l12 12M18 6L6 18"></path>
+                  </svg>
+                </button>
+              </li>
+            </template>
+            <button type="button" id="add-skill" class:list={[ghost, "mt-5"]}>
+              Add technology
+            </button>
+          </div>
+
+          <Question
+            id="b2"
+            no="B2"
+            q="Which technologies would you most like to be hired for (up to five, most important first)? For each, give one short reason."
+            why="We lead your profile with these, so clients see you for the work you want, not only for what you did last."
+            mean="Choose up to five technologies that you want clients to hire you for next, most important first. They should be technologies you already use well. For each one, add one short reason: why you like it, or where you are strongest with it. Technologies you still want to learn go in B3."
+            ex='"1. Kotlin: my strongest language; I like how safe and readable it makes code. 2. Kafka: I have designed and run event-driven systems with it in production."'
+          >
+            <ol class="space-y-3" aria-labelledby="b2-q">
+              {[1, 2, 3, 4, 5].map((n) => (
+                <li class="flex items-center gap-3">
+                  <span class="w-5 shrink-0 font-semibold text-ink">{n}.</span>
+                  <input
+                    name={`b2_${n}`}
+                    aria-label={`Technology ${n} and reason`}
+                    placeholder={b2Hints[n - 1]}
+                    class={field}
+                  />
+                </li>
+              ))}
+            </ol>
+          </Question>
+          <Question
+            id="b3"
+            no="B3"
+            q="In which technologies do you have only limited experience so far, and which technologies do you want to develop further, and why? Give your level today for each."
+            why="We look for projects and courses that let you grow in these technologies, and we present you to clients for them only once you are ready."
+            mean={[
+              "Up to eight technologies, as one list.",
+              "Limited experience: technologies you have used only a little, for example in one project, for a short time, only with help, or only privately.",
+              "Want to develop: technologies you want to master, whether you already know them a little or not at all.",
+              "Why: for each one you want to develop, one short reason, for example a client need you see, your career goal, or simply interest.",
+              "Level: for each technology, your level today on the Part B scale, plus 0 = no paid work with it yet.",
+            ]}
+            ex='"Terraform: level 1, used with help in one project; want to develop, because many clients manage infrastructure as code. Python: level 1, scripts only; limited experience, no plan to develop. AWS: level 0, private experiments; want to develop to get cloud projects."'
+            internal
+            rows={6}
+          />
+
+          <h3 class="pt-4 text-[1.5rem] text-ink">
+            Generative AI and data security
+          </h3>
+          <p>
+            There are no right or wrong answers. "AI was not allowed" or "I do
+            not use it" are as useful to us as long experience. We do not check
+            whether you followed every rule in the past; we want to match you
+            with clients whose rules fit you. Describe rules by their type, in
+            your own words; do not copy policy documents, and do not name
+            clients or internal tools.
+          </p>
+          {ai.map((q) => (
+            <Question no={no(q)} {...q} />
+          ))}
+        </section>
+
+        <section id="part-c" class={part}>
+          <h2>Part C: Project history</h2>
+          <p>
+            This is the heart of your profile. Clients decide on evidence: a
+            project that looks like theirs, your personal contribution, and a
+            measurable result. Describe your 3 to 5 most relevant projects from
+            the last 8 years, most recent first. Projects may overlap in time;
+            just give your share of working time in C2.
+          </p>
+          {projects.map((n) => (
+            <fieldset
+              data-project={n}
+              hidden={n > 1}
+              disabled={n > 1}
+              class="space-y-9 rounded-3xl bg-mist p-6 sm:p-8"
+            >
+              <legend class="contents">
+                <h3 class="mb-6 text-[1.5rem] text-ink" tabindex="-1">
+                  Project {n}
+                </h3>
+              </legend>
+              {projectQs.map(({ hint, ...q }) => (
+                <Question
+                  {...(n === 1
+                    ? q
+                    : {
+                        ...q,
+                        why: hint,
+                        mean: undefined,
+                        ex: undefined,
+                        placeholder: q.ex,
+                      })}
+                  id={`p${n}_${q.id}`}
+                  no={no(q)}
+                />
+              ))}
+              <Question
+                id={`p${n}_c11`}
+                no="C11"
+                q={c11.q}
+                why={n === 1 ? c11.why : c11.hint}
+                mean={n === 1 ? c11.mean : undefined}
+                internal
+              >
+                <select
+                  id={`p${n}_c11`}
+                  name={`p${n}_c11`}
+                  aria-labelledby={`p${n}_c11-q`}
+                  class={field}
+                >
+                  <option value="">Please select</option>
+                  <option>yes</option>
+                  <option>no</option>
+                  <option>unsure</option>
+                </select>
+              </Question>
+              {n > 1 && (
+                <button type="button" data-remove-project class={ghost}>
+                  Remove project
+                </button>
+              )}
+            </fieldset>
+          ))}
+          <div class="flex flex-wrap items-center gap-4">
+            <button type="button" id="add-project" class={ghost}>
+              Add project
+            </button>
+            <p id="project-count" class="text-[15px]" aria-live="polite"></p>
+          </div>
+
+          {partC2.map((q) => (
+            <Question no={no(q)} {...q} />
+          ))}
+          <Question
+            id="c15"
+            no="C15"
+            q="A project that did not go as planned."
+            why="Pick one real situation. A symptom is “the release was late”. A cause is “requirements had no acceptance criteria, so every story was reworked twice”. This is about judgement, not blame, so leave out names."
+            internal
+          >
+            <div class="space-y-5">
+              {c15.map(([id, q]) => (
+                <div>
+                  <label class={label} for={id}>
+                    {q}
+                  </label>
+                  <textarea id={id} name={id} rows="3" class={field}></textarea>
+                </div>
+              ))}
+            </div>
+          </Question>
+        </section>
+
+        <section id="part-d" class={part}>
+          <h2>Part D: Domains, ways of working and qualifications</h2>
+          <p>
+            This part shows a client how you will fit into their team from day
+            one: what industries you understand, how you work, and how you
+            communicate.
+          </p>
+          {partD.map((q) => (
+            <Question no={no(q)} {...q} />
+          ))}
+          <Question
+            id="d5"
+            no="D5"
+            q="Code review, testing and quality practices you apply by default. Tick all that apply and name the tools."
+            why="Quality habits are what clients worry about most with external engineers."
+            mean="What you do by default, not only when the client asks for it. Tick each box that is true for most of your recent work, and write the tools you use. Coverage means the share of the code that automated tests run through, if your team measured it."
+          >
+            <ul class="space-y-3" aria-labelledby="d5-q">
+              {d5.map(([v, l, detail]) => (
+                <li class="grid items-center gap-3 sm:grid-cols-[1fr_1.2fr]">
+                  <label class="flex min-h-11 items-center gap-3">
+                    <input
+                      type="checkbox"
+                      name="d5"
+                      value={v}
+                      class="size-5 shrink-0 accent-brand"
+                    />
+                    {l}
+                  </label>
+                  {detail && (
+                    <input
+                      name={`d5_${v}`}
+                      aria-label={`${l}: ${detail.split(",")[0].toLowerCase()}`}
+                      placeholder={detail}
+                      class={field}
+                    />
+                  )}
+                </li>
+              ))}
+            </ul>
+          </Question>
+          {partD2.map((q) => (
+            <Question no={no(q)} {...q} />
+          ))}
+        </section>
+
+        <section id="part-e" class={part}>
+          <h2>Part E: Strengths, growth and preferences</h2>
+          <p>
+            This part is about you. It helps us choose projects you will enjoy
+            and grow in, and it lets us say no to work that does not fit.
+          </p>
+          {partE.map((q) => (
+            <Question no={no(q)} {...q} />
+          ))}
+          <h3 class="pt-4 text-[1.5rem] text-ink">
+            Your engagement preferences
+          </h3>
+          {partE2.map((q) => (
+            <Question no={no(q)} {...q} />
+          ))}
+        </section>
+
+        <section id="part-f" class={part}>
+          <h2>Part F: Confirmation and data protection</h2>
+          <fieldset class="space-y-3">
+            <legend class="mb-3 font-semibold text-ink">
+              Please tick each statement before you submit. *
+            </legend>
+            {confirm.map((c, i) => (
+              <div>
+                <label class="flex min-h-11 gap-3">
+                  <input
+                    id={`f${i + 1}`}
+                    name={`f${i + 1}`}
+                    type="checkbox"
+                    required
+                    class="mt-1 size-5 shrink-0 accent-brand"
+                    data-error="Please confirm this statement."
+                  />
+                  <span>{c}</span>
+                </label>
+              </div>
+            ))}
+          </fieldset>
+          <div class="glass rounded-3xl p-6 text-[15px]" data-draft="true">
+            <p class="font-semibold text-ink">How we handle your data</p>
+            <ul class="mt-3 space-y-2">
+              {data.map(([t, d]) => (
+                <li>
+                  <span class="font-semibold text-ink">{t}: </span>
+                  {d}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="grid gap-5 sm:grid-cols-[2fr_1fr]">
+            <div>
+              <label class={label} for="signature">
+                Name (your typed name counts as signature) *
+              </label>
+              <input
+                id="signature"
+                name="signature"
+                required
+                autocomplete="name"
+                class={field}
+              />
+            </div>
+            <div>
+              <label class={label} for="date">
+                Date *
+              </label>
+              <input id="date" name="date" type="date" required class={field} />
+            </div>
+          </div>
+        </section>
+
+        <ProfileSubmit line="engineering" endpoint={PROFILE_ENDPOINT} />
+      </form>
+    </div>
+  </section>
 </Base>
+
+<script>
+  import { initProfileForm } from "../../../lib/profile-form";
+  type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+  const MAX_PROJECTS = 5;
+
+  function initProfile() {
+    const form = document.getElementById(
+      "profile-form",
+    ) as HTMLFormElement | null;
+    if (form?.dataset.profile !== "swe") return;
+    const skills = document.getElementById("skills")!;
+    const row = document.getElementById("skill-row") as HTMLTemplateElement;
+    const addSkill = document.getElementById("add-skill")!;
+    const addProject = document.getElementById(
+      "add-project",
+    ) as HTMLButtonElement;
+    const count = document.getElementById("project-count")!;
+    const projects = [
+      ...form.querySelectorAll<HTMLFieldSetElement>("[data-project]"),
+    ];
+    const shown = () => projects.filter((p) => !p.hidden).length;
+
+    // skills table
+    const hint = (r: Element) => {
+      const area = r.querySelector<HTMLSelectElement>("[name=skill_area]")!;
+      r.querySelector<HTMLInputElement>("[name=skill_name]")!.placeholder =
+        area.selectedOptions[0]?.dataset.ex ?? "Technology or skill";
+    };
+    const newRow = () => {
+      const r = (row.content.cloneNode(true) as DocumentFragment)
+        .firstElementChild!;
+      skills.append(r);
+      return r;
+    };
+
+    // projects: always the first `shown()` are visible; removing one shifts the later ones up
+    const fieldsOf = (p: Element) => [...p.querySelectorAll<Field>("[name]")];
+    const show = (n: number) => {
+      projects.forEach((p, i) => {
+        p.hidden = p.disabled = i >= n;
+      });
+      addProject.hidden = n >= MAX_PROJECTS;
+      count.textContent = `${n} of ${MAX_PROJECTS} projects`;
+    };
+
+    const { save } = initProfileForm(form, {
+      key: "centrovea-swe-profile",
+      thanks:
+        "Thank you. Your profile has reached CENTROVEA™. We will send you the draft of your profile for approval.",
+      counts: {
+        get: () => ({ rows: skills.children.length, projects: shown() }),
+        set(saved) {
+          skills.replaceChildren();
+          for (let i = 0; i < (saved?.rows || 3); i++) newRow();
+          show(saved?.projects || 1);
+        },
+      },
+      restored: () => [...skills.children].forEach(hint),
+    });
+
+    skills.addEventListener("change", (e) => {
+      const t = e.target as Element;
+      if (t.matches("[name=skill_area]")) hint(t.closest("li")!);
+    });
+    skills.addEventListener("click", (e) => {
+      const btn = (e.target as Element).closest("[data-remove-skill]");
+      if (!btn) return;
+      const r = btn.closest("li")!;
+      const next = r.nextElementSibling ?? r.previousElementSibling;
+      r.remove();
+      if (!skills.children.length) newRow();
+      (next ?? skills.firstElementChild)?.querySelector("select")?.focus();
+      save();
+    });
+    addSkill.addEventListener("click", () => {
+      newRow().querySelector("select")!.focus();
+      save();
+    });
+    addProject.addEventListener("click", () => {
+      const n = shown() + 1;
+      show(n);
+      projects[n - 1].querySelector<HTMLElement>("h3")!.focus();
+      save();
+    });
+    form.addEventListener("click", (e) => {
+      const btn = (e.target as Element).closest("[data-remove-project]");
+      if (!btn) return;
+      const at = projects.indexOf(btn.closest("fieldset")!);
+      const n = shown();
+      for (let i = at; i < n - 1; i++) {
+        const to = fieldsOf(projects[i]);
+        fieldsOf(projects[i + 1]).forEach((f, j) => (to[j].value = f.value));
+      }
+      fieldsOf(projects[n - 1]).forEach((f) => (f.value = ""));
+      show(n - 1);
+      projects[Math.min(at, n - 2)].querySelector<HTMLElement>("h3")!.focus();
+      save();
+    });
+  }
+  document.addEventListener("astro:page-load", initProfile);
+</script>
