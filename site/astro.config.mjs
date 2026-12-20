@@ -29,8 +29,22 @@ const prefixLinks = {
 };
 
 export default defineConfig({
-  // Static hosting cannot send a real 301: the production server needs its own rule for this address.
-  redirects: { '/what-we-do/software-engineering/cases': `${base === '/' ? '' : base}/what-we-do/software-engineering/#experience` },
+  // Renamed addresses. Static hosting cannot send a real 301: the production server needs its own rules for these.
+  redirects: Object.fromEntries(
+    Object.entries({
+      '/what-we-do/software-engineering/cases': '/credentials/#code',
+      '/what-we-do/management-services': '/what-we-do/management-business-development/',
+      ...Object.fromEntries(
+        ['performance-cost', 'governance-transactions', 'asset-governance', 'company-building'].map((m) => [
+          `/what-we-do/management-services/${m}`,
+          `/what-we-do/management-business-development/${m}/`,
+        ]),
+      ),
+      '/dialogue': '/start-a-dialogue/',
+      '/dialogue/thank-you': '/start-a-dialogue/thank-you/',
+      '/allied-resources': '/procurement-documents/',
+    }).map(([from, to]) => [from, `${base === '/' ? '' : base}${to}`]),
+  ),
   site: process.env.SITE ?? 'https://martin-michalek.github.io',
   base,
   trailingSlash: 'ignore',

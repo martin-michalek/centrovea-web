@@ -4,14 +4,14 @@ import Base from "../../../layouts/Base.astro";
 import PageHero from "../../../components/PageHero.astro";
 import CaseTeaser from "../../../components/CaseTeaser.astro";
 import Cta from "../../../components/CTA.astro";
-import { MGMT, cases, mandates } from "../../../lib/content";
+import { CREDENTIALS, MGMT, cases, mandates } from "../../../lib/content";
 export const getStaticPaths = async () =>
   (await mandates()).map((m) => ({ params: { slug: m.id }, props: { m } }));
 const { m } = Astro.props;
 const { Content } = await render(m);
 const crumbs = [
   { label: "What We Do", href: "/what-we-do/" },
-  { label: "Management Services", href: MGMT },
+  { label: "Management & Business Development", href: MGMT },
 ];
 const related = (await cases("management")).filter((c) =>
   m.data.related.includes(c.id),
@@ -47,8 +47,8 @@ const jsonld = {
           <CaseTeaser entry={c} />
         ))}
       </div>
-      <a class="link mt-6" href={`${MGMT}#experience`}>
-        Experience and Discretion →
+      <a class="link mt-6" href={`${CREDENTIALS}#core`}>
+        Credentials →
       </a>
     </div>
   </section>

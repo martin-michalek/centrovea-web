@@ -1,11 +1,10 @@
 ---
 name: "Jakub Trstensky"
-summary: "Jakub Trstensky leads the CENTROVEA™ software engineering practice. He is a senior backend engineer and architect for Java and Kotlin systems, and builds software for industrial and infrastructure clients and for digital-product businesses. His projects range from systems for industrial and infrastructure clients to the step-by-step modernisation of platforms for publishers that sell on international marketplaces."
+summary: "Competence areas: backend architecture in Java, Kotlin and Spring Boot; event-driven and microservice systems with Apache Kafka and Kafka Streams; monitoring and control of technical infrastructure; integration of industrial devices and sensors over OPC UA and MQTT; video surveillance systems; e-commerce platforms; legacy modernisation; web applications and DevOps; applied AI."
 order: 2
-lead: engineering
-role: "CENTROVEA™ Code | Software Engineering"
+board: engineering
 ---
 
-His competence areas are backend architecture in Java, Kotlin and Spring Boot; event-driven and microservice systems with Apache Kafka and Kafka Streams; integration of industrial devices and sensors over OPC UA and MQTT; systems for industrial and infrastructure clients; e-commerce and digital-publishing platforms; legacy modernisation; web applications and DevOps; and applied AI. He designs service boundaries and migration strategies for long-running platforms, analyses existing architectures for structural weaknesses, and mentors junior developers through code review. His project experience across Europe includes large-scale systems in the insurance industry and in public-sector healthcare, and he works with clients across Europe.
+A senior backend engineer and architect, he builds software for industrial and infrastructure clients and for digital-product businesses – from monitoring and control of technical infrastructure to the step-by-step modernisation of e-commerce platforms. He designs service boundaries and migration strategies for long-running platforms, analyses existing architectures for structural weaknesses, and mentors junior developers through code review. His project experience includes large-scale systems in insurance and in public-sector healthcare.
 
-Jakub graduated in Applied Informatics from the Slovak University of Technology in Bratislava, where he specialised in artificial intelligence and its applications.
+At university he specialised in artificial intelligence and its applications.

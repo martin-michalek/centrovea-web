@@ -1,6 +1,14 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
+import { CREDENTIALS, DIALOGUE } from "../lib/content";
+const links = [
+  ["Who We Are", "/who-we-are/"],
+  ["What We Do", "/what-we-do/"],
+  ["How We Work", "/how-we-work/"],
+  ["Credentials", CREDENTIALS],
+  ["Careers", "/careers/"],
+];
 ---
 
 <Base title="Page Not Found" noindex>
@@ -9,14 +17,13 @@ import PageHero from "../components/PageHero.astro";
       aria-label="Main pages"
       class="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3"
     >
-      <a class="link" href="/who-we-are/">
-        Who We Are
-      </a>
-      <a class="link" href="/what-we-do/">
-        What We Do
-      </a>
-      <a class="btn btn-neutral" href="/dialogue/">
-        Dialogue
+      {links.map(([label, href]) => (
+        <a class="link" href={href}>
+          {label}
+        </a>
+      ))}
+      <a class="btn btn-neutral" href={DIALOGUE}>
+        Start a Dialogue
       </a>
     </nav>
   </PageHero>

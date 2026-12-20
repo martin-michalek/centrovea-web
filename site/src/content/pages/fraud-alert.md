@@ -11,9 +11,6 @@ The fraudsters may impersonate CENTROVEA™ employees, executives or people clos
 - registration for membership of, or collaboration with, CENTROVEA™ from an email address that is not an official corporate address (@centrovea.com)
 - provision of bank details, deposits or cash advances without previously agreed written contractual terms
 - disclosure of sensitive personal information, such as identity documents or passport details
-- offers of investment opportunities, requests for donations, or requests for funds through informal channels such as social media or telephone
-- payment of administrative fees in connection with grants, lotteries, prizes or conference registrations
-- payment of membership fees as a precondition for grant evaluations or other engagements
 
 Fraudsters have also registered domain names that resemble the official CENTROVEA™ domain, to make recipients believe they are dealing with a legitimate address. Examples include:
 
@@ -24,9 +21,7 @@ centroveainc.net · centroveainc.com · centroveainc.info · centroveagroup.net 
 CENTROVEA™ and its official representatives will never:
 
 - request monetary deposits, cash advances or private information such as personal identity documents or passports from partners or collaborators without a prior written and mutual agreement
-- request donations, propose investment opportunities or ask for funds through informal channels
-- charge administrative fees for the allocation of a grant or similar activities
-- run internet lotteries, offer prizes by email, or charge fees for venues or conference registrations
+- ask job applicants for any payment, at any stage
 
 ## Precautions
 
@@ -39,11 +34,11 @@ CENTROVEA™ takes reasonable measures to protect personal information, but no t
 - verify bank details and treat any sudden change with caution, as legitimate changes are always communicated formally
 - watch for changes in the style or tone of emails, which can indicate fraud
 
-The CENTROVEA™ security team is working to identify and stop these activities. However, it is not possible to prevent them completely.
+We follow up every report we receive.
 
 ## Reporting Suspicious Activities
 
-If you receive a communication that appears to come from CENTROVEA™ or its representatives and asks for payment, personal or financial information, or if any communication seems doubtful, please report it immediately. You can report it to your contact at CENTROVEA™, to email-abuse(at)centrovea.com, or through the [Dialogue form](/dialogue/).
+If you receive a communication that appears to come from CENTROVEA™ or its representatives and asks for payment, personal or financial information, or if any communication seems doubtful, please report it immediately. You can report it to your contact at CENTROVEA™, to email-abuse(at)centrovea.com, or through the [Start a Dialogue form](/start-a-dialogue/).
 
 If something looks wrong, do not make any payment and do not reply to the message.
 

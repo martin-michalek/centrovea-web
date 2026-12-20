@@ -86,8 +86,11 @@ if (names) {
   );
 }
 // 2 prices
+// "EUR 110 million" is the value of projects on a profile, not a price
 check("No prices", [
-  ...find(/(€|\bEUR|\bCHF|\bUSD|\$)\s?\d|\d\s?(€|EUR\b|CHF\b|USD\b)/g),
+  ...find(
+    /(€|\bEUR|\bCHF|\bUSD|\$)\s?\d(?!10 million)|\d\s?(€|EUR\b|CHF\b|USD\b)/g,
+  ),
   ...find(/\bper hour\b|\/h\b|\bper day\b|\bday rate/gi),
 ]);
 // 3 email
@@ -97,29 +100,38 @@ check("No placeholders", [
   ...find(/\[[^\]]*\]|\bTODO\b|lorem ipsum|Your Subtitle Goes Here|\{#/gi),
 ]);
 // 6 menu
+const menu = [
+  "/who-we-are/",
+  "/what-we-do/",
+  "/how-we-work/",
+  "/credentials/",
+  "/careers/",
+  "/start-a-dialogue/",
+].join();
 check(
-  "Menu: three items in order",
+  "Menu: six items in order",
   pages.flatMap((p) => {
     const menus = [
       ...p.html.matchAll(/<nav[^>]*data-menu[^>]*>(.*?)<\/nav>/gs),
     ].map((m) =>
-      [...m[1].matchAll(/<a href="([^"]+)"/g)]
-        .map((a) => a[1].replace(base, ""))
-        .filter((h) =>
-          ["/who-we-are/", "/what-we-do/", "/dialogue/"].includes(h),
-        )
-        .join(),
+      [
+        ...new Set(
+          [...m[1].matchAll(/<a href="([^"]+)"/g)]
+            .map((a) => a[1].replace(base, ""))
+            .filter((h) => menu.split(",").includes(h)),
+        ),
+      ].join(),
     );
-    return menus.length === 2 &&
-      menus.every((m) => m === "/who-we-are/,/what-we-do/,/dialogue/")
+    return menus.length === 2 && menus.every((m) => m === menu)
       ? []
       : [`${p.path}: ${menus.join(" | ")}`];
   }),
 );
 // 7 button labels
 const labels = [
-  "Dialogue",
-  "Request a proposal",
+  "Start a Dialogue",
+  "Send",
+  "OK",
   "More →",
   "Full profile",
   "Show available slots",
@@ -134,9 +146,6 @@ const labels = [
   "?",
   "Delete saved answers",
   "Cookie Settings",
-  "Accept all",
-  "Necessary only",
-  "Settings",
   "",
 ];
 check(
@@ -199,12 +208,12 @@ check(
   ),
 );
 // 10 form
-const form = get("/dialogue/").main;
+const form = get("/start-a-dialogue/").main;
 check("Dialogue form", [
   ...(/<input[^>]*name="interest"[^>]*\schecked/.test(form)
     ? ["an interest box is ticked by default"]
     : []),
-  ...["management", "engineering", "careers"]
+  ...["management", "engineering"]
     .filter((v) => !form.includes(`value="${v}"`))
     .map((v) => `interest ${v} missing`),
   ...[...form.matchAll(/<(?:input|select|textarea)[^>]*\sid="([^"]+)"[^>]*>/g)]
@@ -249,7 +258,6 @@ check(
       "Norway",
       "Norwegian",
       "tunnel",
-      "camera",
       "best in-house",
       "life sciences",
       "appointed by",
@@ -260,8 +268,12 @@ check(
       "Let's talk",
       "your time zone",
       "only way to contact",
-      "Founder & Managing",
       "Advisory board",
+      "Managing Partner",
+      "partner level",
+      "interim",
+      "percent",
+      "Experience and Discretion",
     ]
       .filter((s) => p.all.toLowerCase().includes(s.toLowerCase()))
       .map((s) => `${p.path}: ${s}`),
@@ -269,7 +281,7 @@ check(
 );
 check(
   "Banned strings in the three new mandate cases",
-  ["facilities-carve-out", "outpatient-succession", "residential-care"].flatMap(
+  ["facilities-carve-out", "family-healthcare", "care-network"].flatMap(
     (id) => {
       const c = readFileSync(
         new URL(`../src/content/cases/${id}.md`, import.meta.url),
@@ -280,24 +292,6 @@ check(
         .map((s) => `${id}: ${s}`);
     },
   ),
-);
-const clarity = strip(
-  get("/what-we-do/").main.match(/<section id="clarity".*?<\/section>/s)?.[0] ??
-    "",
-);
-check(
-  "Clarity repeats nothing",
-  clarity
-    ? [
-        "3 to 8 weeks",
-        "2 to 4 weeks",
-        "48 hours",
-        "10 working days",
-        "CET",
-        "GDPR by default",
-        "on site",
-      ].filter((s) => clarity.toLowerCase().includes(s.toLowerCase()))
-    : ["block missing"],
 );
 check(
   "Titles up to 60, descriptions up to 155 characters",

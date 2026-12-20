@@ -1,14 +1,60 @@
 ---
 import site from "../data/site.json";
+import { CREDENTIALS, DIALOGUE } from "../lib/content";
 const at = (p: string) =>
   Astro.url.pathname
     .replace(import.meta.env.BASE_URL.replace(/\/$/, ""), "")
     .startsWith(p);
+// What We Do has its own two-column panel, built from site.services
+const menu: { label: string; href: string; links?: [string, string][] }[] = [
+  {
+    label: "Who We Are",
+    href: "/who-we-are/",
+    links: [
+      ["Our Story", "/our-story/"],
+      ["Leadership & Team", "/who-we-are/"],
+      ["Sustainability", "/sustainability/"],
+      ["Compliance", "/compliance/"],
+    ],
+  },
+  { label: "What We Do", href: "/what-we-do/" },
+  {
+    label: "How We Work",
+    href: "/how-we-work/",
+    links: [
+      ["Our Standard of Quality", "/how-we-work/#quality"],
+      ["How an engagement starts", "/how-we-work/#how-an-engagement-starts"],
+      ["Client data and AI", "/how-we-work/#client-data-and-ai"],
+      ["Procurement documents", "/procurement-documents/"],
+    ],
+  },
+  {
+    label: "Credentials",
+    href: CREDENTIALS,
+    links: [
+      ["Headline results", `${CREDENTIALS}#headline-results`],
+      ["Capability overview", `${CREDENTIALS}#capabilities`],
+      ["Management & Business Development", `${CREDENTIALS}#core`],
+      ["Software Engineering", `${CREDENTIALS}#code`],
+      ["Project summaries on request", `${CREDENTIALS}#project-summaries`],
+    ],
+  },
+  {
+    label: "Careers",
+    href: "/careers/",
+    links: [
+      ["Executives and specialists", "/careers/executives/"],
+      ["Software engineers", "/careers/engineers/"],
+    ],
+  },
+];
 const item =
-  "flex min-h-11 items-center rounded-full px-4 transition hover:bg-current/10";
+  "flex min-h-11 items-center rounded-full px-3 transition hover:bg-current/10";
 const on = "bg-current/10";
 const chevron =
   '<svg class="ml-1.5" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+const panel =
+  "invisible absolute top-full translate-y-2 pt-3 opacity-0 transition-all duration-300 group-focus-within/dd:visible group-focus-within/dd:translate-y-0 group-focus-within/dd:opacity-100 group-hover/dd:visible group-hover/dd:translate-y-0 group-hover/dd:opacity-100 group-data-[closed]/dd:invisible group-data-[closed]/dd:opacity-0";
 ---
 
 <header
@@ -32,51 +78,67 @@ const chevron =
 
     <nav
       aria-label="Main"
-      class="hidden items-center gap-1 text-[15.5px] font-semibold text-ink lg:flex"
+      class="hidden items-center gap-0.5 text-[15.5px] font-semibold text-ink xl:flex"
       data-menu
     >
-      <a href="/who-we-are/" class:list={[item, at("/who-we-are") && on]}>
-        Who We Are
-      </a>
-      <div id="dd" class="group/dd relative">
-        <a href="/what-we-do/" class:list={[item, at("/what-we-do") && on]}>
-          What We Do <Fragment set:html={chevron} />
-        </a>
-        <div class="invisible absolute top-full -right-40 translate-y-2 pt-3 opacity-0 transition-all duration-300 group-focus-within/dd:visible group-focus-within/dd:translate-y-0 group-focus-within/dd:opacity-100 group-hover/dd:visible group-hover/dd:translate-y-0 group-hover/dd:opacity-100 group-data-[closed]/dd:invisible group-data-[closed]/dd:opacity-0">
-          <div class="grid w-[760px] grid-cols-2 gap-3 rounded-[2rem] border border-line bg-page p-3 text-ink shadow-2xl shadow-ink/25">
-            {site.services.map((s) => (
-              <div>
-                <a
-                  href={s.href}
-                  class:list={[
-                    "flex min-h-14 items-center justify-between rounded-[1.4rem] px-5 font-display text-white transition hover:brightness-110",
-                    s.key === "management"
-                      ? "bg-gradient-to-r from-brand-deep to-brand"
-                      : "bg-gradient-to-r from-brand to-sky-deep",
-                  ]}
-                >
-                  {s.menu}
-                  <span aria-hidden="true">→</span>
-                </a>
-                <ul class="mt-2">
-                  {s.offers.map((o) => (
-                    <li>
-                      <a
-                        href={o.href}
-                        class="flex min-h-11 items-center rounded-2xl px-5 text-[15.5px] font-medium transition hover:bg-mist hover:text-accent"
-                      >
-                        {o.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+      {menu.map((m) => (
+        <div class="group/dd relative" data-dd>
+          <a href={m.href} class:list={[item, at(m.href) && on]}>
+            {m.label} <Fragment set:html={chevron} />
+          </a>
+          {m.links ? (
+            <div class:list={[panel, "-left-3"]}>
+              <ul class="w-[300px] rounded-[1.6rem] border border-line bg-page p-2 text-ink shadow-2xl shadow-ink/25">
+                {m.links.map(([label, href]) => (
+                  <li>
+                    <a
+                      href={href}
+                      class="flex min-h-11 items-center rounded-2xl px-4 text-[15.5px] font-medium transition hover:bg-mist hover:text-accent"
+                    >
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : (
+            <div class:list={[panel, "-left-60"]}>
+              <div class="grid w-[760px] grid-cols-2 gap-3 rounded-[2rem] border border-line bg-page p-3 text-ink shadow-2xl shadow-ink/25">
+                {site.services.map((s) => (
+                  <div>
+                    <a
+                      href={s.href}
+                      class:list={[
+                        "flex min-h-14 items-center justify-between gap-3 rounded-[1.4rem] px-5 py-2 font-display leading-tight text-white transition hover:brightness-110",
+                        s.key === "management"
+                          ? "bg-gradient-to-r from-brand-deep to-brand"
+                          : "bg-gradient-to-r from-brand to-sky-deep",
+                      ]}
+                    >
+                      {s.menu}
+                      <span aria-hidden="true">→</span>
+                    </a>
+                    <ul class="mt-2">
+                      {s.offers.map((o) => (
+                        <li>
+                          <a
+                            href={o.href}
+                            class="flex min-h-11 items-center rounded-2xl px-5 text-[15.5px] font-medium transition hover:bg-mist hover:text-accent"
+                          >
+                            {o.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
+          )}
         </div>
-      </div>
-      <a href="/dialogue/" class="btn btn-neutral ml-3 !min-h-11 !py-2">
-        Dialogue
+      ))}
+      <a href={DIALOGUE} class="btn btn-neutral ml-3 !min-h-11 !py-2">
+        Start a Dialogue
       </a>
     </nav>
 
@@ -86,7 +148,7 @@ const chevron =
       aria-expanded="false"
       aria-controls="mobile-nav"
       aria-label="Menu"
-      class="relative grid size-12 place-items-center rounded-full text-ink lg:hidden"
+      class="relative grid size-12 place-items-center rounded-full text-ink xl:hidden"
     >
       <span class="absolute h-0.5 w-6 -translate-y-1.5 bg-current transition"></span>
       <span class="absolute h-0.5 w-6 translate-y-1.5 bg-current transition"></span>
@@ -97,46 +159,56 @@ const chevron =
 <div
   id="mobile-nav"
   hidden
-  class="fixed inset-0 z-40 overflow-y-auto bg-deep pt-[84px] text-ink lg:hidden"
+  class="fixed inset-0 z-40 overflow-y-auto bg-deep pt-[84px] text-ink xl:hidden"
 >
   <nav
     class="wrap flex min-h-full flex-col pt-2 pb-10"
     aria-label="Mobile"
     data-menu
   >
-    <a
-      href="/who-we-are/"
-      class="flex min-h-14 items-center font-display text-[1.7rem]"
-    >
-      Who We Are
-    </a>
-    <a
-      href="/what-we-do/"
-      class="flex min-h-14 items-center font-display text-[1.7rem]"
-    >
-      What We Do
-    </a>
-    {site.services.map((s) => (
-      <div class="glass mt-3 rounded-3xl p-5">
+    {menu.map((m) => (
+      <>
         <a
-          href={s.href}
-          class="flex min-h-11 items-center font-display text-[1.1rem] text-accent"
+          href={m.href}
+          class="flex min-h-14 items-center font-display text-[1.7rem]"
         >
-          {s.menu}
+          {m.label}
         </a>
-        <ul>
-          {s.offers.map((o) => (
-            <li>
-              <a href={o.href} class="flex min-h-11 items-center text-body">
-                {o.label}
+        {m.links ? (
+          <ul class="mb-3">
+            {m.links.map(([label, href]) => (
+              <li>
+                <a href={href} class="flex min-h-11 items-center text-body">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          site.services.map((s) => (
+            <div class="glass mb-3 rounded-3xl p-5">
+              <a
+                href={s.href}
+                class="flex min-h-11 items-center font-display text-[1.1rem] text-accent"
+              >
+                {s.menu}
               </a>
-            </li>
-          ))}
-        </ul>
-      </div>
+              <ul>
+                {s.offers.map((o) => (
+                  <li>
+                    <a href={o.href} class="flex min-h-11 items-center text-body">
+                      {o.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        )}
+      </>
     ))}
-    <a href="/dialogue/" class="btn btn-neutral mt-8 w-full">
-      Dialogue
+    <a href={DIALOGUE} class="btn btn-neutral mt-8 w-full">
+      Start a Dialogue
     </a>
   </nav>
 </div>
@@ -149,7 +221,7 @@ const chevron =
     const { signal } = ctrl;
     const btn = document.getElementById("menu-btn")!;
     const menu = document.getElementById("mobile-nav")!;
-    const dd = document.getElementById("dd")!;
+    const dds = document.querySelectorAll<HTMLElement>("[data-dd]");
     const header = document.getElementById("site-header")!;
     const onScroll = () =>
       header.toggleAttribute("data-scrolled", scrollY > 40 && menu.hidden);
@@ -179,32 +251,34 @@ const chevron =
           toggle(false);
           btn.focus();
         }
-        dd.setAttribute("data-closed", "");
+        dds.forEach((dd) => dd.setAttribute("data-closed", ""));
       },
       { signal },
     );
-    // reopens on the next hover or focus
-    dd.addEventListener(
-      "pointerleave",
-      () => dd.removeAttribute("data-closed"),
-      { signal },
-    );
-    dd.addEventListener(
-      "focusout",
-      (e) => {
-        if (!dd.contains(e.relatedTarget as Node))
-          dd.removeAttribute("data-closed");
-      },
-      { signal },
-    );
-    dd.addEventListener(
-      "click",
-      (e) => {
-        if ((e.target as Element).closest("a"))
-          dd.setAttribute("data-closed", "");
-      },
-      { signal },
-    );
+    dds.forEach((dd) => {
+      // reopens on the next hover or focus
+      dd.addEventListener(
+        "pointerleave",
+        () => dd.removeAttribute("data-closed"),
+        { signal },
+      );
+      dd.addEventListener(
+        "focusout",
+        (e) => {
+          if (!dd.contains(e.relatedTarget as Node))
+            dd.removeAttribute("data-closed");
+        },
+        { signal },
+      );
+      dd.addEventListener(
+        "click",
+        (e) => {
+          if ((e.target as Element).closest("a"))
+            dd.setAttribute("data-closed", "");
+        },
+        { signal },
+      );
+    });
   }
   document.addEventListener("astro:page-load", initHeader);
   document.addEventListener(

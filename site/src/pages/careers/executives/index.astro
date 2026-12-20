@@ -3,27 +3,29 @@ import Base from "../../../layouts/Base.astro";
 import PageHero from "../../../components/PageHero.astro";
 import Section from "../../../components/Section.astro";
 import Cta from "../../../components/CTA.astro";
+import site from "../../../data/site.json";
 const p = {
   title: "Careers · CENTROVEA™ Core",
   metaTitle: "Careers · CENTROVEA™ Core",
   description:
-    "Careers at CENTROVEA™ Core for executives and senior managers in healthcare, technical facility management and regulated infrastructure.",
+    "Careers at CENTROVEA™ Core for executives and senior managers in organisations that cannot stop operating.",
 };
 const crumbs = [{ label: "Careers", href: "/careers/" }];
 ---
 
 <Base {...p} crumbs={crumbs}>
   <PageHero title={p.title} line="management" crumbs={crumbs} />
-  <Section id="who-joins" title="Who Joins CENTROVEA™ Core">
+  <Section id="who-joins" title="Who joins CENTROVEA™ Core">
     <p>
-      CENTROVEA™ Core takes contractual responsibility for results in regulated,
-      non-interruptible and asset-intensive operations. It delivers that
-      responsibility through senior people who have carried it before.
+      CENTROVEA™ Core takes contractual responsibility for results in
+      organisations that cannot stop operating, in day-to-day operations and in
+      periods of change. It delivers that responsibility through senior people
+      who have carried it before.
     </p>
     <p>
       Those who join CENTROVEA™ Core have held executive or second-level
-      management responsibility in healthcare organisations, technical facility
-      management or regulated infrastructure. They have run operations, not only
+      management responsibility in regulated, multi-site, asset- and
+      contract-intensive organisations. They have run operations, not only
       advised on them. They decide on facts, work within agreed authority, and
       hand over an organisation that performs without them.
     </p>
@@ -45,20 +47,26 @@ const crumbs = [{ label: "Careers", href: "/careers/" }];
         ownership, while operations continued.
       </li>
       <li>
-        <strong>Technical Infrastructure &amp; Asset Governance:</strong>
+        <strong>Technical Infrastructure &amp; Asset Governance:</strong>{" "}
         owner-side control of assets, operator obligations and service
         providers, ideally from both sides of the contract.
       </li>
       <li>
         <strong>Company Building &amp; Organisation:</strong> companies,
         licensed platforms or organisations built, or the move from
-        founder-centred to institutional execution led.
+        founder-led to institutional management led.
       </li>
     </ul>
   </Section>
   <Section id="what-core-offers" title="What CENTROVEA™ Core offers">
     <ul>
-      <li>Mandates with a written scope, agreed authority and a clear end.</li>
+      <li>
+        Management roles that matter, in organisations that cannot stop
+        operating.
+      </li>
+      <li>
+        Mandates with a written scope, agreed authority and a planned end.
+      </li>
       <li>
         Work at shareholder, board, executive and second-level management level.
       </li>
@@ -67,10 +75,9 @@ const crumbs = [{ label: "Careers", href: "/careers/" }];
         with the mandate lead.
       </li>
       <li>
-        Access to CENTROVEA™ Code, where a mandate needs software and
-        engineering capacity.
+        Senior peers on the Competence & Expertise Board, and access to
+        CENTROVEA™ Code where a mandate needs software.
       </li>
-      <li>Engagements within the Visegrad region and beyond.</li>
     </ul>
   </Section>
   <Section id="profile" title="Operating Management Profile" tint>
@@ -92,7 +99,7 @@ const crumbs = [{ label: "Careers", href: "/careers/" }];
     <p>
       Your answers reach CENTROVEA™ directly when you submit the form. No
       separate application or email is needed. Every profile is reviewed
-      personally at partner level. Where there is a fit, CENTROVEA™ invites you
+      personally by a managing director. Where there is a fit, CENTROVEA™ invites you
       to a confidential conversation.
     </p>
     <p class="text-[15px]">
@@ -103,5 +110,5 @@ const crumbs = [{ label: "Careers", href: "/careers/" }];
       Start the online profile questionnaire
     </a>
   </Section>
-  <Cta line="management" interest="careers" text="" />
+  <Cta line="management" interest="" text={site.cta.careers} />
 </Base>

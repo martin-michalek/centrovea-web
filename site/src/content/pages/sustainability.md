@@ -1,20 +1,27 @@
 ---
 title: Sustainability
 drawing: leaves
+cta: true
 ---
 
-At CENTROVEA™, sustainability is part of the culture, not a statement. The firm is committed to meaningful work and professional growth, and seeks a sound balance between financial stability and environmental responsibility. Its long-term aim is to keep the business healthy, so that it continues to deliver value to everyone connected with it: shareholders, employees, communities and business partners.
+Our clients' sustainability policies extend to their suppliers. These are the measures CENTROVEA™ applies.
 
-## Transparency and Accountability
+## In our work for clients
 
-CENTROVEA™ shares relevant and accurate information on sustainability, so that stakeholders understand how the firm is managed. Its approach rests on strong governance: principles, guidelines and practices aimed at consistent business success and lasting value for stakeholders.
+Our largest effect is inside the operations we are responsible for.
 
-## Human Capital
+- We plan preventive maintenance and asset lifecycles, so technical assets reach their planned service life instead of being replaced early.
+- In the service contracts we steer, we include environmental, health-and-safety and compliance requirements, and check suppliers against them.
+- Where a mandate covers operations, compliance or audits, we apply ISO 14001 and ISO 45001, in which members of our team are trained.
+- Example: in a healthcare network, separating waste at source roughly doubled the separation rate and lowered the related operating costs by about 15%.
+- In software engineering, we measure response times and server load, remove unused environments and size cloud resources to actual demand.
 
-People are the firm's most valuable asset, and its longevity depends on investing in its teams and talent. CENTROVEA™ maintains a creative and inclusive environment in which its expert staff, whom we call colleagues, are respected, empowered and supported, and have opportunities to grow.
+## In our own operations
 
-Equal opportunity policies protect employee rights and promote diversity, and the firm ensures a safe and healthy working environment. Its goals for developing people are cultural integration, diversity, equity and inclusion, and stronger employee engagement and retention. Its practices follow recognised principles on human rights, labour, the environment, and the prevention of corruption and fraud.
+- We work remote-first and travel when the work requires presence on site.
+- Contracts and invoices are signed and sent electronically.
 
-## Sustainable Operations and Strategies
+## In our business relationships
 
-The sustainability strategy gives high priority to ecological conservation and operational efficiency. CENTROVEA™ actively seeks environmentally friendly solutions and makes sustainable practices workable in daily operations. Its expectations of suppliers and service providers are set out in the Code of Conduct and Ethics. That document sets guidelines for all vendors on sustainability, diversity and inclusion, so that their business practices are consistent with the firm's values.
+- Our codes of conduct are signed by everyone who works for CENTROVEA™ and attached to our client contracts. [Compliance →](/compliance/)
+- On request, we sign and apply our clients' supplier codes of conduct and sustainability clauses.

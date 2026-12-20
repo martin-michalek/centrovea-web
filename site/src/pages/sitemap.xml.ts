@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
-import { ENG, MGMT, mandates, products } from "../lib/content";
+import { CREDENTIALS, DIALOGUE, ENG, MGMT, mandates, products } from "../lib/content";
 
 export const GET: APIRoute = async ({ site }) => {
   const root = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -13,7 +13,9 @@ export const GET: APIRoute = async ({ site }) => {
     ...(await mandates()).map((m) => `${MGMT}${m.id}/`),
     ENG,
     ...(await products()).map((p) => `${ENG}${p.id}/`),
-    "/dialogue/",
+    "/how-we-work/",
+    CREDENTIALS,
+    DIALOGUE,
     ...[
       "our-story",
       "sustainability",
@@ -23,7 +25,7 @@ export const GET: APIRoute = async ({ site }) => {
       "careers/executives/profile",
       "careers/engineers",
       "careers/engineers/profile",
-      "allied-resources",
+      "procurement-documents",
       "imprint",
       "compliance",
       "terms-of-use",

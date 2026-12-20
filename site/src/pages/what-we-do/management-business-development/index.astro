@@ -1,0 +1,435 @@
+---
+import Base from "../../../layouts/Base.astro";
+import PageHero from "../../../components/PageHero.astro";
+import Section from "../../../components/Section.astro";
+import Steps from "../../../components/Steps.astro";
+import Cta from "../../../components/CTA.astro";
+import { CREDENTIALS, MGMT } from "../../../lib/content";
+const p = {
+  title: "CENTROVEA™ Core – Management and Business Development",
+  description:
+    "Senior managers who join your management team in day-to-day operations and periods of change, and answer for a result agreed in writing.",
+};
+const lead =
+  "Senior managers who join your management team in day-to-day operations and in periods of change, and answer for a result agreed in writing. Results are delivered under agreed authority and kept after the handover.";
+const timeline = [
+  {
+    figure: "2 working days",
+    title: "Dialogue.",
+    text: "You describe the situation; a managing director replies within two working days. The first conversation is confidential and free of charge.",
+  },
+  {
+    figure: "3–8 weeks",
+    title: "Operating Diagnostic.",
+    text: "The usual entry: a fixed fee, 3 to 8 weeks. You receive the facts, three to five key decisions and a mandate proposal. The report is yours whether a mandate follows or not. Where a management role must be filled at short notice, we go straight to the mandate contract.",
+  },
+  {
+    figure: "2–4 weeks",
+    title: "Mandate contract.",
+    text: "Scope, authority, fee and term are agreed in writing. Work starts 2 to 4 weeks after signature.",
+    branch: "Role to fill at short notice",
+  },
+  {
+    figure: "90 days",
+    title: "First 90 days.",
+    text: "Establish the actual position, secure time-critical obligations, make the result permanent.",
+    link: ["The First 90 Days →", "#first-90-days"],
+  },
+  {
+    figure: "6–18 months",
+    title: "The mandate.",
+    text: "Usually 6 to 18 months, longer where continuity is needed. A monthly fee, with an optional performance component.",
+  },
+  {
+    figure: "Handover",
+    title: "Handover.",
+    text: "Planned from the first day and closed with a review with the owner, board or responsible manager.",
+  },
+];
+const practices = [
+  {
+    id: "performance-cost",
+    title: "Operating Performance & Cost",
+    subline:
+      "P&L, contract economics and working capital under one steering logic.",
+    text: "CENTROVEA™ takes executive and operating responsibility for units whose results depend on overhead, contract and cost structures, and treats these structures as levers that can be controlled, not as fixed givens. The mandate restructures contracts and the cost base, and leaves behind a steering system that management continues to use. Typical duration: 6 to 18 months.",
+  },
+  {
+    id: "governance-transactions",
+    title: "Governance & Transaction Readiness",
+    subline: "Decision integrity before capital and ownership decisions.",
+    text: "The mandate sets clear roles for shareholders, the board and executives, and readiness gates before any irreversible investment. It covers operational due diligence, integration and separation, including individual sites while operations continue. Typical duration: operational due diligence in 4 to 8 weeks; integration or separation in 6 to 18 months.",
+  },
+  {
+    id: "asset-governance",
+    title: "Technical Infrastructure & Asset Governance",
+    subline: "Owner-side control of assets, obligations and service contracts.",
+    text: "The mandate governs lifecycle, compliance and service contracts for technical infrastructure, medical and non-medical technology and property portfolios: the asset and obligation register, tendering, contract management, the steering of service providers and the closure of open audit findings. CENTROVEA™ steers these services; it does not deliver them. Typical duration: 6 to 12 months, followed by monthly steering if required.",
+  },
+  {
+    id: "company-building",
+    title: "Company Building & Organisation",
+    subline:
+      "From concept to a licensed platform, and the organisation that carries it.",
+    text: "The mandate builds new operating units, platforms and cross-border subsidiaries in a fixed order: rules and decision rights before headcount, billing capability before growth. It covers organisational design, executive and specialist roles, a structured selection process and the move from founder-led to institutional management. Typical duration: 6 to 18 months.",
+  },
+];
+const crumbs = [{ label: "What We Do", href: "/what-we-do/" }];
+const jsonld = {
+  "@type": "Service",
+  name: p.title,
+  description: p.description,
+  areaServed: "Europe",
+  provider: { "@type": "Organization", name: "CENTROVEA™" },
+};
+---
+
+<Base {...p} metaTitle={p.title} crumbs={crumbs} jsonld={jsonld}>
+  <PageHero
+    title={p.title}
+    lead={lead}
+    line="management"
+    drawing="building"
+    crumbs={crumbs}
+  />
+  <Section
+    id="business-development"
+    title="What business development means at CENTROVEA™"
+  >
+    <p>
+      Business development means developing the businesses our clients already
+      run or are building, so that their operations perform at their best.
+      Where operations require it, we strengthen the client's sales function
+      from the operating side: processes, interfaces and capacity are aligned so
+      that what is sold is delivered reliably and efficiently. Sales and markets
+      remain the client's; the result is one organisation in which sales and
+      operations pull in the same direction.
+    </p>
+  </Section>
+  <Section id="two-kinds-of-work" title="Two kinds of work" tint>
+    <p>
+      Organisations bring in CENTROVEA™ Core for two kinds of work. In
+      day-to-day operations, we take on management roles and keep cost, service
+      contracts, technical assets and compliance under control, so the business
+      runs reliably. In periods of change, we take responsibility for results
+      that cannot wait: a cost base growing faster than revenue, an acquisition
+      to integrate while operations continue, open audit findings, or a new
+      company that must be operational by a fixed date.
+    </p>
+    <p>
+      CENTROVEA™ Core works for small and medium-sized companies, where owners
+      and boards decide directly and a senior manager can take responsibility
+      for the whole result. Typically, these organisations are regulated, cannot
+      interrupt operations and depend on assets and contracts. Each mandate is
+      carried out under executive authority agreed in the contract.
+    </p>
+    <p>
+      We work at shareholder, board, executive and second-management level,
+      inside the client's organisation or through a partner firm, on site or
+      remotely as the mandate requires. We work within the organisation's daily
+      structure and carry contractual accountability for the outcomes we
+      produce. Mandates are delivered across the EEA and Switzerland, in Slovak,
+      Czech, Hungarian, German and English.
+    </p>
+    <p>
+      Each mandate is defined in the contract before work begins: scope,
+      authority, approval limits, objectives, reporting and exit criteria. Each
+      mandate runs for an agreed term. A mandate in day-to-day operations can be
+      extended where continuity is needed; a mandate in a period of change ends
+      when the organisation runs the result without us.
+    </p>
+  </Section>
+  <Section id="how-a-mandate-runs" title="How a mandate runs" wide>
+    <ol
+      slot="after"
+      class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+      aria-label="Six steps of a mandate"
+    >
+      {timeline.map((s, i) => (
+        <li class="card flex flex-col" data-reveal>
+          <span class="flex items-baseline justify-between gap-4">
+            <span class="font-display text-[1.9rem] leading-none font-bold text-sky">
+              0{i + 1}
+            </span>
+            <span class="text-[15px] font-semibold text-accent">
+              {s.figure}
+            </span>
+          </span>
+          {s.branch && (
+            <span class="tag mt-5 self-start">↳ {s.branch}: 01 → 03</span>
+          )}
+          <p class="mt-5">
+            <strong class="text-ink">{s.title}</strong> {s.text}
+          </p>
+          {s.link && (
+            <a class="link mt-auto pt-5" href={s.link[1]}>
+              {s.link[0]}
+            </a>
+          )}
+        </li>
+      ))}
+    </ol>
+  </Section>
+  <Section
+    id="mandate"
+    title="What a CENTROVEA™ mandate is"
+    class="v-cards three"
+    wide
+    tint
+  >
+    <ul>
+      <li>
+        <strong>Advisory:</strong> analysis and recommendations; responsibility
+        for implementation stays with the organisation. About 5% of our mandates
+        are advisory.
+      </li>
+      <li>
+        <strong>Transition executive:</strong> one senior executive takes over a
+        defined role for a defined period and carries it alone.
+      </li>
+      <li>
+        <strong>CENTROVEA™ mandate:</strong> a result agreed in writing,
+        delivered under agreed executive authority by a senior lead, working
+        alone or with a CENTROVEA™ team. The lead may hold a transition or
+        statutory executive role.
+      </li>
+    </ul>
+    <p>
+      These forms complement one another, so CENTROVEA™ also works alongside
+      advisory and transition-management firms as their partner.
+    </p>
+  </Section>
+  <Section
+    id="when-a-mandate-is-needed"
+    title="When a mandate is needed"
+    class="v-cards"
+    wide
+  >
+    <p>Owners and boards engage CENTROVEA™ in these situations:</p>
+    <ul>
+      <li>
+        <strong>Day-to-day operations:</strong> a management position becomes
+        vacant at short notice, a portfolio company has no operational
+        leadership, or operations need senior management capacity, and the work
+        cannot wait for a permanent appointment.
+      </li>
+      <li>
+        <strong>
+          <a href={`${MGMT}performance-cost/`}>Operating Performance & Cost:</a>
+        </strong>{" "}
+        the cost base grows faster than revenue; service and maintenance
+        contracts are not steered against their terms; receivables and working
+        capital tie up cash.
+      </li>
+      <li>
+        <strong>
+          <a href={`${MGMT}governance-transactions/`}>
+            Governance & Transaction Readiness:
+          </a>
+        </strong>{" "}
+        an acquisition, integration or separation is planned or under way; an
+        irreversible investment must be decided; the roles of shareholders,
+        board and executives are not clearly separated; an operational due
+        diligence leaves material questions unresolved; an acquired unit must be
+        brought up to the group standard; a unit must be carved out by a fixed
+        cut-off date.
+      </li>
+      <li>
+        <strong>
+          <a href={`${MGMT}asset-governance/`}>
+            Technical Infrastructure & Asset Governance:
+          </a>
+        </strong>{" "}
+        new, extended or relocated operating units must be commissioned;
+        operator obligations, certifications or audits show open findings; there
+        is no complete register of assets and obligations; service providers are
+        not steered against their contracts.
+      </li>
+      <li>
+        <strong>
+          <a href={`${MGMT}company-building/`}>
+            Company Building & Organisation:
+          </a>
+        </strong>{" "}
+        a new company or licensed platform must be operational by a fixed date;
+        the organisation must move from founder-led to institutional management;
+        ownership or leadership passes to a successor in a founder- or
+        family-led company.
+      </li>
+    </ul>
+  </Section>
+  <Section
+    id="along-the-ownership-cycle"
+    title="Along the ownership cycle"
+    class="v-steps"
+    wide
+    deep
+  >
+    <ul>
+      <li>
+        <strong>Throughout ownership:</strong> management of operations,
+        contracts and technical assets in day-to-day running.
+      </li>
+      <li>
+        <strong>Before signing:</strong> operational due diligence and decision
+        bases for investors, boards and owners, before capital is committed.
+      </li>
+      <li>
+        <strong>After closing:</strong> integration of acquired units into
+        common operating, contract and compliance standards, and the
+        establishment of new units, with uninterrupted operations.
+      </li>
+      <li>
+        <strong>Value creation:</strong> contracts and third-party services, the
+        non-personnel cost base and working capital.
+      </li>
+      <li>
+        <strong>Handover, carve-out and exit:</strong> separation by a cut-off
+        date, succession in founder- and family-led companies, and transfer to a
+        successor organisation without loss of operational continuity.
+      </li>
+    </ul>
+  </Section>
+  <Section id="practices" title="Practices">
+    <p>
+      Each practice is offered as a defined mandate. Most mandates begin with an
+      Operating Diagnostic.
+    </p>
+    {practices.map((x) => (
+      <details id={x.id}>
+        <summary>{x.title}</summary>
+        <div>
+          <p>
+            <em>{x.subline}</em>
+          </p>
+          <p>{x.text}</p>
+          <p>
+            <a href={`${MGMT}${x.id}/`}>More →</a>
+          </p>
+        </div>
+      </details>
+    ))}
+  </Section>
+  <Section id="diagnostic" title="The Operating Diagnostic" tint>
+    <p>
+      The Operating Diagnostic is a short, fixed-fee mandate before a full
+      mandate. The same discipline applies: a written scope, a named lead and
+      agreed authority. It prepares the decisions that the owner or board must
+      take, and the mandate that delivers them.
+    </p>
+    <p>
+      It takes 3 to 8 weeks. Where it falls in that range depends on three
+      things: the scale of the mandate that may follow, the size of the company,
+      and the deadlines agreed between CENTROVEA™ and the client. A single unit
+      with an early decision date can be assessed in three weeks; a group with
+      several sites and contract portfolios may need eight. The fee is agreed
+      individually and fixed in advance for the agreed scope.
+    </p>
+    <p>The diagnostic produces:</p>
+    <ul>
+      <li>
+        a fact base built from the organisation's figures, contracts and
+        processes;
+      </li>
+      <li>the three to five decisions that will determine the outcome;</li>
+      <li>a mandate proposal with scope, authority, objectives and cost.</li>
+    </ul>
+    <p>
+      The client keeps the diagnostic report whether or not a mandate follows.
+    </p>
+  </Section>
+  <Section id="first-90-days" title="The First 90 Days" class="v-steps" wide>
+    <p>
+      Every mandate starts in the same sequence; its content is agreed with
+      management.
+    </p>
+    <ul>
+      <li>
+        <strong>Days 1 to 14: establish the actual position.</strong> The
+        business is compared with what plans, budgets, contracts and due
+        diligence documents describe, and it is clarified who decides what, and
+        from which threshold.
+      </li>
+      <li>
+        <strong>Days 15 to 45: secure time-critical obligations.</strong> First
+        the operator obligations, inspections and audits with running deadlines,
+        then the commercial calendar, then contracts and pricing mechanisms, one
+        contract at a time.
+      </li>
+      <li>
+        <strong>Days 46 to 90: make the result permanent.</strong> Decisions
+        are transferred into the organisation's own rules and document control,
+        the reporting rhythm and approval thresholds are set, and the people who
+        will run the areas permanently are appointed.
+      </li>
+    </ul>
+    <p>
+      Excluded from the first 90 days: any reorganisation before the assessment
+      is complete, and any capital commitment before its approval gate.
+    </p>
+  </Section>
+  <Section id="fees" title="Fees" tint>
+    <p>
+      CENTROVEA™ does not work with standard rates. Every mandate is priced
+      individually, because every business situation is different. The fee
+      follows from the scope of work needed to deliver the result to a high
+      standard, the seniority of the people the mandate requires, and the
+      involvement of third parties where necessary. It is invoiced as a monthly
+      mandate fee for the agreed scope and authority; an optional performance
+      component, linked to the objectives of the mandate, can be added. Both are
+      fixed in writing before work begins. CENTROVEA™ has no ties to service
+      providers, manufacturers or intermediaries and accepts no commissions;
+      recommendations on services and providers are made solely in the
+      client's interest. A mandate is limited in scope and time, creates no
+      long-term employment obligation for the client, and ends with a planned
+      handover to permanent management.
+    </p>
+  </Section>
+  <Section id="how-we-operate" title="How we operate">
+    <p>
+      Every mandate follows Our Standard of Quality.{" "}
+      <a href="/how-we-work/">How we work →</a>
+    </p>
+    <p>
+      A mandate can pass through four phases: stabilisation,
+      institutionalisation, scaling and transition. A mandate in day-to-day
+      operations concentrates on stable running and a planned handover; a
+      mandate in a period of change usually passes through all four.
+    </p>
+    <Steps
+      items={["Stabilisation", "Institutionalisation", "Scaling", "Transition"]}
+    />
+    <p>
+      CENTROVEA™ works directly for clients and as a partner of advisory,
+      transition-management and facility-services firms. With a partner firm,
+      we deliver within its engagement and work with its clients only through
+      the partner.
+    </p>
+  </Section>
+  <Section id="where-we-engage" title="Where we engage" tint>
+    <p>
+      We accept a mandate only when the result can be agreed in writing and the
+      authority to deliver it is granted. Before accepting it, we check it
+      against our existing mandates for conflicts of interest. If a mandate lead
+      becomes unavailable, CENTROVEA™ proposes a successor and remains
+      responsible for the result.
+    </p>
+    <p>
+      CENTROVEA™ is engaged where an organisation needs a manager to take direct
+      responsibility for a defined outcome, and grants the authority to deliver
+      it. The mandate may come from an owner, board or investor, or from a
+      partner firm that brings CENTROVEA™ into its own engagement.
+    </p>
+    <p>
+      Our experience by type of organisation, and anonymised results:{" "}
+      <a href={`${CREDENTIALS}#core`}>Credentials →</a>
+    </p>
+  </Section>
+  <Section id="lead" title="Who leads Management and Business Development">
+    <p>
+      Kristian Fodor, Founder & Managing Director.{" "}
+      <a href="/who-we-are/#kristian-f">Profile →</a>
+    </p>
+  </Section>
+  <Cta line="management" />
+</Base>

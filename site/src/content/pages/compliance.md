@@ -2,26 +2,13 @@
 title: Compliance
 ---
 
-The corporate mission of CENTROVEA Management Services s.r.o. rests on ethical integrity and strict compliance with the law. The foundation of its ethical framework is the CENTROVEA™ Code of Conduct, a comprehensive guide to maintaining ethical and legal standards in business. CENTROVEA™ and all its affiliated entities share this commitment.
+Beyond the law, CENTROVEA Management Services s.r.o. is bound by two codes of conduct.
 
-## Ensuring Compliance and Ethical Business Practices
+- We have two codes of conduct: one for management and business development services, and one for software engineering services. Everyone who works for CENTROVEA™ signs the code for their service line before work starts, and so do our partner firms, subcontractors and suppliers. The code is an appendix to every contract we sign for that service line, and we provide it on request.
+- Both codes cover acting within agreed authority and truthful reporting, conflicts of interest, anti-corruption and gifts, fair competition, sanctions and money laundering, confidentiality, data protection and the use of AI tools, human rights and working conditions, health and safety, and the environment.
+- We accept no commissions or other benefits from suppliers or other third parties. We are paid only by our client.
+- CENTROVEA™ does not provide legal or tax advice.
 
-The CENTROVEA™ Corporate Compliance Agenda provides ongoing, independent monitoring and evaluation of compliance with the Code of Conduct across all divisions. This includes regular reports to the Executive Leadership on:
+Concerns about a possible breach can be raised in confidence, and anonymously if preferred, with the managing directors through the [Start a Dialogue form](/start-a-dialogue/) or at email-abuse(at)centrovea.com. No one who reports a concern in good faith suffers any disadvantage. The managing directors review both codes once a year.
 
-- the state of the compliance system;
-- any instances of non-compliance;
-- the actions taken in response.
-
-The Corporate Compliance Regulation is the central source of guidance for all employees on the standards of behaviour set out in the Code of Conduct.
-
-## Extending Ethical Standards to Business Partners
-
-The CENTROVEA™ Code of Conduct for Business Partners sets out the firm's expectations and requirements of its partners. It ensures that business relationships are consistent with the firm's ethical standards and legal obligations.
-
-## Specialised Codes for Specific Business Contexts
-
-Because its business environments differ, CENTROVEA™ has developed specialised codes for particular sectors. One example is the Clinical Code of Conduct for healthcare-related operations. It addresses the ethical and medical responsibilities specific to the clinical environment, and supplements the general principles of the Code of Conduct.
-
-Concerns about possible breaches can be raised confidentially through the [Dialogue form](/dialogue/) or at email-abuse(at)centrovea.com.
-
-The commitment of CENTROVEA™ to ethical business conduct and legal compliance is the foundation of its identity as a business, and guides all of its activities.
+[Procurement documents →](/procurement-documents/)

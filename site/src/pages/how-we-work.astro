@@ -1,0 +1,185 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Section from "../components/Section.astro";
+import Intro from "../components/Intro.astro";
+import Subhead from "../components/Subhead.astro";
+import Cta from "../components/CTA.astro";
+import { ENG, MGMT } from "../lib/content";
+const p = {
+  title: "How We Work",
+  metaTitle: "How We Work · Our Standard of Quality · CENTROVEA™",
+  description:
+    "One standard for every CENTROVEA™ mandate and engineering engagement, each commitment written into the proposal or the contract.",
+};
+// [id, commitment, explanation, documented in]
+const standard = [
+  [
+    "",
+    "A written scope.",
+    "What will be delivered, by when, and how both sides know it is done.",
+    "Scope document, signed before work begins",
+  ],
+  [
+    "",
+    "One named lead.",
+    "One CENTROVEA™ lead, named in the proposal, is accountable to the client from the first meeting to the handover.",
+    "Named in the proposal and the contract",
+  ],
+  [
+    "",
+    "Agreed authority.",
+    "What CENTROVEA™ decides, what the client decides, and what needs the client's approval.",
+    "Decision rights and approval limits in the contract",
+  ],
+  [
+    "",
+    "A fee agreed in writing.",
+    "The fee and what it covers are fixed before work begins. We accept no commissions from suppliers or other third parties.",
+    "Fee clause in the contract",
+  ],
+  [
+    "",
+    "Senior people in charge.",
+    "The client knows who will do the work before it starts. Engineers who deliver client work have at least seven years of professional coding experience. A junior colleague joins client work only under a senior engineer, named in the proposal and agreed with the client.",
+    "Engineer profiles, shared with the proposal",
+  ],
+  [
+    "",
+    "Senior review.",
+    "Every deliverable is reviewed by a senior person before it reaches the client. Tools, including AI, do not replace that review.",
+    "The proposal",
+  ],
+  [
+    "",
+    "Reporting.",
+    "Progress is reported against the agreed objectives at the agreed interval.",
+    "Reporting schedule in the contract",
+  ],
+  [
+    "",
+    "Software changes.",
+    "Every change passes a build, automated tests, documentation and human review. Source code and credentials stay in environments the client has approved.",
+    "Release records",
+  ],
+  [
+    "client-data-and-ai",
+    "Client data and AI.",
+    "We handle client data and AI tools in line with each client's data-protection and AI policy. Before any document or prompt reaches an AI model, it is anonymised: companies, products, people and countries are replaced by codes (Company A, Person 1, Country B), so no data that identifies a client enters an AI tool.",
+    "Our codes of conduct and the confidentiality agreement",
+  ],
+  [
+    "",
+    "Planned handover.",
+    "The handover is planned from the first day. Each engagement closes with a review with the client's owner, board or responsible manager.",
+    "Handover plan and closing review",
+  ],
+  [
+    "",
+    "Results belong to the client.",
+    "Reports, analyses and code pass to the client on payment.",
+    "The contract",
+  ],
+  [
+    "",
+    "Confidentiality.",
+    "Every conversation with a client or business partner is confidential, and the first conversation is free of charge. Confidentiality is agreed in writing before the first detailed conversation and stays in force after the engagement ends.",
+    "Confidentiality agreement",
+  ],
+  [
+    "",
+    "No conflicting mandates.",
+    "Before accepting a mandate or engagement, we check it against our existing ones for conflicts of interest.",
+    "Our codes of conduct",
+  ],
+  [
+    "",
+    "Continuity.",
+    "If a mandate lead becomes unavailable, CENTROVEA™ proposes a successor; if an engineer becomes unavailable, CENTROVEA™ provides a replacement with the same profile. In both cases, CENTROVEA™ remains responsible for the result.",
+    "The contract",
+  ],
+  [
+    "",
+    "Management standards.",
+    "Members of our team are trained in ISO 9001 (quality), ISO 14001 (environment), ISO 45001 (occupational health and safety), ISO 19011 (auditing), ISO 14971 (medical device risk management) and the EU Medical Device Regulation 2017/745. We apply them in mandates that cover operations, compliance or audits.",
+    "Training certificates, available on request",
+  ],
+  [
+    "",
+    "Code of Conduct.",
+    "Two codes: one for management and business development services, one for software engineering. Signed by everyone who works for CENTROVEA™ and attached to our client contracts.",
+    "Code of Conduct",
+  ],
+];
+---
+
+<Base {...p}>
+  <PageHero title={p.title} />
+  <Intro opening="Every CENTROVEA™ mandate and engineering engagement follows one standard. Each commitment is written into the proposal or the contract." />
+  <Section id="quality" title="Our Standard of Quality" wide tint>
+    <table slot="after" class="w-full border-collapse text-left">
+      <thead class="max-md:sr-only">
+        <tr class="border-b border-line">
+          <th scope="col" class="pb-4 font-semibold text-ink">
+            Our commitment
+          </th>
+          <th scope="col" class="pb-4 pl-8 font-semibold text-ink">
+            Documented in
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {standard.map(([id, title, text, where]) => (
+          <tr
+            id={id || undefined}
+            class="scroll-mt-28 border-b border-line max-md:block max-md:py-5"
+          >
+            <td class="py-5 align-top max-md:block max-md:py-0">
+              <strong class="text-ink">{title}</strong> {text}
+            </td>
+            <td class="py-5 pl-8 align-top text-[15.5px] font-semibold text-accent max-md:mt-2 max-md:block max-md:py-0 max-md:pl-0 md:w-[32%]">
+              <span class="md:hidden">Documented in: </span>
+              {title === "Code of Conduct." ? (
+                <>
+                  {where} (<a class="underline" href="/compliance/">Compliance →</a>)
+                </>
+              ) : (
+                where
+              )}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </Section>
+  <Section id="how-an-engagement-starts" title="How an engagement starts">
+    <Subhead title="Management and Business Development">
+      <p>
+        Dialogue → Operating Diagnostic (3 to 8 weeks, fixed fee) → mandate
+        contract → start 2 to 4 weeks after signature. Where a management role
+        must be filled at short notice, the mandate starts directly.{" "}
+        <a href={`${MGMT}#how-a-mandate-runs`}>How a mandate runs →</a>
+      </p>
+    </Subhead>
+    <Subhead title="Software Engineering">
+      <p>
+        Introductory call → profiles within 2 working days → written scope →
+        start within 10 working days, usually as a four-week Pilot Pod.{" "}
+        <a href={`${ENG}#pilot-pod`}>Pilot Pod →</a>
+      </p>
+    </Subhead>
+  </Section>
+  <Section
+    id="documents"
+    title="Documents for your procurement team"
+    tint
+  >
+    <p>
+      Commercial register extract, VAT registration, confirmations of no
+      arrears, our Code of Conduct, a confidentiality agreement, a data
+      processing agreement and this standard as PDF – on request, by return.{" "}
+      <a href="/procurement-documents/">Procurement documents →</a>
+    </p>
+  </Section>
+  <Cta />
+</Base>

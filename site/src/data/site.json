@@ -4,112 +4,120 @@
   "services": [
     {
       "key": "management",
-      "href": "/what-we-do/management-services/",
+      "href": "/what-we-do/management-business-development/",
       "name": "CENTROVEA™ Core",
-      "label": "Management Services",
-      "menu": "CENTROVEA™ Core | Management Services",
-      "text": "Core stands for the operating core of an organisation: where its results are decided by governance, cost, contracts, assets and organisation. CENTROVEA™ Core takes responsibility for that core through owner-aligned mandates under contracted executive authority. These cover operating performance and cost, governance and transaction readiness, technical infrastructure and asset governance, and company building and organisation.",
-      "audience": "For owners, boards, investors and partner firms.",
+      "label": "Management and Business Development",
+      "menu": "CENTROVEA™ Core – Management & Business Development",
+      "text": "Core stands for the operating core of an organisation: governance, cost, contracts, assets and organisation. CENTROVEA™ Core takes responsibility for it under executive authority agreed in the contract, in day-to-day operations and in periods of change.",
       "button": "Explore CENTROVEA™ Core →",
-      "hub": "The operating core of the organisation: Operating Diagnostic and four operating mandates",
+      "hub": "The operating core of the organisation: Operating Diagnostic and four operating mandates.",
       "offers": [
         {
           "label": "Operating Diagnostic",
-          "href": "/what-we-do/management-services/#diagnostic"
+          "href": "/what-we-do/management-business-development/#diagnostic",
+          "text": "Fixed fee, 3 to 8 weeks: facts, three to five key decisions and a mandate proposal."
         },
         {
           "label": "Operating Performance & Cost",
-          "href": "/what-we-do/management-services/performance-cost/"
+          "href": "/what-we-do/management-business-development/performance-cost/",
+          "text": "When costs grow faster than revenue, margins fall or receivables tie up cash."
         },
         {
           "label": "Governance & Transaction Readiness",
-          "href": "/what-we-do/management-services/governance-transactions/"
+          "href": "/what-we-do/management-business-development/governance-transactions/",
+          "text": "Before an acquisition, integration, carve-out or irreversible investment."
         },
         {
           "label": "Technical Infrastructure & Asset Governance",
-          "href": "/what-we-do/management-services/asset-governance/"
+          "href": "/what-we-do/management-business-development/asset-governance/",
+          "text": "Owner-side control of technical assets, obligations and service contracts."
         },
         {
           "label": "Company Building & Organisation",
-          "href": "/what-we-do/management-services/company-building/"
-        },
-        {
-          "label": "Experience and Discretion",
-          "href": "/what-we-do/management-services/#experience"
+          "href": "/what-we-do/management-business-development/company-building/",
+          "text": "New units and licensed platforms, and the move from founder-led to institutional management."
         }
-      ]
+      ],
+      "title": "CENTROVEA™ Core – Management and Business Development"
     },
     {
       "key": "engineering",
       "href": "/what-we-do/software-engineering/",
       "name": "CENTROVEA™ Code",
-      "label": "Software Engineering Services",
-      "menu": "CENTROVEA™ Code | Software Engineering",
-      "text": "Code stands for the software on which products and technical systems run. CENTROVEA™ Code delivers senior engineering capacity as a managed capability: our own senior engineers build, modernise and operate software within a defined scope, under a named CENTROVEA™ lead, and build it for a clean handover.",
-      "audience": "For software companies, technology product companies and operators of technical systems.",
+      "label": "Software Engineering",
+      "menu": "CENTROVEA™ Code – Software Engineering",
+      "text": "Code stands for the software on which products and technical systems run. Senior CENTROVEA™ engineers build, modernise and run it within a defined scope, under a named lead, ready for a clean handover.",
       "button": "Explore CENTROVEA™ Code →",
-      "hub": "The software its products and systems run on: Pilot Pod, technical analysis and four engineering products",
+      "hub": "The software that products and technical systems run on: Pilot Pod, technical analysis and four engineering products.",
       "offers": [
         {
           "label": "Pilot Pod and technical analysis",
-          "href": "/what-we-do/software-engineering/#pilot-pod"
+          "href": "/what-we-do/software-engineering/#pilot-pod",
+          "text": "Four weeks on your own backlog with two senior engineers and a named lead."
         },
         {
           "label": "Delivery Pod",
-          "href": "/what-we-do/software-engineering/delivery-pod/"
+          "href": "/what-we-do/software-engineering/delivery-pod/",
+          "text": "Two to three senior engineers own a module, a release or a feature stream."
         },
         {
           "label": "Modernisation Sprint",
-          "href": "/what-we-do/software-engineering/modernisation-sprint/"
+          "href": "/what-we-do/software-engineering/modernisation-sprint/",
+          "text": "Legacy components rebuilt in 6 to 12 weeks without stopping operations."
         },
         {
           "label": "Senior Engineer on Demand",
-          "href": "/what-we-do/software-engineering/senior-engineer-on-demand/"
+          "href": "/what-we-do/software-engineering/senior-engineer-on-demand/",
+          "text": "Senior capacity for a specific gap, from 80 hours a month."
         },
         {
           "label": "Operation and Support",
-          "href": "/what-we-do/software-engineering/operation-and-support/"
-        },
-        {
-          "label": "Experience and Discretion",
-          "href": "/what-we-do/software-engineering/#experience"
+          "href": "/what-we-do/software-engineering/operation-and-support/",
+          "text": "A defined system operated and maintained under agreed service levels."
         }
-      ]
+      ],
+      "title": "CENTROVEA™ Code – Software Engineering"
     }
   ],
   "quote": "Most value is lost in the gap between strategic intent and operational outcome, and closing that gap requires contractual accountability.",
-  "quoteLine": "This premise governs both CENTROVEA™ Core and CENTROVEA™ Code.",
   "keyFacts": [
-    "Established in 2008",
-    "Executive mandates in Central Europe",
-    "Engineering clients in Europe",
-    "Delivery base in Bratislava, CET"
+    "Founded 2008",
+    "Bratislava",
+    "Senior managers, specialists and engineers in one team",
+    "About 95% of our management mandates held inside the client's management team",
+    "Working languages: Slovak, Czech, Hungarian, German, English"
   ],
   "proof": [
     {
-      "figure": "~20%",
-      "text": "Hospital network: about 80% of service contracts renegotiated, maintenance costs down about 20%",
-      "href": "/what-we-do/management-services/#experience"
+      "figure": "−20%",
+      "label": "Healthcare network",
+      "text": "recurring maintenance costs about 20% lower, about 80% of service contracts renegotiated.",
+      "href": "/credentials/#healthcare-network"
     },
     {
-      "figure": "~2×",
-      "text": "Insurance operations unit: policy sales up about 20% year on year, unit EBITDA roughly doubled",
-      "href": "/what-we-do/management-services/#experience"
+      "figure": "Year 2",
+      "label": "Technical services company",
+      "text": "from an inactive subsidiary to operating profit in its second year, with the receivable cycle halved from about 60 to about 30 days.",
+      "href": "/credentials/#technical-services"
     },
     {
       "figure": "150×",
-      "text": "Legacy core system rebuilt on a live database: more than 500 hidden defects removed, key views up to 150 times faster",
-      "href": "/what-we-do/software-engineering/#experience"
+      "label": "Industrial maintenance company",
+      "text": "an undocumented core system of more than 200 screens rebuilt on its live database; more than 500 hidden defects removed; key overviews up to 150 times faster.",
+      "href": "/credentials/#industrial-maintenance"
     },
     {
-      "figure": "~200 ms",
-      "text": "Public-health platforms: response times cut to about 200 ms, capacity raised to about 1,000 concurrent users",
-      "href": "/what-we-do/software-engineering/#experience"
+      "figure": "0.5 s",
+      "label": "E-commerce distribution platform",
+      "text": "selected pages from 10–20 seconds to about half a second, while the platform kept serving its live business.",
+      "href": "/credentials/#ecommerce-platform"
     }
   ],
   "cta": {
-    "management": "Facing a result that has to be delivered? Describe the situation in confidence. A partner will reply within two working days.",
-    "engineering": "Have a release at risk or a system to modernise? Describe it in a 30-minute call. Matching anonymised profiles follow within 2 working days, with no obligation."
+    "general": "Describe your situation. A managing director replies within two working days.",
+    "management": "A management role to fill, or a result that has to be delivered? Describe the situation in confidence. A managing director replies within two working days.",
+    "engineering": "Have a release at risk or a system to modernise? Describe it in a 30-minute call. Matching anonymised profiles follow within 2 working days, with no obligation.",
+    "careers": "Questions about working with us? Write to us."
   },
   "products": {
     "delivery-pod": [
@@ -132,5 +140,6 @@
       "Monitoring, incident handling during business hours (CET), security patches, upgrades and an agreed monthly volume of small changes, with a monthly report.",
       "Priced individually, per system and service level"
     ]
-  }
+  },
+  "heroLine": "Two services, engaged separately or together: senior managers who join your management team in day-to-day operations and in periods of change and answer for a result agreed in writing, and senior engineers who build, modernise and run your software under a named lead."
 }

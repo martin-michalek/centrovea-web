@@ -5,86 +5,103 @@ import Section from "../../components/Section.astro";
 import Intro from "../../components/Intro.astro";
 import LineBox from "../../components/LineBox.astro";
 import Cta from "../../components/CTA.astro";
+import site from "../../data/site.json";
 const p = {
   title: "Careers",
   metaTitle: "Careers · CENTROVEA™",
   description:
-    "Careers for operating executives, specialists and senior software engineers at CENTROVEA™.",
+    "Management and engineering roles with responsibility for results, for senior professionals.",
 };
 ---
 
 <Base {...p}>
   <PageHero title={p.title} drawing="chess" />
-  <Intro opening="At CENTROVEA™, we see sustainable and inclusive growth as a complex but rewarding challenge. It calls for commitment, passion, innovative thinking and natural curiosity. It also calls for a wide range of skills, some natural and others built through experience or education. This combination of talent and expertise is what brings about significant and lasting change.">
-    <p>
-      By joining CENTROVEA™, you become part of a mission to change how
-      organisations are run. Your work will help transform our focus industries
-      and the organisations within them through modern technology and
-      progressive strategies. Its impact will reach well beyond client work, and
-      will contribute to solving some of today's most pressing problems.
-    </p>
-    <p>
-      Every colleague, whatever their role, contributes to our shared success
-      and to lasting progress. Exceptional talent is not limited by any
-      boundary. We hire for competence, not only for formal qualifications, and
-      we value potential and ability regardless of personal history or
-      educational path.
-    </p>
-    <p>
-      Career paths at CENTROVEA™ are as varied as the people who follow them. We
-      value experience gained on the job, in internships or in academic study.
-      Our team brings together new talent entering the profession and seasoned
-      professionals with many years of experience. We welcome people with new
-      ideas, different perspectives and broad life experience who are ready to
-      take on new challenges.
-    </p>
-    <p>
-      Join an organisation that has an impact every day, with a culture of
-      inclusion, collaboration, continuous development and high performance.
-    </p>
-  </Intro>
-  <Section id="who-joins" title="Who Joins CENTROVEA™" wide deep>
-    <p>
-      CENTROVEA™ welcomes experienced professionals who share our standards of
-      delivery and discretion. We work with:
-    </p>
+  <Intro opening="CENTROVEA™ takes on work where the outcome matters: operations that people depend on every day, organisations in the middle of change, and software that has to be rebuilt while it runs. We look for people who want to carry that kind of responsibility." />
+  <Section id="why-work-with-us" title="Why work with CENTROVEA™" class="v-cards three" wide tint>
     <ul>
       <li>
-        <strong>Operating executives and specialists</strong> with executive or
-        second-level management experience in healthcare organisations,
-        technical facility management or regulated infrastructure.
+        <strong>Work that matters.</strong> Our mandates keep essential
+        operations running and decide whether a change succeeds. You see the
+        effect of your work in the client's results.
       </li>
       <li>
-        <strong>Software engineers</strong> with at least seven years of
-        professional coding experience, senior-level expertise in at least one
-        of our technologies, and the ability to work in English with clients in
-        the DACH region and across Europe.
+        <strong>Problems worth solving.</strong> An acquisition integrated while
+        operations continue, owner-side control of complex technical assets, a
+        legacy platform rebuilt without stopping it. Each engagement starts with
+        a problem that calls for senior experience from outside.
+      </li>
+      <li>
+        <strong>Responsibility for results.</strong> You hold a defined role
+        with agreed authority and a result agreed in writing. You decide within
+        that authority and answer for the outcome.
+      </li>
+      <li>
+        <strong>Senior colleagues.</strong> You work alongside people who have
+        run organisations and designed large systems. Every piece of work is
+        reviewed by a senior colleague before it reaches the client.
+      </li>
+      <li>
+        <strong>Management and engineering together.</strong> Core and Code
+        work side by side. Managers can draw on engineering capacity, and
+        engineers see the operations their systems serve.
+      </li>
+      <li>
+        <strong>Clear terms.</strong> A written scope, agreed authority and a
+        planned end for every engagement. You know from the first day what you
+        are accountable for.
       </li>
     </ul>
-    <div slot="after" class="mt-12 grid gap-5 lg:grid-cols-2">
+  </Section>
+  <Section id="who-we-hire" title="Who we hire">
+    <p>
+      We hire mainly senior professionals: managers and specialists who have
+      carried management responsibility, and software engineers with at least
+      seven years of professional coding experience. We hire for competence,
+      not only for formal qualifications.
+    </p>
+    <p>
+      Exceptional junior talent is welcome to talk to us. If you are early in
+      your career and can show outstanding work – a system you built, a problem
+      you solved, research you published – tell us about it. Junior colleagues
+      work under a senior colleague and grow through client work.
+    </p>
+    <p>
+      Depending on the role, you work with CENTROVEA™ as an employee or under
+      contract.
+    </p>
+  </Section>
+  <Section id="two-ways-in" title="Two ways in" wide deep>
+    <div slot="after" class="grid gap-5 lg:grid-cols-2">
       <LineBox
         href="/careers/executives/"
         line="management"
         name="CENTROVEA™ Core"
-        label="Operating Executives"
+        label={site.services[0].label}
         button="Executive careers →"
       >
         For executives and senior managers who have carried responsibility for
-        results in healthcare organisations, technical facility management or
-        regulated infrastructure.
+        results in regulated, multi-site, asset- and contract-intensive
+        organisations, in day-to-day operations and in periods of change.
       </LineBox>
       <LineBox
         href="/careers/engineers/"
         line="engineering"
         name="CENTROVEA™ Code"
-        label="Software Engineers"
+        label={site.services[1].label}
         button="Engineering careers →"
       >
-        For senior software engineers with at least seven years of professional
-        coding experience who build, modernise and operate systems for demanding
-        clients.
+        For software engineers with at least seven years of professional coding
+        experience who build, modernise and run systems for clients across
+        Europe.
       </LineBox>
     </div>
   </Section>
-  <Cta interest="careers" />
+  <Section id="how-it-works" title="How it works">
+    <p>
+      Complete the online profile for your field. A managing director reviews
+      every profile personally. Where there is a fit, we invite you to a
+      confidential conversation.
+    </p>
+  </Section>
+  <Cta text={site.cta.careers} />
 </Base>

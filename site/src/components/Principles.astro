@@ -1,37 +1,20 @@
 ---
+// The four headline commitments of Our Standard of Quality, set out in full on How We Work.
 const items = [
-  [
-    "A written scope.",
-    "What will be delivered, by when, and how both sides know that it is done.",
-  ],
-  [
-    "A named lead.",
-    "One CENTROVEA™ partner or lead is accountable to the client from the first meeting to the handover.",
-  ],
-  [
-    "Agreed authority.",
-    "What CENTROVEA™ decides, what the client decides, and what requires the client's approval.",
-  ],
-  [
-    "A clear end.",
-    "The handover is planned from the first day, and CENTROVEA™ leaves when it is no longer needed. Each engagement closes with a structured handover and a closing review with the client's owner, board or responsible manager.",
-  ],
+  "A written scope",
+  "One named lead",
+  "Agreed authority",
+  "A planned handover",
 ];
 ---
 
-<section
-  id="how-every-engagement-starts"
-  class="relative bg-mist py-20 sm:py-28"
->
+<section id="standard-of-quality" class="relative bg-mist py-20 sm:py-28">
   <div class="wrap grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
     <div class="lg:sticky lg:top-32 lg:self-start">
-      <h2 data-reveal>How Every Engagement Starts</h2>
-      <div class="lead mt-6" data-reveal>
-        <p>
-          The same four principles apply to every mandate and every engineering
-          engagement:
-        </p>
-      </div>
+      <h2 data-reveal>Our Standard of Quality</h2>
+      <a class="link mt-6" href="/how-we-work/#quality" data-reveal>
+        How we work →
+      </a>
     </div>
     <ol class="relative space-y-5">
       <li
@@ -39,9 +22,9 @@ const items = [
         data-line
         aria-hidden="true"
       ></li>
-      {items.map(([title, text], i) => (
+      {items.map((title, i) => (
         <li
-          class="relative flex gap-6 rounded-3xl bg-page p-6 shadow-[0_1px_0_rgba(10,22,36,.05)] sm:p-8"
+          class="relative flex items-center gap-6 rounded-3xl bg-page p-6 shadow-[0_1px_0_rgba(10,22,36,.05)] sm:p-8"
           data-reveal
         >
           <span
@@ -50,10 +33,7 @@ const items = [
           >
             {i + 1}
           </span>
-          <div>
-            <h3>{title}</h3>
-            <p class="mt-2">{text}</p>
-          </div>
+          <h3>{title}</h3>
         </li>
       ))}
     </ol>

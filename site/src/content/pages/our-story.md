@@ -1,25 +1,26 @@
 ---
 title: Our Story
 metaTitle: Our Story · CENTROVEA™
-description: Founded in 2008 to close the gap between strategic intent and execution control in regulated, capital-intensive environments.
+description: Founded in Bratislava in 2008 to take responsibility for results inside our clients' organisations.
+cta: true
 ---
 
-CENTROVEA™ was established to address a recurring gap between strategic intent and execution control in complex, regulated and capital-intensive environments.
+CENTROVEA Management Services s.r.o. was founded in Bratislava in 2008. We take responsibility for results inside our clients' organisations. In about 95% of our management mandates, a CENTROVEA™ manager joins the client's management team and answers for a result agreed in writing. The remaining 5% are advisory mandates.
 
-In such environments, performance is determined by more than strategy. It depends on the ability to:
+## Why we started
 
-- execute under defined authority;
-- integrate governance and operations;
-- maintain capital discipline under constraint.
+We started during the global financial crisis. In company after company we saw the same pattern: the strategy was sound, but nobody inside the organisation had the authority, the time or the experience to carry it through. Reports and recommendations alone did not change the results. We built CENTROVEA™ to take that responsibility ourselves.
 
-## Our History
+## The name
 
-CENTROVEA™ was founded in 2008, during the global financial crisis. It was developed in response to recurring patterns under pressure: inefficient governance, gaps in execution and misallocated capital. The platform was built to work directly within these conditions, where fragmented approaches fail and execution has to integrate governance, operations and capital.
+CENTROVEA is formed from two Latin roots: *centrum*, the centre, and *via*, the way – in Latin also the method. The name describes how we work. We take our place at the centre of the operations we lead, where decisions and accountability meet. From there we set the way and the method that run the organisation day to day and carry it through change.
 
-The pattern was consistent. The strategy was sound, but nobody inside the organisation had the authority, the time or the experience to carry it through. Advisers delivered reports and left, and results did not move. CENTROVEA™ was built to take that responsibility itself.
+We decide on verified facts. We transfer the method with the result, so clients and partner firms keep the capability after the mandate ends. Where possible, we lead by example, because delivered results make the strongest case for how we work.
 
-## How the Firm Has Developed
+## How the firm has developed
 
-CENTROVEA™ has evolved into a structured execution platform that integrates operational, financial, technical, organisational and software engineering capabilities. The operating capabilities are deployed within mandates. Software engineering is also offered as a dedicated practice.
+CENTROVEA™ Core runs management and business development mandates in organisations that are regulated, operate several sites and depend on assets and contracts, in day-to-day operations and in periods of change. Since 2024, CENTROVEA™ Code has supplied senior engineering capacity and development services without interruption to software companies, industrial and infrastructure clients and digital-product businesses.
 
-How CENTROVEA™ works today, what it stands for and who leads it: [Who We Are →](/who-we-are/)
+Today we work directly for owners, boards and investors, and within partner firms under their name, from Bratislava: remote-first, and on site when the work requires it.
+
+[Credentials →](/credentials/) · [Leadership & Team →](/who-we-are/)

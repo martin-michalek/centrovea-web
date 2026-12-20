@@ -4,7 +4,7 @@ metaTitle: "Operation and Support · CENTROVEA™"
 description: "A business system operated, maintained and kept secure under agreed service levels, during business hours in Central European Time."
 subline: "A business system operated, maintained and kept secure under agreed service levels."
 order: 4
-reference: publisher
+reference: ecommerce-platform
 ---
 
 CENTROVEA™ takes responsibility for the continued operation of a defined system that it has delivered, modernised or taken over. A named CENTROVEA™ lead is accountable to the client for the system's stability, security and further development within an agreed monthly scope.

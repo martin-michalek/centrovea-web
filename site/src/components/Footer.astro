@@ -1,13 +1,13 @@
 ---
 import { getCollection } from "astro:content";
-import { ENG, MGMT } from "../lib/content";
+import { CREDENTIALS, DIALOGUE, ENG, MGMT } from "../lib/content";
 const sectors = await getCollection("sectors", (s) => s.data.visible);
 const cols: [string, [string, string][]][] = [
   [
     "What We Do",
     [
-      ["Management Services", MGMT],
-      ["Software Engineering Services", ENG],
+      ["Management & Business Development", MGMT],
+      ["Software Engineering", ENG],
       ...sectors.map((s): [string, string] => [
         s.data.title,
         `/sectors/${s.id}/`,
@@ -19,9 +19,9 @@ const cols: [string, [string, string][]][] = [
     [
       ["Who We Are", "/who-we-are/"],
       ["Our Story", "/our-story/"],
-      ["Sustainability", "/sustainability/"],
+      ["How We Work", "/how-we-work/"],
+      ["Credentials", CREDENTIALS],
       ["Careers", "/careers/"],
-      ["Allied Resources", "/allied-resources/"],
       ["Fraud Alert", "/fraud-alert/"],
     ],
   ],
@@ -30,6 +30,7 @@ const cols: [string, [string, string][]][] = [
     [
       ["Imprint", "/imprint/"],
       ["Compliance", "/compliance/"],
+      ["Procurement documents", "/procurement-documents/"],
       ["Terms of Use", "/terms-of-use/"],
       ["Privacy Policy", "/privacy-policy/"],
     ],
@@ -73,10 +74,10 @@ const link =
         </nav>
       ))}
       <div>
-        <p class="eyebrow mb-2">Dialogue</p>
+        <p class="eyebrow mb-2">Start a Dialogue</p>
         <p class="mt-3">Delivered from Bratislava, in Central European Time.</p>
-        <a href="/dialogue/" class="btn btn-neutral mt-6">
-          Dialogue
+        <a href={DIALOGUE} class="btn btn-neutral mt-6">
+          Start a Dialogue
         </a>
       </div>
     </div>
@@ -93,7 +94,7 @@ const link =
         44249489 · VAT Number SK2022647275
       </p>
       <p class="mt-2">
-        © 2026 CENTROVEA™ Management Services. All rights reserved.
+        © 2026 CENTROVEA Management Services s.r.o. All rights reserved.
       </p>
     </div>
   </div>

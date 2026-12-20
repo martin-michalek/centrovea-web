@@ -2,6 +2,7 @@
 name: "Radovan F."
 summary: "Radovan’s competence areas are metrology and calibration, quality management systems, environmental safety and information security."
 order: 6
+board: management
 ---
 
 He has more than 20 years of experience in leadership and technical roles in the public and private sectors. He has:

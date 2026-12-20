@@ -2,8 +2,8 @@
 title: "Public-Sector and Health Platforms"
 visible: false
 offers:
-  - { label: "Operating Performance & Cost", href: "/what-we-do/management-services/performance-cost/" }
-  - { label: "Governance & Transaction Readiness", href: "/what-we-do/management-services/governance-transactions/" }
+  - { label: "Operating Performance & Cost", href: "/what-we-do/management-business-development/performance-cost/" }
+  - { label: "Governance & Transaction Readiness", href: "/what-we-do/management-business-development/governance-transactions/" }
   - { label: "Delivery Pod", href: "/what-we-do/software-engineering/delivery-pod/" }
 ---
 

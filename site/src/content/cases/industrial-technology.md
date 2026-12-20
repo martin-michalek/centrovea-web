@@ -1,15 +1,12 @@
 ---
 line: management
-order: 3
+order: 5
+format: full
+label: "Industrial technology company"
+role: "our manager as chair and CEO in a transition role · about 7 months"
 result: "Governance in place before any irreversible capital commitment"
-title: "Industrial technology company, Europe and North America"
-tags: ["Governance & Transaction Readiness"]
-meta: "Six months, interim chief executive and board member"
-sectors: []
+available:
+  - { label: "Governance & Transaction Readiness", href: "/what-we-do/management-business-development/governance-transactions/" }
 ---
 
-**Situation:** an early-stage company with proprietary materials technology was approaching the transition from development to industrialisation. Shareholder, board and executive roles overlapped, and strategy, operations and finance were not linked.
-
-**Mandate:** interim chair of the executive board and chief executive, and interim board member of the North American subsidiary, with authority over governance redesign, operational priorities and industrialisation readiness.
-
-**Result:** clear separation of shareholder, board and executive roles; documented decision rights and authority thresholds; structured board reporting; explicit readiness criteria before any irreversible capital expenditure. The company left the interim period with a governance foundation and an industrialisation decision framework, and without premature capital commitments. The mandate was completed within the agreed timeframe.
+An early-stage materials-technology company approaching industrialisation, with overlapping shareholder, board and executive roles. Roles separated, decision rights and authority thresholds documented, board reporting on risk, capital and KPIs introduced, readiness criteria set before any irreversible investment. No premature capital commitment; the board could assess industrialisation and expansion on a structured basis.

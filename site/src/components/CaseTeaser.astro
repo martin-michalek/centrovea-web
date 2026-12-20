@@ -1,12 +1,13 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { ENG, MGMT } from "../lib/content";
+import { CREDENTIALS } from "../lib/content";
 interface Props {
   entry: CollectionEntry<"cases">;
 }
 const { entry } = Astro.props;
 const c = entry.data;
-const href = `${c.line === "management" ? MGMT : ENG}#experience`;
+// a teaser-only case has no entry of its own on Credentials
+const href = `${CREDENTIALS}#${c.format === "teaser" ? (c.line === "management" ? "core" : "code") : entry.id}`;
 ---
 
 <a href={href} class="card tilt group flex flex-col" data-reveal>
@@ -14,7 +15,7 @@ const href = `${c.line === "management" ? MGMT : ENG}#experience`;
   <span class="font-display text-[1.3rem] leading-snug font-bold text-ink">
     {c.result}
   </span>
-  <span class="mt-4 text-[16px]">{c.title}</span>
+  <span class="mt-4 text-[16px]">{c.title ?? c.label}</span>
   <span
     class="mt-auto flex items-center justify-between pt-7 font-semibold text-accent"
     aria-hidden="true"

@@ -4,7 +4,7 @@ metaTitle: "Modernisation Sprint · CENTROVEA™"
 description: "Legacy components rebuilt on a modern stack in 6 to 12 weeks without stopping operations. Fixed price after a one-week analysis."
 subline: "Legacy components rebuilt on a modern stack in 6 to 12 weeks, without stopping operations."
 order: 2
-reference: railway
+reference: industrial-maintenance
 ---
 
 A project with a fixed scope and a fixed price. CENTROVEA™ analyses the legacy component, rebuilds or migrates it, keeps it in operation during the switchover, and hands it over tested and documented.

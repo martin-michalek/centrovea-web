@@ -5,94 +5,36 @@
   id="cookies"
   hidden
   aria-label="Cookie settings"
-  class="fixed inset-x-3 bottom-3 z-[55] rounded-3xl border border-line bg-page shadow-2xl shadow-ink/30 sm:inset-x-auto sm:right-5 sm:bottom-5 sm:max-w-[470px]"
+  class="fixed inset-x-0 bottom-0 z-[55] border-t border-line bg-page shadow-2xl shadow-ink/30"
 >
-  <div class="flex flex-col gap-4 p-5 sm:p-6">
-    <div class="text-[15px] leading-normal">
-      <p>
-        This website uses cookies that are necessary for it to function. With
-        your consent, it also uses cookies that help us understand how the
-        website is used. You can change your choice at any time under Cookie
-        Settings.
-      </p>
-      <fieldset id="cookie-options" hidden class="mt-3 flex flex-wrap gap-x-8">
-        <legend class="sr-only">Settings</legend>
-        <label class="flex min-h-11 items-center gap-3">
-          <input type="checkbox" checked disabled class="size-5" /> Necessary
-        </label>
-        <label class="flex min-h-11 items-center gap-3">
-          <input
-            type="checkbox"
-            id="cookie-statistics"
-            class="size-5 accent-brand"
-          />{" "}
-          Statistics
-        </label>
-      </fieldset>
-    </div>
-    <div class="flex flex-wrap items-center gap-2">
-      <button
-        type="button"
-        data-consent="all"
-        class="btn btn-management !min-h-11 !px-5 !py-2 !text-[15px] !shadow-none"
-      >
-        Accept all
-      </button>
-      <button
-        type="button"
-        data-consent="necessary"
-        class="btn btn-management !min-h-11 !px-5 !py-2 !text-[15px] !shadow-none"
-      >
-        Necessary only
-      </button>
-      <button
-        type="button"
-        data-consent="settings"
-        class="min-h-11 px-3 text-[15px] font-semibold text-accent underline underline-offset-4"
-      >
-        Settings
-      </button>
-    </div>
+  <div class="wrap flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:gap-6">
+    <p class="text-[14.5px] leading-snug sm:flex-1">
+      This website uses only cookies that are necessary for it to function,
+      and Google reCAPTCHA to protect its forms against spam. You can review
+      this at any time under Cookie Settings.
+    </p>
+    <button
+      type="button"
+      data-consent="necessary"
+      class="btn btn-management !min-h-11 shrink-0 self-start !px-5 !py-2 !text-[15px] !shadow-none sm:self-auto"
+    >
+      OK
+    </button>
   </div>
 </section>
 
 <script>
-  // Stores the choice only. Nothing that needs consent is loaded yet; a statistics script has to check
-  // localStorage.consent === 'all' (or listen for the "consent" event) before it loads.
+  // Stores that the notice was seen. Nothing that needs consent is loaded.
   function initCookies() {
     const box = document.getElementById("cookies")!;
-    const options = document.getElementById("cookie-options")!;
-    const stats = document.getElementById(
-      "cookie-statistics",
-    ) as HTMLInputElement;
-    const settings = box.querySelector<HTMLButtonElement>(
-      "[data-consent=settings]",
-    )!;
-    const open = (withOptions: boolean) => {
-      box.hidden = false;
-      options.hidden = !withOptions;
-      settings.textContent = withOptions ? "Save settings" : "Settings";
-      stats.checked = localStorage.consent === "all";
-    };
-    if (!localStorage.consent) open(false);
-    document.querySelectorAll("[data-cookie-settings]").forEach((b) =>
-      b.addEventListener("click", () => {
-        open(true);
-        stats.focus();
-      }),
-    );
-    box.querySelectorAll<HTMLElement>("[data-consent]").forEach((b) =>
-      b.addEventListener("click", () => {
-        let choice = b.dataset.consent!;
-        if (choice === "settings") {
-          if (options.hidden) return open(true);
-          choice = stats.checked ? "all" : "necessary";
-        }
-        localStorage.consent = choice;
-        box.hidden = true;
-        document.dispatchEvent(new CustomEvent("consent", { detail: choice }));
-      }),
-    );
+    if (!localStorage.consent) box.hidden = false;
+    document
+      .querySelectorAll("[data-cookie-settings]")
+      .forEach((b) => b.addEventListener("click", () => (box.hidden = false)));
+    box.querySelector("[data-consent]")!.addEventListener("click", () => {
+      localStorage.consent = "necessary";
+      box.hidden = true;
+    });
   }
   document.addEventListener("astro:page-load", initCookies);
 </script>

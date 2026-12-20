@@ -2,6 +2,7 @@
 name: "Erika N."
 summary: "Erika’s competence areas are strategic procurement, customer service management, and administrative and business efficiency in international settings."
 order: 8
+board: management
 ---
 
 She is also experienced in cross-cultural business communication across Europe. Her career spans operations management, market-specific procurement strategies, client-centred service delivery and language education. She works in French, German, English, Hungarian and Slovak.

@@ -1,49 +1,28 @@
 ---
-// mode: full = whole profile open; card = summary, rest on click; lead = summary + link, for the service pages
+// A Competence & Expertise Board card: summary, the rest of the profile on click.
 import { render, type CollectionEntry } from "astro:content";
 interface Props {
   entry: CollectionEntry<"people">;
-  mode: "full" | "card" | "lead";
 }
-const { entry, mode } = Astro.props;
+const { entry } = Astro.props;
 const p = entry.data;
 const { Content } = await render(entry);
 ---
 
-<article
-  data-reveal
-  id={mode === "lead" ? undefined : entry.id}
-  class:list={[
-    "scroll-mt-28",
-    mode === "lead"
-      ? "flex flex-col gap-6 rounded-[2rem] bg-gradient-to-br from-brand-deep to-brand p-8 sm:flex-row sm:p-10 deep blue"
-      : mode === "card"
-        ? "card flex flex-col"
-        : "card flex flex-col gap-6 sm:!p-10",
-  ]}
->
-  {mode === "card" && <h3>{p.name}</h3>}
-  <div class:list={["min-w-0 flex-1", mode === "card" && "flex flex-col"]}>
-    {mode !== "card" && <h3 class="!text-[1.7rem]">{p.name}</h3>}
-    {mode !== "card" && p.role && (
-      <p class="mt-1 font-semibold text-accent">{p.role}</p>
-    )}
-    <div class:list={["flow mt-4 max-w-[72ch]", mode === "card" && "mb-2"]}>
+<article data-reveal id={entry.id} class="card flex scroll-mt-28 flex-col">
+  <h4 class="!text-[1.35rem]">{p.name}</h4>
+  <p class="mt-1 text-[15px] font-semibold text-accent">
+    Member of the Competence & Expertise Board
+  </p>
+  <div class="flex min-w-0 flex-1 flex-col">
+    <div class="flow mt-4 mb-2 max-w-[72ch]">
       <p>{p.summary}</p>
-      {mode === "full" && <Content />}
     </div>
-    {mode === "lead" && (
-      <a class="link mt-3" href={`/who-we-are/#${entry.id}`}>
-        Full profile →
-      </a>
-    )}
-    {mode === "card" && (
-      <details class="more mt-auto">
-        <summary aria-label={`Full profile of ${p.name}`}>Full profile</summary>
-        <div class="flow pt-2">
-          <Content />
-        </div>
-      </details>
-    )}
+    <details class="more mt-auto">
+      <summary aria-label={`Full profile of ${p.name}`}>Full profile</summary>
+      <div class="flow pt-2">
+        <Content />
+      </div>
+    </details>
   </div>
 </article>

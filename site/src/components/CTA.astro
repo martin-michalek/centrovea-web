@@ -4,11 +4,15 @@ import { dialogue } from "../lib/content";
 interface Props {
   line?: "management" | "engineering";
   interest?: string;
-  // Question and reply above the button; defaults to the line's text, "" for the headline only.
+  // First sentence large, the rest below it; defaults to the line's text, else the general one.
   text?: string;
 }
-const { line, interest = line, text = line && site.cta[line] } = Astro.props;
-const [question, ...rest] = text ? text.split(/(?<=\?) /) : [];
+const {
+  line,
+  interest = line,
+  text = site.cta[line ?? "general"],
+} = Astro.props;
+const [question, ...rest] = text.split(/(?<=[?.]) /);
 ---
 
 <section class="wrap py-20 sm:py-24">
@@ -33,16 +37,11 @@ const [question, ...rest] = text ? text.split(/(?<=\?) /) : [];
     ></div>
     <div class="relative max-w-3xl">
       <p class="font-display text-[1.85rem] leading-[1.12] font-bold sm:text-[2.9rem]">
-        {question ?? site.headline}
+        {question}
       </p>
-      {question && (
-        <p class="lead mt-6 mb-10 max-w-2xl text-white/85">{rest.join(" ")}</p>
-      )}
-      <a
-        href={dialogue(interest)}
-        class:list={["btn btn-white min-w-44", !question && "mt-9"]}
-      >
-        Dialogue
+      <p class="lead mt-6 mb-10 max-w-2xl text-white/85">{rest.join(" ")}</p>
+      <a href={dialogue(interest)} class="btn btn-white min-w-44">
+        Start a Dialogue
       </a>
     </div>
   </div>

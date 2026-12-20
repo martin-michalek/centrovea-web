@@ -20,12 +20,12 @@ CENTROVEA Management Services s.r.o. is a limited liability company registered i
 
 ## Gender Equality Statement
 
-CENTROVEA™ places high value on gender equality. To keep the text readable, this website sometimes uses a single grammatical form. All content applies equally to all genders and is free from any form of bias or discrimination.
+CENTROVEA™ places high value on gender equality. To keep the text readable, this website sometimes uses a single grammatical form. All content applies equally to all genders.
 
 ## Copyright
 
-Copyright © 2026 by CENTROVEA™. The material on this website is protected by copyright, and all rights are reserved. Any use of content or images from this website, including partial reproduction, requires the express written permission of CENTROVEA™.
+© 2026 CENTROVEA Management Services s.r.o. The material on this website is protected by copyright, and all rights are reserved. Any use of content or images from this website, including partial reproduction, requires the express written permission of CENTROVEA™.
 
 ## Image Rights
 
-CENTROVEA™ is committed to integrity and legality in the use of images on its corporate website. All images and graphics are published in strict accordance with the law and with copyright. They are either the property of CENTROVEA™ or used under appropriate licences or agreements. Where images come from external photographers or organisations, the necessary permissions are obtained and the credits are clearly displayed. CENTROVEA™ respects the intellectual property of others and is transparent and lawful in its use of all visual content.
+All images and graphics on this website are owned by CENTROVEA Management Services s.r.o. or used under licence.

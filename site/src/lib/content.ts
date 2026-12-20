@@ -1,9 +1,11 @@
 import { getCollection } from "astro:content";
 
-export const MGMT = "/what-we-do/management-services/";
+export const MGMT = "/what-we-do/management-business-development/";
 export const ENG = "/what-we-do/software-engineering/";
+export const CREDENTIALS = "/credentials/";
+export const DIALOGUE = "/start-a-dialogue/";
 export const dialogue = (interest?: string) =>
-  `/dialogue/${interest ? `?interest=${interest}` : ""}`;
+  `${DIALOGUE}${interest ? `?interest=${interest}` : ""}`;
 
 const byOrder = (
   a: { data: { order: number } },

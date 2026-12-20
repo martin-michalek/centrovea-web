@@ -16,7 +16,7 @@ The Site Content is protected by Slovak and international copyright law. It may 
 
 ## 2. Trademarks
 
-The trademarks, service marks, designs and logos displayed on the Site (the "Trademarks") are registered and unregistered trademarks of CENTROVEA™ and its licensors. You may not use or reproduce any Trademark, or imply any endorsement by or relationship with CENTROVEA™ or its licensors, without their express written consent.
+CENTROVEA™ is a trademark of CENTROVEA Management Services s.r.o.; registration has been applied for. You may not use or reproduce any trademark, service mark, design or logo displayed on the Site (the "Trademarks"), or imply any endorsement by or relationship with CENTROVEA™, without its express written consent.
 
 ## 3. Use of Site Content
 
@@ -24,11 +24,11 @@ CENTROVEA™ grants you a non-exclusive, non-transferable, revocable licence to 
 
 ## 4. User Submissions
 
-CENTROVEA™ may use and publish any information that you post or otherwise submit on the Site, for example in postings or surveys. By making such a submission, you grant CENTROVEA™ a non-exclusive, royalty-free, perpetual and irrevocable right to use it for any purpose. This does not apply to personal data sent through the Dialogue form, which is processed only as described in the Privacy Policy.
+CENTROVEA™ may use and publish any information that you post or otherwise submit on the Site, for example in postings or surveys. By making such a submission, you grant CENTROVEA™ a non-exclusive, royalty-free, perpetual and irrevocable right to use it for any purpose. This does not apply to personal data sent through the Start a Dialogue form, which is processed only as described in the Privacy Policy.
 
 ## 5. Notices of Infringement
 
-CENTROVEA™ respects the intellectual property rights of others and asks users of the Site to do the same. If you believe that your work has been copied and posted on the Site in a way that infringes copyright, please send us the following through the [Dialogue form](/dialogue/):
+CENTROVEA™ respects the intellectual property rights of others and asks users of the Site to do the same. If you believe that your work has been copied and posted on the Site in a way that infringes copyright, please send us the following through the [Start a Dialogue form](/start-a-dialogue/):
 
 - a description of the copyrighted work that you believe has been infringed;
 - a description of where on the Site the allegedly infringing material is located;
@@ -46,7 +46,7 @@ You agree to indemnify, defend and hold harmless CENTROVEA™ against all losses
 
 ## 8. Third-Party Websites
 
-CENTROVEA™ is not responsible for the content of any website linked to or from the Site. Links are provided for convenience only. They do not mean that CENTROVEA™, its affiliates or its partners endorse the content, product, service or supplier referred to.
+CENTROVEA™ is not responsible for the content of any website linked to or from the Site. Links are provided for convenience only. They do not mean that CENTROVEA™ or its partner firms endorse the content, product, service or supplier referred to.
 
 ## 9. Governing Law and Jurisdiction
 

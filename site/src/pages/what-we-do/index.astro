@@ -3,34 +3,30 @@ import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import PageHero from "../../components/PageHero.astro";
 import Intro from "../../components/Intro.astro";
-import Principles from "../../components/Principles.astro";
+import Section from "../../components/Section.astro";
 import Cta from "../../components/CTA.astro";
 import site from "../../data/site.json";
-import { ENG, MGMT } from "../../lib/content";
 const p = {
   title: "What We Do",
   metaTitle: "What We Do · CENTROVEA™",
   description:
-    "Management Services under contracted executive authority, and Software Engineering Services delivered as a managed capability.",
+    "Management and Business Development in day-to-day operations and periods of change, and Software Engineering for a defined scope, from one firm.",
 };
 const sectors = await getCollection("sectors", (s) => s.data.visible);
+const pairs = [
+  ["Asset Governance", "asset, maintenance and monitoring systems"],
+  [
+    "Performance & Cost",
+    "reporting and the speed of the systems people work in",
+  ],
+  ["Governance & Transaction", "legacy systems migrated while they keep running"],
+  ["Company Building", "new platforms taken to production"],
+];
 ---
 
 <Base {...p}>
   <PageHero title={p.title} />
-  <Intro opening="CENTROVEA™ works in two areas:">
-    <ul>
-      <li>
-        CENTROVEA™ Core: owner-aligned mandates under contracted executive
-        authority.
-      </li>
-      <li>
-        CENTROVEA™ Code: software engineering services for clients that run
-        complex technical systems.
-      </li>
-    </ul>
-    <p>The two services are presented below, each with its own page.</p>
-  </Intro>
+  <Intro opening="CENTROVEA™ works in two areas. In CENTROVEA™ Core – Management and Business Development, senior managers take on management roles in client organisations, in day-to-day operations and in periods of change. In CENTROVEA™ Code – Software Engineering, senior engineers build, modernise and run software for a defined scope. Where an operating result depends on software, the client works with one firm that answers for both." />
   <section class="pb-24 sm:pb-32">
     <div class="wrap grid gap-5 lg:grid-cols-2">
       {site.services.map((s) => (
@@ -49,16 +45,24 @@ const sectors = await getCollection("sectors", (s) => s.data.visible);
             ]}
             aria-hidden="true"
           ></div>
-          <h2 class="whitespace-nowrap !text-[min(2.5rem,4.8cqi)]">{s.menu}</h2>
+          <h2 class="!text-[min(2.2rem,7cqi)]">
+            {s.name}
+            <span class="mt-2 block font-sans text-[1.05rem] font-semibold tracking-normal text-accent">
+              {s.label}
+            </span>
+          </h2>
           <p class="mt-4">{s.hub}</p>
           <ul class="mt-5 mb-8 border-t border-line">
             {s.offers.map((o) => (
               <li class="border-b border-line">
                 <a
                   href={o.href}
-                  class="flex min-h-12 items-center justify-between gap-4 font-semibold text-ink transition-all hover:pl-2 hover:text-accent"
+                  class="flex min-h-12 items-center justify-between gap-4 py-3 text-ink transition-all hover:pl-2 hover:text-accent"
                 >
-                  {o.label}
+                  <span>
+                    <strong class="block">{o.label}</strong>
+                    <span class="text-[15.5px] text-body">{o.text}</span>
+                  </span>
                   <span aria-hidden="true">→</span>
                 </a>
               </li>
@@ -85,66 +89,64 @@ const sectors = await getCollection("sectors", (s) => s.data.visible);
       </ul>
     </section>
   )}
-  <section id="clarity" class="v-cards border-t border-line py-20 sm:py-28">
-    <div class="wrap">
-      <h2 data-reveal>Clarity</h2>
-      <div class="flow mt-6">
-        <p>
-          Before any work begins, the client knows what will be delivered, by
-          whom, from when, on what terms and how the engagement ends.
-        </p>
-        <ul>
-          <li>
-            <strong>Who answers for the result.</strong> One CENTROVEA™ lead
-            carries responsibility for the outcome, within authority agreed in
-            the contract.
-          </li>
-          <li>
-            <strong>Who does the work.</strong> CENTROVEA™ deploys senior people
-            only, and the client knows who they are before the work starts.
-          </li>
-          <li>
-            <strong>When it starts.</strong> The start date is fixed in the
-            proposal and counted in weeks, not months.{" "}
-            <a href={`${MGMT}#key-facts`}>Core key facts →</a>{" "}
-            <a href={`${ENG}#key-facts`}>Code key facts →</a>
-          </li>
-          <li>
-            <strong>What the commitment is.</strong> The fee and what it covers
-            are agreed in writing before deployment, so the client's commitment
-            is known from the outset. <a href={`${MGMT}#fees`}>Fees →</a>{" "}
-            <a href={`${ENG}#how-pricing-works`}>How Pricing Works →</a>
-          </li>
-          <li>
-            <strong>How it ends.</strong> Exit terms and the handover are agreed
-            at the start, and the work results remain with the client.
-          </li>
-          <li>
-            <strong>Where information stays.</strong> Confidentiality is agreed
-            before the first detailed conversation, and client information is
-            handled under data-protection rules.
-          </li>
-          <li>
-            <strong>How the work is checked.</strong>
-            Every deliverable is reviewed by a senior person before it reaches
-            the client. Tools, including AI, never replace that judgement.
-          </li>
-          <li>
-            <strong>How the disciplines connect.</strong> Where an operating
-            result depends on technical systems, the client works with one firm
-            that is accountable for both the management mandate and the software
-            delivery.
-          </li>
-        </ul>
-        <p>
-          The four principles behind every engagement are set out under{" "}
-          <a href="#how-every-engagement-starts">
-            How Every Engagement Starts. →
-          </a>
-        </p>
-      </div>
-    </div>
+  <Section
+    id="one-roof"
+    title="Why management and engineering under one roof"
+    tint
+  >
+    <p>
+      Each service line can be engaged on its own. Where an operating result
+      depends on software, the two work together:
+    </p>
+    <p>
+      An organisation's operating core runs on two things at once: the
+      decisions its managers take, and the systems that carry them out. Cost,
+      contracts, assets and organisation are steered through data, registers,
+      monitoring and workflows. When the two are bought separately, results are
+      lost in the gap between them.
+    </p>
+    <p>
+      CENTROVEA™ closes that gap. Our four management practices cover the
+      places where the operating core is decided – what it costs, who decides
+      before capital moves, which assets and contracts it depends on, and how it
+      is organised. Our engineers build and modernise the software that carries
+      exactly these decisions: asset and maintenance systems, monitoring and
+      control, migrations that keep operations running, and new platforms taken
+      to production.
+    </p>
+    <p>
+      Our managers know what the software must do, because they have run the
+      operations it serves. Our engineers know what the software can do,
+      because they have built it in the same fields – healthcare, insurance and
+      technical infrastructure among them. Where an operating result depends on
+      software, you work with one firm that answers for both.
+    </p>
+    <ul
+      slot="after"
+      class="mt-10 grid gap-3"
+      aria-label="Each management practice and its software side"
+    >
+      {pairs.map(([practice, software]) => (
+        <li
+          class="grid items-center gap-3 rounded-3xl bg-page p-5 sm:grid-cols-[1fr_auto_1fr]"
+          data-reveal
+        >
+          <strong class="text-ink">{practice}</strong>
+          <span class="text-sky max-sm:hidden" aria-hidden="true">
+            ↔
+          </span>
+          <span>{software}</span>
+        </li>
+      ))}
+    </ul>
+  </Section>
+  <section class="wrap pt-14">
+    <p data-reveal>
+      Every mandate and engagement follows Our Standard of Quality.{" "}
+      <a class="link" href="/how-we-work/">
+        How we work →
+      </a>
+    </p>
   </section>
-  <Principles />
   <Cta />
 </Base>

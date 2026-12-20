@@ -2,38 +2,35 @@
 title: Privacy Policy
 ---
 
-CENTROVEA Management Services s.r.o. and its subsidiaries and affiliates (together, "CENTROVEA™", "we", "us" or "our") recognise the importance of privacy to our clients and visitors. We are committed to the confidentiality, integrity and security of the personal data we hold about our users. This Privacy Policy explains how we collect, use and share personal data through the business activities of CENTROVEA™ (together, "the Services"). These activities include our website, applications, products and services, and any other digital service that links to this Privacy Policy.
+CENTROVEA Management Services s.r.o. ("CENTROVEA™", "we", "us" or "our") recognise the importance of privacy to our clients and visitors. We are committed to the confidentiality, integrity and security of the personal data we hold about our users. This Privacy Policy explains how we collect, use and share personal data through the business activities of CENTROVEA™ (together, "the Services"). These activities include our website, applications, products and services, and any other digital service that links to this Privacy Policy.
 
 ## Controller
 
-The controller of personal data is CENTROVEA Management Services s.r.o., OC RETRO Building, Nevädzová 6/F, 821 01 Bratislava, Slovak Republic, Company Registration Number 44249489. Please send questions about data protection to info(at)centrovea.com or use the [Dialogue form](/dialogue/).
+The controller of personal data is CENTROVEA Management Services s.r.o., OC RETRO Building, Nevädzová 6/F, 821 01 Bratislava, Slovak Republic, Company Registration Number 44249489. Please send questions about data protection to info(at)centrovea.com or use the [Start a Dialogue form](/start-a-dialogue/).
 
 ## Information Collection
 
-We collect personal data that you provide voluntarily when you use our Services. Examples include submitting an enquiry or application through the Dialogue form. This data may include your name, title, company, address, email address and telephone number, and any other information that you choose to provide.
+We collect personal data that you provide voluntarily when you use our Services. Examples include submitting an enquiry or application through the Start a Dialogue form. This data may include your name, title, company, address, email address and telephone number, and any other information that you choose to provide.
 
 We also collect some data automatically, through cookies and similar technologies. This data may include your IP address, device identifiers, browser type, and information about how you use our Services.
-
-We may also obtain data from third parties, such as aggregated demographic or professional data. We may combine it with information we already hold, in order to improve our Services.
 
 ## Use of Information and Legal Basis
 
 | Purpose                                                     | Legal basis (GDPR)                                                         | Retention                                             |
 | ----------------------------------------------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------- |
 | Answering enquiries and preparing proposals                 | Steps prior to a contract, Art. 6(1)(b); legitimate interest, Art. 6(1)(f) | 24 months after the last contact                      |
-| Processing job applications                                 | Steps prior to a contract, Art. 6(1)(b)                                    | 6 months after the decision; longer only with consent |
-| Website statistics and analytics                            | Consent, Art. 6(1)(a)                                                      | 13 months                                             |
+| Processing job applications, including the online profile questionnaires for managers and engineers | Steps prior to a contract, Art. 6(1)(b) | 6 months after the decision; longer only with consent |
 | Protecting the form against spam (Google reCAPTCHA)         | Legitimate interest, Art. 6(1)(f)                                          | As set by the provider                                |
 | Security, prevention of fraud, and enforcement of our terms | Legitimate interest, Art. 6(1)(f)                                          | 30 days for server logs                               |
 | Compliance with legal obligations and corporate governance  | Legal obligation, Art. 6(1)(c)                                             | As required by law                                    |
 
 ## Cookies and Tracking Technologies
 
-Cookies that are strictly necessary keep the website working. We and our service providers set statistics cookies only with your consent. You can change your consent at any time under Cookie Settings. We use CookieYes to manage consent.
+Cookies that are strictly necessary keep the website working. The only third-party tool on this website is Google reCAPTCHA, which protects the forms against spam. You can review your choice at any time under Cookie Settings.
 
 ## Disclosure of Personal Data
 
-We may share personal data with our subsidiaries and affiliates, and with service providers that help us provide the Services. These include a hosting provider that processes data on our behalf within the European Economic Area, Google (reCAPTCHA) and CookieYes (consent management). Each processes data under a data processing agreement. We may also disclose data where the law requires it, to enforce our policies, or to protect our rights, property or safety or those of others. We do not sell personal data.
+We may share personal data with service providers that help us provide the Services. These are a hosting provider that processes data on our behalf within the European Economic Area, and Google (reCAPTCHA). Each processes data under a data processing agreement. We may also disclose data where the law requires it, to enforce our policies, or to protect our rights, property or safety or those of others. We do not sell personal data.
 
 ## International Data Transfers
 
@@ -71,4 +68,4 @@ We may update this Privacy Policy from time to time. Any changes take effect whe
 
 ## Contact Us
 
-If you have any questions about this Privacy Policy, please contact us at info(at)centrovea.com or through the [Dialogue form](/dialogue/).
+If you have any questions about this Privacy Policy, please contact us at info(at)centrovea.com or through the [Start a Dialogue form](/start-a-dialogue/).

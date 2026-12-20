@@ -6,131 +6,104 @@ import Intro from "../components/Intro.astro";
 import Subhead from "../components/Subhead.astro";
 import Person from "../components/Person.astro";
 import Cta from "../components/CTA.astro";
-import { MGMT, people } from "../lib/content";
+import { CREDENTIALS, ENG, people } from "../lib/content";
 const p = {
   title: "Who We Are",
-  metaTitle: "Who We Are · CENTROVEA™",
+  metaTitle: "Who We Are · Leadership & Team · CENTROVEA™",
   description:
-    "The executive leadership, delivery bases and Competence & Expertise Board of CENTROVEA™ Management Services.",
+    "The Executive Board, delivery bases and Competence & Expertise Board of CENTROVEA Management Services s.r.o., Bratislava, founded in 2008.",
 };
 const all = await people();
+const board = (line: string) => all.filter((x) => x.data.board === line);
+const grid =
+  "mt-8 grid gap-5 has-open:items-start md:grid-cols-2 xl:grid-cols-3";
 ---
 
 <Base {...p}>
   <PageHero title={p.title} />
-  <Intro opening="CENTROVEA™ Management Services (CENTROVEA™) is a B2B platform for operating mandates and engineering services. It is the contractual vehicle through which both services are structured, deployed and invoiced. CENTROVEA™ carries contractual accountability for defined outcomes. It does so in one of two ways:">
-    <ul>
-      <li>directly for owners, boards, investors and technology clients; or</li>
-      <li>
-        as named senior capacity within partner organisations, under their name
-        and with client protection. These partners are management, interim and
-        advisory firms, facility and technical services providers, and software
-        companies.
-      </li>
-    </ul>
+  <Intro opening="CENTROVEA Management Services s.r.o., Bratislava, was founded in 2008. Our managers and engineers work for clients directly, or within partner firms under their name: management, transition-management and advisory firms, facility and technical services providers, and software companies. With partner firms, we deliver within their engagement and work with their clients only through the partner.">
     <p>
-      The firm was founded in 2008 on one principle that applies to both of its
-      service lines: accountability for outcomes is defined in the contract.
-    </p>
-    <p>
-      CENTROVEA™ works inside the organisations it serves, under explicitly
-      defined mandate authority. It remains in place until the operation is
-      stable, transferable and ready for a successor. It does not compete with
-      its partners for their clients.
+      Our team brings together senior managers in management and transition
+      roles, specialists for advisory mandates and senior software engineers.
+      Everyone delivers client work, the managing directors included.
     </p>
   </Intro>
-  <Section
-    id="discretion-and-partnership"
-    title="Discretion and Partnership"
-    tint
-  >
-    <p>
-      CENTROVEA™ regards its clients as partners. Each engagement rests on trust
-      and discretion, and the client's objectives define the engagement;
-      CENTROVEA™ pursues them as its own.
-    </p>
+  <Section id="discretion" title="Discretion" tint>
     <p>
       All engagements are governed by confidentiality agreements that remain in
-      force after the engagement has ended. CENTROVEA™ therefore does not
-      publish client names or project details. Experience is described in
-      anonymised form and with approximate figures only, to the extent that
-      these agreements permit.
+      force after the engagement has ended. We therefore do not publish client
+      names or project details. Experience is described in anonymised form and
+      with approximate figures, to the extent that these agreements permit.
     </p>
     <p>
-      Prospective clients receive detailed project summaries once mutual
-      interest in a cooperation has been established, within the limits agreed
-      with the clients concerned. Every new client can rely on the same
-      discretion.
+      Detailed project summaries are available to prospective clients on
+      request, within the limits agreed with the clients concerned. Every new
+      client can rely on the same discretion.
     </p>
   </Section>
-  <Section
-    id="our-operating-model"
-    title="Our Operating Model"
-    class="v-subs"
-    wide
-  >
-    <Subhead id="platform-rationale" title="Platform Rationale">
-      <p>
-        CENTROVEA™ operates as an execution platform. Within defined mandates,
-        it takes direct responsibility at shareholder, board and executive
-        level, under clearly defined authority structures. Execution brings
-        governance, operations and capital discipline together in one operating
-        system, designed to deliver controlled, scalable and transferable
-        performance.
-      </p>
-    </Subhead>
-    <Subhead id="positioning" title="Positioning">
-      <p>
-        CENTROVEA™ is a governance-aligned execution vehicle for investors,
-        boards, strategic owners and partner organisations, and for technology
-        clients that need engineering capacity.
-      </p>
-    </Subhead>
-    <Subhead id="execution-model" title="Execution Model">
-      <p>
-        Mandates are built around direct responsibility for execution. They
-        extend across four successive phases: stabilisation,
-        institutionalisation, scaling and transition. Execution remains embedded
-        in the business until its operating structures are stable, transferable
-        and able to sustain performance independently.
-      </p>
-      <p>
-        The mandate phases are described in detail on the Management Services
-        page. <a href={`${MGMT}#how-we-operate`}>Management Services →</a>
-      </p>
-    </Subhead>
-  </Section>
-  <Section id="our-values" title="Our Values" class="v-cards four" wide tint>
-    <ul>
-      <li>
-        <strong>Execution accountability:</strong> CENTROVEA™ is measured by the
-        result, not by the hours.
-      </li>
-      <li>
-        <strong>Decision clarity:</strong> who decides what is agreed before
-        work begins.
-      </li>
-      <li>
-        <strong>Operational discipline:</strong> plans, reports and handovers
-        follow the same standard every time.
-      </li>
-      <li>
-        <strong>Measurable outcomes:</strong> every mandate and engagement has
-        objectives that can be verified.
-      </li>
-    </ul>
+  <Section id="executive-board" title="Executive Board" wide>
     <p>
-      The culture of CENTROVEA™ is built on these values. They drive the firm
-      towards excellence and sustainability.
+      CENTROVEA is led by its two managing directors. This section describes
+      their role in the firm; their expertise is set out on the Competence &
+      Expertise Board below, in its two sections: Management & Business
+      Development and Software Engineering.
     </p>
-  </Section>
-  <Section id="executive-leadership" title="Executive Leadership" wide>
-    <div slot="after" class="grid items-start gap-5 lg:grid-cols-2">
-      {all
-        .filter((x) => x.data.lead)
-        .map((x) => (
-          <Person entry={x} mode="full" />
-        ))}
+    <div slot="after" class="mt-8 grid items-start gap-5 lg:grid-cols-2">
+      <article class="card flex flex-col gap-4 sm:!p-10" data-reveal>
+        <div>
+          <h3 class="!text-[1.7rem]">Kristian Fodor</h3>
+          <p class="mt-1 font-semibold text-accent">
+            Founder & Managing Director · CENTROVEA™ Core – Management and
+            Business Development
+          </p>
+        </div>
+        <div class="flow max-w-[72ch]">
+          <p>
+            Kristian Fodor founded CENTROVEA in 2008 and leads it together with
+            Jakub Trstensky. He is a critical thinker first, an operator by
+            default, and an adviser where authority is not required. In more
+            than 25 years of work since 2000, he has held statutory,
+            board-mandated and investor-side mandates: running organisations in
+            day-to-day operations, and building, integrating, separating and
+            handing over organisations that must keep operating while they
+            change.
+          </p>
+          <p>
+            At CENTROVEA he is responsible for the Management and Business
+            Development line: which mandates the firm accepts, who leads them,
+            and the standard each one is held to. He holds an MBA in General
+            Management from the Central European Management Institute in Prague
+            and works from Bratislava across the EEA and Switzerland.
+          </p>
+        </div>
+        <a class="link" href="#kristian-f">Competence profile →</a>
+      </article>
+      <article class="card flex flex-col gap-4 sm:!p-10" data-reveal>
+        <div>
+          <h3 class="!text-[1.7rem]">Jakub Trstensky</h3>
+          <p class="mt-1 font-semibold text-accent">
+            Managing Director · CENTROVEA™ Code – Software Engineering
+          </p>
+        </div>
+        <div class="flow max-w-[72ch]">
+          <p>
+            Jakub Trstensky leads CENTROVEA together with Kristian Fodor and is
+            responsible for the Software Engineering line: which engineering
+            engagements the firm accepts, who delivers them, and the engineering
+            standard behind every release – code review, automated tests,
+            documentation, and verification gates for AI tools. Since 2024 the
+            line has supplied senior engineering capacity to its clients without
+            interruption.
+          </p>
+          <p>
+            He builds the team the same way he builds systems: small, senior and
+            documented, so that every engagement can be handed over. He
+            graduated in Applied Informatics from the Slovak University of
+            Technology in Bratislava.
+          </p>
+        </div>
+        <a class="link" href="#jakub-t">Competence profile →</a>
+      </article>
     </div>
   </Section>
   <Section
@@ -138,22 +111,22 @@ const all = await people();
     title="The Management Delivery Base"
     tint
   >
-    <Subhead title="Senior Operators, Led by People Who Have Carried Executive Responsibility.">
+    <Subhead title="Senior managers who have carried executive responsibility.">
       <p>
-        Every mandate is led by a CENTROVEA™ partner who has held executive
-        responsibility in a comparable organisation. The mandate team works at
-        shareholder, board, executive and second-management level, on site or
-        remotely as the mandate requires. Where a mandate calls for specialist
-        expertise, members of the Competence & Expertise Board join the team.
-        Their fields include healthcare, labour and tax law, quality management
-        and ISO standards, process design, metrology, strategic procurement,
-        funding management, and cross-border business and M&A. All work is
-        carried out under strict non-disclosure agreements.
+        Every mandate is led by a senior CENTROVEA™ manager who has held
+        executive responsibility in a comparable organisation. The mandate team
+        works at shareholder, board, executive and second-management level, on
+        site or remotely as the mandate requires. Where a mandate calls for
+        specialist expertise, members of the Competence & Expertise Board join
+        the team: their fields include healthcare, labour and tax law, quality
+        management and ISO standards, process design, metrology, strategic
+        procurement, funding management, and cross-border business and M&A.
+        All work is carried out under strict non-disclosure agreements.
       </p>
       <ul class="signals">
         <li>Board and Executive Level</li>
         <li>Contractual Accountability for Outcomes</li>
-        <li>On Site in Central Europe</li>
+        <li>Remote-First, On Site When Needed</li>
       </ul>
     </Subhead>
   </Section>
@@ -161,13 +134,14 @@ const all = await people();
     id="the-engineering-delivery-base"
     title="The Engineering Delivery Base"
   >
-    <Subhead title="Senior Engineers, Led by People Who Have Run Delivery.">
+    <Subhead title="Senior engineers, led by people who have run delivery.">
       <p>
-        Our engineering team in Bratislava is small and senior by design. Every
-        engineer has at least seven years of professional coding experience and
-        has held senior responsibility for architecture, delivery or a team. We
-        work on company-managed encrypted devices and under strict
-        non-disclosure agreements. We have access only to the systems that your
+        Our engineering team is small and senior by design. Every engineer who
+        delivers client work has at least seven years of professional coding
+        experience and has held senior responsibility for architecture,
+        delivery or a team; exceptional junior colleagues work only under a
+        senior engineer. We work on company-managed encrypted devices, under
+        strict non-disclosure agreements, with access only to the systems a
         project requires.
       </p>
       <ul class="signals">
@@ -179,23 +153,68 @@ const all = await people();
   </Section>
   <Section id="board" title="Competence & Expertise Board" wide tint>
     <p>
-      The members of the Competence & Expertise Board bring specialist knowledge
-      to CENTROVEA™ mandates and engineering engagements where a client's
-      situation requires it.
+      The managers, specialists and engineers whose expertise stands behind
+      every CENTROVEA™ mandate and engagement. The board has two sections, one
+      for each service line. Members join a mandate or engagement where the
+      client's situation requires their expertise.
     </p>
-    <p>
-      The members of the executive leadership also sit on the Competence &
-      Expertise Board.
-    </p>
-    <div
-      slot="after"
-      class="mt-8 grid gap-5 has-open:items-start md:grid-cols-2 xl:grid-cols-3"
-    >
-      {all
-        .filter((x) => !x.data.lead)
-        .map((x) => (
-          <Person entry={x} mode="card" />
+    <div slot="after">
+      <div class="mt-14" data-reveal>
+        <h3 id="board-management" class="scroll-mt-28">
+          Management & Business Development
+        </h3>
+        <p class="mt-3">
+          The managers and specialists who lead and support our management
+          mandates, led by Kristian Fodor.
+        </p>
+      </div>
+      <div class={grid}>
+        {board("management").map((x) => (
+          <Person entry={x} />
         ))}
+      </div>
+      <div class="mt-16" data-reveal>
+        <h3 id="board-engineering" class="scroll-mt-28">
+          Software Engineering
+        </h3>
+        <p class="mt-3">
+          The senior engineers who deliver CENTROVEA™ Code engagements, led by
+          Jakub Trstensky.
+        </p>
+      </div>
+      <div class={grid}>
+        {board("engineering").map((x) => (
+          <Person entry={x} />
+        ))}
+        <article class="card flex flex-col md:col-span-1 xl:col-span-2" data-reveal>
+          <h4 class="!text-[1.35rem]">Our engineers</h4>
+          <div class="flow mt-4 max-w-[72ch]">
+            <p>
+              In their projects they have held the roles of architect, tech
+              lead, project head, frontend lead and DevOps lead, in teams from
+              three people to large programmes. They have built and modernised
+              systems in public administration and public health, insurance and
+              financial services, infrastructure monitoring and control,
+              industrial maintenance, energy, agriculture and e-commerce.
+            </p>
+            <p>
+              We do not publish our engineers' names, to protect the
+              confidentiality of the clients they have worked for. Before an
+              engagement starts, you receive the anonymised profile of every
+              engineer proposed – role, years of experience, skills and
+              comparable projects – under a confidentiality agreement.
+            </p>
+          </div>
+          <p class="mt-auto flex flex-wrap gap-x-8 gap-y-2 pt-6">
+            <a class="link" href={`${ENG}#technologies`}>
+              Technologies we work with →
+            </a>
+            <a class="link" href={CREDENTIALS}>
+              Credentials →
+            </a>
+          </p>
+        </article>
+      </div>
     </div>
   </Section>
   <Cta />

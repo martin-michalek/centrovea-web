@@ -4,21 +4,18 @@ import PageHero from "../../components/PageHero.astro";
 import countries from "../../data/countries.json";
 import { FORM_URL } from "../../config";
 import Captcha from "../../components/Captcha.astro";
-import { emailPattern } from "../../lib/form";
+import { emailPattern, field, label } from "../../lib/form";
 const p = {
-  title: "Dialogue",
-  metaTitle: "Dialogue · CENTROVEA™",
+  title: "Start a Dialogue",
+  metaTitle: "Start a Dialogue · CENTROVEA™",
   description:
-    "Request a proposal for Management Services or Software Engineering Services. Every enquiry is answered within two working days.",
+    "Describe your situation or project. Every enquiry is read by a managing director or a senior engineer and answered within two working days.",
 };
 const intro =
-  "Please describe your situation or your project. Every enquiry is read by a partner or a senior engineer, not by a sales team, and answered within two working days. All information is treated confidentially.";
-const field =
-  "w-full min-h-12 rounded-2xl border border-[#8a93a0] bg-page px-4 py-3 text-[16px] text-ink outline-none transition focus:border-sky focus:ring-4 focus:ring-sky/20 aria-invalid:border-2 aria-invalid:border-ink";
-const label = "mb-1.5 block text-[15px] font-semibold text-ink";
+  "Please describe your situation or your project. Every enquiry is read by a managing director or a senior engineer and answered within two working days. Every conversation with us is confidential, and the first one is free of charge.";
 const interests = [
-  ["management", "CENTROVEA™ Core"],
-  ["engineering", "CENTROVEA™ Code"],
+  ["management", "Management & Business Development"],
+  ["engineering", "Software Engineering"],
 ];
 ---
 
@@ -31,16 +28,16 @@ const interests = [
         id="dialogue-form"
         class="space-y-11"
         method="post"
-        action={FORM_URL || undefined}
+        action={FORM_URL}
         novalidate
       >
         <fieldset aria-describedby="interest-error">
           <legend class="mb-5 font-display text-[1.7rem] font-bold text-ink">
             I am interested in *
           </legend>
-          <div class="grid gap-3 sm:grid-cols-3">
+          <div class="grid gap-3 sm:grid-cols-2">
             {interests.map(([v, l]) => (
-              <label class="flex min-h-14 cursor-pointer items-start gap-3 rounded-2xl border border-[#8a93a0] p-4 font-semibold text-ink transition has-checked:border-brand has-checked:bg-sky/10 has-focus-visible:ring-3 has-focus-visible:ring-brand/40">
+              <label class="flex min-h-14 cursor-pointer items-start gap-3 rounded-2xl border border-[#8a93a0] p-4 font-semibold text-ink transition has-checked:border-brand has-checked:bg-sky/10 has-focus-visible:ring-3 has-focus-visible:ring-brand/40 has-aria-invalid:border-2 has-aria-invalid:border-error">
                 <input
                   type="radio"
                   name="interest"
@@ -57,12 +54,14 @@ const interests = [
         </fieldset>
 
         <fieldset data-for="management" hidden class="rounded-3xl bg-mist p-6">
-          <legend class="sr-only">Management Services</legend>
+          <legend class="sr-only">Management & Business Development</legend>
           <label class={label} for="situation">
             Your situation
           </label>
           <select id="situation" name="situation" class={field}>
             <option value="">Please select</option>
+            <option>A management role to fill</option>
+            <option>Day-to-day operations</option>
             <option>Cost and performance</option>
             <option>Transaction or integration</option>
             <option>Assets and service contracts</option>
@@ -71,7 +70,7 @@ const interests = [
           </select>
         </fieldset>
         <fieldset data-for="engineering" hidden class="rounded-3xl bg-mist p-6">
-          <legend class="sr-only">Software Engineering Services</legend>
+          <legend class="sr-only">Software Engineering</legend>
           <div class="grid gap-5 sm:grid-cols-2">
             <div>
               <label class={label} for="tech">
@@ -111,7 +110,7 @@ const interests = [
             </div>
             <div>
               <label class={label} for="fn">
-                First Name *
+                First name *
               </label>
               <input
                 id="fn"
@@ -123,7 +122,7 @@ const interests = [
             </div>
             <div>
               <label class={label} for="ln">
-                Last Name *
+                Last name *
               </label>
               <input
                 id="ln"
@@ -137,13 +136,13 @@ const interests = [
           <div class="grid gap-5 sm:grid-cols-2">
             <div>
               <label class={label} for="at">
-                Academic Title
+                Academic title
               </label>
               <input id="at" name="academic" class={field} />
             </div>
             <div>
               <label class={label} for="co">
-                Company Name *
+                Company *
               </label>
               <input
                 id="co"
@@ -155,7 +154,7 @@ const interests = [
             </div>
             <div>
               <label class={label} for="em">
-                Email Contact *
+                Email *
               </label>
               <input
                 id="em"
@@ -170,13 +169,12 @@ const interests = [
             </div>
             <div>
               <label class={label} for="tel">
-                Telephone *
+                Telephone
               </label>
               <input
                 id="tel"
                 name="tel"
                 type="tel"
-                required
                 pattern="\+[0-9 ]{7,}"
                 placeholder="+44 444 444 444"
                 autocomplete="tel"
@@ -185,80 +183,21 @@ const interests = [
               />
             </div>
             <div>
-              <label class={label} for="a1">
-                Company Address Line 1
-              </label>
-              <input
-                id="a1"
-                name="addr1"
-                autocomplete="address-line1"
-                class={field}
-              />
-            </div>
-            <div>
-              <label class={label} for="a2">
-                Company Address Line 2
-              </label>
-              <input
-                id="a2"
-                name="addr2"
-                autocomplete="address-line2"
-                class={field}
-              />
-            </div>
-            <div>
-              <label class={label} for="zip">
-                ZIP Code
-              </label>
-              <input
-                id="zip"
-                name="zip"
-                autocomplete="postal-code"
-                class={field}
-              />
-            </div>
-            <div>
-              <label class={label} for="city">
-                City *
-              </label>
-              <input
-                id="city"
-                name="city"
-                required
-                autocomplete="address-level2"
-                class={field}
-              />
-            </div>
-            <div>
-              <label class={label} for="prov">
-                Province / State
-              </label>
-              <input
-                id="prov"
-                name="province"
-                autocomplete="address-level1"
-                class={field}
-              />
-            </div>
-            <div>
               <label class={label} for="country">
-                Country *
+                Country
               </label>
               <select
                 id="country"
                 name="country"
-                required
                 autocomplete="country-name"
                 class={field}
               >
                 <option value="">Please select</option>
-                {countries.frequent.map((c) => (
+                {countries.map((c) => (
                   <option>{c}</option>
                 ))}
                 <hr />
-                {countries.other.map((c) => (
-                  <option>{c}</option>
-                ))}
+                <option>Other</option>
               </select>
             </div>
           </div>
@@ -304,7 +243,7 @@ const interests = [
 
         <div>
           <button type="submit" class="btn btn-neutral">
-            Request a proposal
+            Send
           </button>
           <Captcha />
           <p class="mt-4 text-[15px]">Fields marked * are required.</p>
@@ -313,12 +252,6 @@ const interests = [
             role="status"
             class="mt-4 font-semibold text-ink"
           ></p>
-          {!FORM_URL && (
-            <p id="preview-note" hidden class="mt-4 font-semibold text-ink">
-              Preview version: this form is not connected yet, so nothing has
-              been sent.
-            </p>
-          )}
         </div>
       </form>
 
@@ -334,9 +267,9 @@ const interests = [
             Slovak Republic
           </address>
           <p class="mt-5">
-            No personal contact details of team members are published. This form
-            is the main way to contact the firm. To report a suspicious message
-            sent in our name, please see the{" "}
+            For your security, we do not publish personal contact details of
+            team members. This form reaches our managing directors directly. To
+            report a suspicious message sent in our name, please see the{" "}
             <a class="text-accent underline" href="/fraud-alert/">
               Fraud Alert
             </a>{" "}
@@ -353,7 +286,7 @@ const interests = [
     margin-top: 0.5rem;
     font-weight: 600;
     font-size: 15px;
-    color: #000;
+    color: var(--color-ink);
   }
   .error::before {
     content: "!";
@@ -363,8 +296,8 @@ const interests = [
     height: 1.25rem;
     margin-right: 0.5rem;
     border-radius: 50%;
-    background: #000;
-    color: #fff;
+    background: var(--color-error);
+    color: var(--color-page);
     font-size: 13px;
     line-height: 1;
   }
@@ -384,20 +317,15 @@ const interests = [
     ];
     const status = document.getElementById("form-status")!;
     // only the chosen area's fieldset is shown and sent
-    const sync = () =>
+    const sync = () => {
       boxes.forEach((b) => {
         const set = form.querySelector<HTMLFieldSetElement>(
           `[data-for="${b.value}"]`,
-        )!;
-        set.hidden = set.disabled = !b.checked;
+        );
+        if (set) set.hidden = set.disabled = !b.checked;
       });
+    };
     const wanted = new URLSearchParams(location.search).get("interest");
-    boxes.forEach((b) => {
-      b.checked = b.value === wanted;
-      b.addEventListener("change", sync);
-    });
-    sync();
-
     const check = (f: Field) => {
       const id = `${f.id}-error`;
       let msg = document.getElementById(id);
@@ -419,32 +347,40 @@ const interests = [
       f.setAttribute("aria-describedby", id);
       return false;
     };
-    const required = [...form.querySelectorAll<Field>("[required]")];
-    required.forEach((f) =>
+    form.querySelectorAll<Field>("input, select, textarea").forEach((f) =>
       f.addEventListener("change", () => {
         if (f.hasAttribute("aria-invalid")) check(f);
       }),
     );
+    boxes.forEach((b) => {
+      b.checked = b.value === wanted;
+      b.addEventListener("change", () => {
+        boxes.forEach((x) => x.removeAttribute("aria-invalid"));
+        document.getElementById("interest-error")!.hidden = true;
+        sync();
+      });
+    });
+    sync();
 
     noEnterSubmit(form);
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const interest = boxes.some((b) => b.checked);
       document.getElementById("interest-error")!.hidden = interest;
-      const bad = required.filter((f) => !check(f));
+      if (!interest)
+        boxes.forEach((b) => b.setAttribute("aria-invalid", "true"));
+      // telephone is optional but must be valid when given
+      const bad = [
+        ...form.querySelectorAll<Field>("[required], [pattern]"),
+      ].filter((f) => !check(f));
       if (!interest || bad.length) {
         status.textContent = "Please complete the marked fields.";
         (interest ? bad[0] : boxes[0]).focus();
         return;
       }
       status.textContent = "";
-      const endpoint = form.getAttribute("action");
-      if (!endpoint) {
-        document.getElementById("preview-note")!.hidden = false;
-        return;
-      }
       try {
-        const res = await sendForm(endpoint, "dialogue", form);
+        const res = await sendForm(form.action, "dialogue", form);
         if (!res) return; // captcha closed, nothing sent
         if (!res.ok) throw new Error(String(res.status));
         const topic = boxes.find((b) => b.checked)!.value;

@@ -15,7 +15,7 @@ export const collections = {
       metaTitle: z.string().optional(),
       description: z.string().optional(),
       drawing: z.string().optional(),
-      cta: z.string().optional(), // Dialogue interest of the closing CTA band
+      cta: z.boolean().optional(), // closing "Start a Dialogue" band
     }),
   }),
   mandates: defineCollection({
@@ -39,21 +39,22 @@ export const collections = {
       reference: z.string(),
     }),
   }),
+  // Credentials cases; the body is the case text, `result` and `title` (else the label) the teaser on other pages.
   cases: defineCollection({
     loader: md("cases"),
     schema: z.object({
       line,
       order: z.number(),
-      group: z.enum(["engagement", "competence"]).optional(),
-      result: z.string(),
-      title: z.string(),
-      tags: z.array(z.string()),
-      meta: z.string(),
-      sectors: z.array(z.string()),
-      // hidden while empty
-      statement: z
-        .object({ quote: z.string(), by: z.string(), consent: z.string() })
-        .optional(),
+      // full: case on Credentials; brief: one line there; teaser: only on the practice pages
+      format: z.enum(["full", "brief", "teaser"]),
+      label: z.string(),
+      role: z.string().optional(),
+      result: z.string().optional(),
+      title: z.string().optional(),
+      available: z
+        .array(z.object({ label: z.string(), href: z.string() }))
+        .default([]),
+      sectors: z.array(z.string()).default([]),
     }),
   }),
   people: defineCollection({
@@ -63,8 +64,7 @@ export const collections = {
       // opening of the profile: the whole text on cards, continued by the body in the full profile
       summary: z.string(),
       order: z.number(),
-      lead: line.optional(),
-      role: z.string().optional(),
+      board: line, // section of the Competence & Expertise Board
     }),
   }),
   sectors: defineCollection({

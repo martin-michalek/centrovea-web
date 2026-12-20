@@ -4,7 +4,7 @@ metaTitle: "Delivery Pod · CENTROVEA™"
 description: "Two to three senior engineers and a lead who own a module or release in your team. Start with a four-week Pilot Pod."
 subline: "Releases delivered on schedule, without permanent hiring."
 order: 1
-reference: publisher
+reference: ecommerce-platform
 ---
 
 A CENTROVEA™ delivery pod takes ownership of a defined part of the client's delivery, such as a module, a feature stream or a release. It works within the client's team and tools until the work is complete and handed over.
