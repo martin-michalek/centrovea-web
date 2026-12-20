@@ -18,14 +18,14 @@ We may also obtain data from third parties, such as aggregated demographic or pr
 
 ## Use of Information and Legal Basis
 
-| Purpose                                                     | Legal basis (GDPR)                                                         | Retention                                                                            |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Answering enquiries and preparing proposals                 | Steps prior to a contract, Art. 6(1)(b); legitimate interest, Art. 6(1)(f) | <span data-draft="true">24 months</span> after the last contact                      |
-| Processing job applications                                 | Steps prior to a contract, Art. 6(1)(b)                                    | <span data-draft="true">6 months</span> after the decision; longer only with consent |
-| Website statistics and analytics                            | Consent, Art. 6(1)(a)                                                      | <span data-draft="true">13 months</span>                                             |
-| Protecting the form against spam (Google reCAPTCHA)         | Legitimate interest, Art. 6(1)(f)                                          | As set by the provider                                                               |
-| Security, prevention of fraud, and enforcement of our terms | Legitimate interest, Art. 6(1)(f)                                          | <span data-draft="true">30 days</span> for server logs                               |
-| Compliance with legal obligations and corporate governance  | Legal obligation, Art. 6(1)(c)                                             | As required by law                                                                   |
+| Purpose                                                     | Legal basis (GDPR)                                                         | Retention                                             |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Answering enquiries and preparing proposals                 | Steps prior to a contract, Art. 6(1)(b); legitimate interest, Art. 6(1)(f) | 24 months after the last contact                      |
+| Processing job applications                                 | Steps prior to a contract, Art. 6(1)(b)                                    | 6 months after the decision; longer only with consent |
+| Website statistics and analytics                            | Consent, Art. 6(1)(a)                                                      | 13 months                                             |
+| Protecting the form against spam (Google reCAPTCHA)         | Legitimate interest, Art. 6(1)(f)                                          | As set by the provider                                |
+| Security, prevention of fraud, and enforcement of our terms | Legitimate interest, Art. 6(1)(f)                                          | 30 days for server logs                               |
+| Compliance with legal obligations and corporate governance  | Legal obligation, Art. 6(1)(c)                                             | As required by law                                    |
 
 ## Cookies and Tracking Technologies
 

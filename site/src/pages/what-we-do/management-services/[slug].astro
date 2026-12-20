@@ -37,22 +37,20 @@ const jsonld = {
     line="management"
     crumbs={crumbs}
   />
-  <div data-draft={m.data.draft ? "true" : undefined}>
-    <Content />
-    <section class="deep py-20 sm:py-28">
-      <div class="grid-lines absolute inset-0 -z-1"></div>
-      <div class="wrap">
-        <h2 data-reveal>Related Mandates</h2>
-        <div class="mt-7 grid gap-5 md:grid-cols-2">
-          {related.map((c) => (
-            <CaseTeaser entry={c} />
-          ))}
-        </div>
-        <a class="link mt-6" href={`${MGMT}#experience`}>
-          Experience and Discretion →
-        </a>
+  <Content />
+  <section class="deep py-20 sm:py-28">
+    <div class="grid-lines absolute inset-0 -z-1"></div>
+    <div class="wrap">
+      <h2 data-reveal>Related Mandates</h2>
+      <div class="mt-7 grid gap-5 md:grid-cols-2">
+        {related.map((c) => (
+          <CaseTeaser entry={c} />
+        ))}
       </div>
-    </section>
-  </div>
+      <a class="link mt-6" href={`${MGMT}#experience`}>
+        Experience and Discretion →
+      </a>
+    </div>
+  </section>
   <Cta line="management" />
 </Base>

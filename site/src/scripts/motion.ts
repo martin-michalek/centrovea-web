@@ -51,13 +51,6 @@ function openTarget() {
 addEventListener("hashchange", openTarget);
 
 function init() {
-  // ?drafts marks the texts waiting for approval, for the rest of the visit in this tab
-  if (new URLSearchParams(location.search).has("drafts"))
-    sessionStorage.drafts = "1";
-  document.documentElement.classList.toggle(
-    "show-drafts",
-    "drafts" in sessionStorage,
-  );
   openTarget();
   if (!location.hash) lenis?.scrollTo(0, { immediate: true });
   if (reduced) return;

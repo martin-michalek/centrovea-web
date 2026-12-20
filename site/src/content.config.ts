@@ -5,7 +5,6 @@ import { z } from "astro/zod";
 const md = (dir: string) =>
   glob({ pattern: "**/*.md", base: `./src/content/${dir}` });
 const line = z.enum(["management", "engineering"]);
-const draft = z.boolean().default(false);
 
 export const collections = {
   // Prose pages with one shared layout, see src/lib/markdown-sections.ts and src/pages/[page].astro.
@@ -27,7 +26,6 @@ export const collections = {
       description: z.string().optional(),
       order: z.number(),
       related: z.array(z.string()),
-      draft,
     }),
   }),
   products: defineCollection({
@@ -39,7 +37,6 @@ export const collections = {
       subline: z.string(),
       order: z.number(),
       reference: z.string(),
-      draft,
     }),
   }),
   cases: defineCollection({
@@ -49,7 +46,6 @@ export const collections = {
       order: z.number(),
       group: z.enum(["engagement", "competence"]).optional(),
       result: z.string(),
-      draftResult: draft,
       title: z.string(),
       tags: z.array(z.string()),
       meta: z.string(),

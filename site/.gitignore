@@ -22,3 +22,8 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# form backend: SMTP password, Composer packages, deploy package
+server/config.php
+server/vendor/
+release/

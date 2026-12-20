@@ -59,14 +59,14 @@ const jsonld = {
     crumbs={crumbs}
   />
   <Intro opening="Hiring a senior engineer in Zurich, Munich, Vienna or Dublin can take several months. Freelancers come and go. Large outsourcing firms require long procurement processes and assign whoever is available. Release dates, meanwhile, do not move.">
-    <p data-draft="true">
+    <p>
       CENTROVEA™ provides senior engineering capacity as a managed capability.
       It is not a staffing agency: its clients contract a result, not a list of
       people. CENTROVEA™ takes responsibility for a defined scope. Its own
       senior engineers deliver it under a named CENTROVEA™ lead, and it is built
       for a clean handover.
     </p>
-    <p data-draft="true">
+    <p>
       CENTROVEA™ works for software companies, industrial and infrastructure
       clients, and digital-product businesses. It works either directly or as a
       subcontractor, and delivers defined systems built for handover. Its
@@ -80,7 +80,7 @@ const jsonld = {
   <Section id="key-facts" title="Key Facts" class="v-facts" wide tint>
     <Facts facts={facts} />
   </Section>
-  <Section id="pilot-pod" title="How to Start" draftTitle class="blue" deep>
+  <Section id="pilot-pod" title="How to Start" class="blue" deep>
     <Subhead title="Pilot Pod">
       <p>
         The Pilot Pod is four weeks of productive work on the client’s own
@@ -91,7 +91,7 @@ const jsonld = {
       </p>
     </Subhead>
     <Subhead id="technical-analysis" title="Technical Analysis">
-      <p data-draft="true">
+      <p>
         For modernisation work, the entry is the one-week technical analysis
         described under Modernisation Sprint. The client keeps the analysis and
         the scope whether or not the project follows.
@@ -121,12 +121,7 @@ const jsonld = {
           </span>
           <h3 class="mt-9 !text-[1.5rem]">{x.data.title}</h3>
           <p class="mt-4 font-semibold text-ink">{texts[x.id][0]}</p>
-          <p
-            class="mt-3 mb-6 text-[16px]"
-            data-draft={x.id === "delivery-pod" ? "true" : undefined}
-          >
-            {texts[x.id][1]}
-          </p>
+          <p class="mt-3 mb-6 text-[16px]">{texts[x.id][1]}</p>
           <p class="mt-auto border-t border-line pt-5 text-[15px] font-semibold text-accent">
             {texts[x.id][2]}
           </p>
@@ -137,10 +132,9 @@ const jsonld = {
   <Section
     id="ai-assisted-delivery"
     title="AI-Assisted Delivery Under Engineering Control"
-    draftTitle
     deep
   >
-    <p data-draft="true">
+    <p>
       CENTROVEA™ uses AI coding agents only inside verification gates: every
       change passes a build, automated tests, documentation and human review,
       and no source code leaves the client’s network. In one platform, this
@@ -172,7 +166,7 @@ const jsonld = {
     </p>
   </Section>
   <Section id="how-we-operate" title="How We Operate" tint>
-    <p data-draft="true">
+    <p>
       Every engagement follows the{" "}
       <a href="/what-we-do/#how-every-engagement-starts">
         same four principles
@@ -187,7 +181,7 @@ const jsonld = {
       for scope, quality and communication from the first call through to
       handover.
     </p>
-    <p data-draft="true">
+    <p>
       CENTROVEA™ engineers work in the client’s repositories, tools and agile
       rituals. They are productive from the second week. Every change is
       code-reviewed, automated tests are part of every delivery, and
@@ -325,7 +319,7 @@ const jsonld = {
     title="Delivered from Bratislava"
     tint
   >
-    <p data-draft="true">
+    <p>
       CENTROVEA™ engineers work from Bratislava, in the same time zone as
       Vienna, Munich and Zurich, and one hour ahead of London and Dublin.
       Stand-ups take place at the client’s time. No work is handed over

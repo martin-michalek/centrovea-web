@@ -18,33 +18,31 @@ const evidence = (await cases()).filter((c) => c.data.sectors.includes(s.id));
 
 <Base title={s.data.title} crumbs={crumbs}>
   <PageHero title={s.data.title} crumbs={crumbs} />
-  <div data-draft="true">
-    <section class="wrap grid gap-x-12 gap-y-6 py-14 lg:grid-cols-[4fr_8fr]">
-      <h2>Typical Problems</h2>
-      <div class="flow" set:html={s.rendered!.html} />
-    </section>
-    <section class="bg-mist py-14">
-      <div class="wrap grid gap-x-12 gap-y-6 lg:grid-cols-[4fr_8fr]">
-        <h2>Matching Services</h2>
-        <ul>
-          {s.data.offers.map((o) => (
-            <li>
-              <a class="link" href={o.href}>
-                {o.label} →
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-    <section class="wrap py-14">
-      <h2>Selected Mandates and References</h2>
-      <div class="mt-7 grid gap-5 md:grid-cols-2">
-        {evidence.map((c) => (
-          <CaseTeaser entry={c} />
+  <section class="wrap grid gap-x-12 gap-y-6 py-14 lg:grid-cols-[4fr_8fr]">
+    <h2>Typical Problems</h2>
+    <div class="flow" set:html={s.rendered!.html} />
+  </section>
+  <section class="bg-mist py-14">
+    <div class="wrap grid gap-x-12 gap-y-6 lg:grid-cols-[4fr_8fr]">
+      <h2>Matching Services</h2>
+      <ul>
+        {s.data.offers.map((o) => (
+          <li>
+            <a class="link" href={o.href}>
+              {o.label} →
+            </a>
+          </li>
         ))}
-      </div>
-    </section>
-  </div>
+      </ul>
+    </div>
+  </section>
+  <section class="wrap py-14">
+    <h2>Selected Mandates and References</h2>
+    <div class="mt-7 grid gap-5 md:grid-cols-2">
+      {evidence.map((c) => (
+        <CaseTeaser entry={c} />
+      ))}
+    </div>
+  </section>
   <Cta />
 </Base>

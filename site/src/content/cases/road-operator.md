@@ -7,7 +7,6 @@ title: "National road-infrastructure operator, Central Europe: decomposition of 
 tags: ["Modernisation"]
 meta: "Since 2025, ongoing · Technical leadership, team of fewer than ten"
 sectors: [transport]
-draftResult: true
 ---
 
 **Situation:** the national platform for managing a country's entire road network, from field data collection to the daily administration of the network, had outgrown its legacy .NET monolith. Every change was slow and risky, yet tens of specialist users depend on the system every working day. The platform also includes a desktop application for measurements in the field.

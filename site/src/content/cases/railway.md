@@ -7,7 +7,6 @@ title: "Railway company, Central Europe: rebuild of an undocumented core system 
 tags: ["Modernisation"]
 meta: "Since 2026, ongoing · Lead architecture and project leadership, team of five"
 sectors: [transport]
-draftResult: true
 ---
 
 **Situation:** the company ran its repair and maintenance business on a legacy system built on .NET Framework 4.8, WebForms and Silverlight. The system had over 200 screens, no documentation and no automated tests. Much of its business logic sat in database procedures, and it depended heavily on outdated third-party libraries. The business processes were changing together with the technology, and daily production could not be disturbed.

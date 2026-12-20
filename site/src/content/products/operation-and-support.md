@@ -5,7 +5,6 @@ description: "A business system operated, maintained and kept secure under agree
 subline: "A business system operated, maintained and kept secure under agreed service levels."
 order: 4
 reference: publisher
-draft: true
 ---
 
 CENTROVEA™ takes responsibility for the continued operation of a defined system that it has delivered, modernised or taken over. A named CENTROVEA™ lead is accountable to the client for the system's stability, security and further development within an agreed monthly scope.

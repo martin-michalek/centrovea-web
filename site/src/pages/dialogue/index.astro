@@ -1,9 +1,9 @@
 ---
 import Base from "../../layouts/Base.astro";
 import PageHero from "../../components/PageHero.astro";
-import Drawing from "../../components/Drawing.astro";
 import countries from "../../data/countries.json";
-import { FORM_ENDPOINT } from "../../config";
+import { FORM_URL } from "../../config";
+import Captcha from "../../components/Captcha.astro";
 import { emailPattern } from "../../lib/form";
 const p = {
   title: "Dialogue",
@@ -19,27 +19,11 @@ const label = "mb-1.5 block text-[15px] font-semibold text-ink";
 const interests = [
   ["management", "CENTROVEA™ Core"],
   ["engineering", "CENTROVEA™ Code"],
-  ["careers", "Careers"],
-];
-const cities = [
-  ["vienna", "Vienna / Austria"],
-  ["bratislava", "Bratislava / Slovakia"],
-  ["munich", "Munich / Germany"],
-  ["zurich", "Zurich / Switzerland"],
 ];
 ---
 
 <Base {...p}>
-  <PageHero title={p.title} lead={intro}>
-    <ul aria-label="Cities" class="mt-12 grid grid-cols-2 gap-3 lg:grid-cols-4">
-      {cities.map(([name, city]) => (
-        <li class="glass rounded-3xl p-5" data-reveal>
-          <p class="text-[15px] font-semibold text-ink">{city}</p>
-          <Drawing name={name} class="mt-3 h-auto w-full text-accent" />
-        </li>
-      ))}
-    </ul>
-  </PageHero>
+  <PageHero title={p.title} lead={intro} />
 
   <section class="py-20 sm:py-28">
     <div class="wrap grid gap-14 lg:grid-cols-[1.7fr_1fr]">
@@ -47,7 +31,7 @@ const cities = [
         id="dialogue-form"
         class="space-y-11"
         method="post"
-        action={FORM_ENDPOINT || undefined}
+        action={FORM_URL || undefined}
         novalidate
       >
         <fieldset aria-describedby="interest-error">
@@ -58,7 +42,7 @@ const cities = [
             {interests.map(([v, l]) => (
               <label class="flex min-h-14 cursor-pointer items-start gap-3 rounded-2xl border border-[#8a93a0] p-4 font-semibold text-ink transition has-checked:border-brand has-checked:bg-sky/10 has-focus-visible:ring-3 has-focus-visible:ring-brand/40">
                 <input
-                  type="checkbox"
+                  type="radio"
                   name="interest"
                   value={v}
                   class="mt-0.5 size-5 shrink-0 accent-brand"
@@ -68,7 +52,7 @@ const cities = [
             ))}
           </div>
           <p id="interest-error" class="error" hidden>
-            Please select at least one area of interest.
+            Please select an area of interest.
           </p>
         </fieldset>
 
@@ -107,17 +91,6 @@ const cities = [
               </select>
             </div>
           </div>
-        </fieldset>
-        <fieldset data-for="careers" hidden class="rounded-3xl bg-mist p-6">
-          <legend class="sr-only">Careers</legend>
-          <label class={label} for="field">
-            Your field
-          </label>
-          <select id="field" name="field" class={field}>
-            <option value="">Please select</option>
-            <option>Operating executive or specialist</option>
-            <option>Software engineer</option>
-          </select>
         </fieldset>
 
         <fieldset class="space-y-5">
@@ -333,19 +306,15 @@ const cities = [
           <button type="submit" class="btn btn-neutral">
             Request a proposal
           </button>
+          <Captcha />
           <p class="mt-4 text-[15px]">Fields marked * are required.</p>
           <p
             id="form-status"
             role="status"
             class="mt-4 font-semibold text-ink"
           ></p>
-          {!FORM_ENDPOINT && (
-            <p
-              id="preview-note"
-              hidden
-              data-draft="true"
-              class="mt-4 font-semibold text-ink"
-            >
+          {!FORM_URL && (
+            <p id="preview-note" hidden class="mt-4 font-semibold text-ink">
               Preview version: this form is not connected yet, so nothing has
               been sent.
             </p>
@@ -402,6 +371,8 @@ const cities = [
 </style>
 
 <script>
+  import { noEnterSubmit, sendForm } from "../../lib/send-form";
+
   type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
   function initForm() {
     const form = document.getElementById(
@@ -412,13 +383,14 @@ const cities = [
       ...form.querySelectorAll<HTMLInputElement>("input[name=interest]"),
     ];
     const status = document.getElementById("form-status")!;
+    // only the chosen area's fieldset is shown and sent
     const sync = () =>
-      boxes.forEach(
-        (b) =>
-          (form.querySelector<HTMLFieldSetElement>(
-            `[data-for="${b.value}"]`,
-          )!.hidden = !b.checked),
-      );
+      boxes.forEach((b) => {
+        const set = form.querySelector<HTMLFieldSetElement>(
+          `[data-for="${b.value}"]`,
+        )!;
+        set.hidden = set.disabled = !b.checked;
+      });
     const wanted = new URLSearchParams(location.search).get("interest");
     boxes.forEach((b) => {
       b.checked = b.value === wanted;
@@ -454,6 +426,7 @@ const cities = [
       }),
     );
 
+    noEnterSubmit(form);
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const interest = boxes.some((b) => b.checked);
@@ -471,19 +444,19 @@ const cities = [
         return;
       }
       try {
-        const res = await fetch(endpoint, {
-          method: "POST",
-          body: new FormData(form),
-        });
+        const res = await sendForm(endpoint, "dialogue", form);
+        if (!res) return; // captcha closed, nothing sent
         if (!res.ok) throw new Error(String(res.status));
         const topic = boxes.find((b) => b.checked)!.value;
         location.href = new URL(
           `thank-you/?interest=${topic}`,
           location.origin + location.pathname,
         ).href;
-      } catch {
+      } catch (e) {
         status.textContent =
-          "Your enquiry could not be sent. Please try again in a few minutes.";
+          (e as Error).message === "429"
+            ? "An enquiry was already sent from your connection in the last 24 hours. Please try again tomorrow."
+            : "Your enquiry could not be sent. Please try again in a few minutes.";
       }
     });
   }

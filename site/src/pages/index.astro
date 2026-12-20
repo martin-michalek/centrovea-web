@@ -66,7 +66,7 @@ const jsonld = {
         class="max-w-3xl font-display text-[1.9rem] leading-[1.12] font-bold tracking-[-.03em] text-ink sm:text-[3rem]"
         data-reveal
       >
-        <span data-draft="true">{site.cardsLine}</span>
+        {site.cardsLine}
       </p>
       <div class="mt-12 grid gap-5 lg:grid-cols-2">
         {site.services.map((s) => (
@@ -128,7 +128,7 @@ const jsonld = {
     </p>
   </section>
 
-  <section class="py-20 sm:py-28" data-draft="true">
+  <section class="py-20 sm:py-28">
     <div class="wrap">
       <h2 data-reveal>Results</h2>
       <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

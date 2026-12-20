@@ -7,7 +7,6 @@ title: "National public-health digitalisation programme, Central Europe: product
 tags: ["Greenfield", "Integration"]
 meta: "2020 to 2025 · Frontend leadership of a module, and backend engineering of the central integration hub"
 sectors: [health]
-draftResult: true
 ---
 
 **Situation:** everyday public-health processes had to move from paper and scattered tools into national production platforms that professionals rely on every working day. The programme was supervised under EU rules and processed health-related personal data under the GDPR. It started from empty repositories and comprised approximately ten modules that had to work together. A central hub had to collect form data from many separate applications and distribute it to other systems, including third-party national data sources whose interfaces were poorly documented and unreliable.

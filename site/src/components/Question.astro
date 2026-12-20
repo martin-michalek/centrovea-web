@@ -2,7 +2,7 @@
 // One questionnaire item: number, question, "Why we ask", a "?" with "What we mean", then the answer field.
 // Default control is a textarea named `id`; pass `short` for a one-line input, or a slot for anything else.
 // The example `ex` is shown only as the field's placeholder (or pass `placeholder` directly).
-// `words` sets a word limit with a live counter (see lib/profile-form.ts).
+// `chars` sets a character limit with a live counter (see lib/profile-form.ts).
 import { emailPattern, field } from "../lib/form";
 import Help from "./Help.astro";
 interface Props {
@@ -20,7 +20,7 @@ interface Props {
   placeholder?: string;
   type?: string;
   autocomplete?: string;
-  words?: number;
+  chars?: number;
 }
 const {
   id,
@@ -37,7 +37,7 @@ const {
   placeholder = ex,
   type,
   autocomplete,
-  words,
+  chars,
 } = Astro.props;
 // examples are written in quotes; the placeholder shows them without
 const hintText = placeholder && `e.g. ${placeholder.replaceAll('"', "")}`;
@@ -93,14 +93,14 @@ const Head = custom ? "p" : "label";
         required={required}
         placeholder={hintText}
         class={field}
-        data-words={words}
-        aria-describedby={words && `${id}-count`}
-        data-desc={words && `${id}-count`}
+        data-chars={chars}
+        aria-describedby={chars && `${id}-count`}
+        data-desc={chars && `${id}-count`}
       />
     )}
-    {words && (
+    {chars && (
       <p id={`${id}-count`} class="mt-1 text-right text-[14px] text-grey">
-        0 / {words} words
+        0 / {chars} characters
       </p>
     )}
   </div>

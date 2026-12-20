@@ -7,9 +7,11 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "dev:backend": "php -S 127.0.0.1:8000 -t public",
     "build": "astro build && node scripts/check.mjs",
     "build:production": "PRODUCTION=1 BASE=/ SITE=https://centrovea.com astro build && PRODUCTION=1 node scripts/check.mjs",
     "check": "node scripts/check.mjs",
+    "package": "npm run build:production && node scripts/package.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

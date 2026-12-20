@@ -1,6 +1,8 @@
 ---
 // End of a profile questionnaire: Submit button, save status, list of answers that need attention.
 // Works with `initProfileForm` from lib/profile-form.ts; the styles cover the whole `#profile-form`.
+import Captcha from "./Captcha.astro";
+
 interface Props {
   line: "engineering" | "management";
   endpoint: string;
@@ -19,6 +21,7 @@ const { line, endpoint } = Astro.props;
   <button type="submit" class={`btn btn-${line}`}>
     Submit profile
   </button>
+  <Captcha />
   <p class="mt-4 text-[15px]">Fields marked * are required.</p>
   <div class="mt-2 flex flex-wrap items-center gap-x-4">
     <p id="saved" class="text-[15px]" aria-live="polite"></p>
@@ -37,12 +40,7 @@ const { line, endpoint } = Astro.props;
     <ul class="mt-2 list-disc space-y-1 pl-5"></ul>
   </div>
   {!endpoint && (
-    <p
-      id="preview-note"
-      hidden
-      data-draft="true"
-      class="mt-4 font-semibold text-ink"
-    >
+    <p id="preview-note" hidden class="mt-4 font-semibold text-ink">
       Preview version: this form is not connected yet, so nothing has been sent.
       Your answers stay saved in this browser for 3 days.
     </p>

@@ -7,7 +7,6 @@ title: "Engineering practice: AI-assisted delivery with verification gates"
 tags: ["Applied AI"]
 meta: ""
 sectors: []
-draftResult: true
 ---
 
 **Situation:** software organisations want to use AI coding agents to deliver faster, but cannot accept changes of unknown quality, and cannot let source code leave the company network.

@@ -63,7 +63,7 @@ export const markdownSections =
         for (const node of root.children as RootContent[]) {
           if (node.type === "text" && !node.value.trim()) continue;
           if (node.type === "element" && node.tagName === "h2") groups.push([]);
-          // raw HTML blocks (e.g. <div data-draft>) are kept as they are
+          // raw HTML blocks are kept as they are
           groups.at(-1)!.push(node as Element);
         }
         const [head, ...rest] = groups;

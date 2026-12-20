@@ -7,7 +7,6 @@ title: "Nordic digital consultancy: senior capacity within a partner's delivery 
 tags: ["Senior Engineer on Demand"]
 meta: "Ongoing since 2024"
 sectors: []
-draftResult: true
 ---
 
 **Situation:** an established Nordic consultancy needed senior capacity that it could deploy at short notice, without hiring.

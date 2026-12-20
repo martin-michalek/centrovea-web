@@ -4,7 +4,7 @@ No. CENTROVEA™ takes responsibility for an agreed scope, delivered by its own 
 
 ### Who owns the code?
 
-The client. All work results and intellectual property pass to the client on payment. <span data-draft="true">CENTROVEA™ signs the client's NDA before the first technical conversation.</span>
+The client. All work results and intellectual property pass to the client on payment. CENTROVEA™ signs the client's NDA before the first technical conversation.
 
 ### In which languages does CENTROVEA™ work?
 
@@ -22,30 +22,18 @@ As a defined work package under Swiss law (Auftrag or Werkvertrag), with CENTROV
 
 The Pilot Pod can be ended with five working days' notice. Framework agreements have a notice period of 30-60 days, depending on the engagement, followed by an orderly handover. Senior Engineer on Demand has a minimum term of one month and a notice period of two weeks. Operation and Support has a minimum term of six months, followed by three months' notice, which includes a structured handover.
 
-### <span data-draft="true">Why does CENTROVEA™ not publish prices?</span>
+### Why does CENTROVEA™ not publish prices?
 
-<span data-draft="true">Because every engagement is different: how the price is formed is set out under [How Pricing Works](#how-pricing-works).</span>
+Because every engagement is different: how the price is formed is set out under [How Pricing Works](#how-pricing-works).
 
-### <span data-draft="true">How is CENTROVEA™ different from a staffing agency or a large outsourcer?</span>
-
-<div data-draft="true">
+### How is CENTROVEA™ different from a staffing agency or a large outsourcer?
 
 CENTROVEA™ contracts a defined result under a named lead and is responsible for its delivery and handover. It does not place individual contractors, and it does not assign whoever is available.
 
-</div>
-
-### <span data-draft="true">What happens if an engineer becomes unavailable?</span>
-
-<div data-draft="true">
+### What happens if an engineer becomes unavailable?
 
 CENTROVEA™ provides a replacement with the same profile. Documentation and code review on every change ensure that knowledge stays in the client's repositories.
 
-</div>
-
-### <span data-draft="true">How is the client’s code protected?</span>
-
-<div data-draft="true">
+### How is the client’s code protected?
 
 Work takes place only in the client's repositories and systems, on company-managed encrypted devices, under an NDA that outlasts the engagement. Access is granted, and can be withdrawn, by the client.
-
-</div>

@@ -1,6 +1,6 @@
 ---
 // Single (radio) or multiple (checkbox) choice for a Question slot. An option equal to `other` reveals a
-// "Please specify" field (max. 100 words) that is required while that option is chosen.
+// "Please specify" field (max. 700 characters) that is required while that option is chosen.
 // `label` names the question in the list of answers that need attention (lib/profile-form.ts).
 import { field } from "../lib/form";
 interface Props {
@@ -43,7 +43,7 @@ const opts = options.map((o) => (typeof o === "string" ? [o, o] : o));
         rows="2"
         required
         disabled
-        data-words="100"
+        data-chars="700"
         data-label={`${label}: please specify`}
         aria-describedby={`${name}_other-count`}
         data-desc={`${name}_other-count`}
@@ -53,7 +53,7 @@ const opts = options.map((o) => (typeof o === "string" ? [o, o] : o));
         id={`${name}_other-count`}
         class="mt-1 text-right text-[14px] text-grey"
       >
-        0 / 100 words
+        0 / 700 characters
       </p>
     </div>
   )}

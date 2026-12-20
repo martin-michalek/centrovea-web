@@ -45,5 +45,9 @@ export default defineConfig({
       ],
     }),
   },
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    // dev only: the forms post to PHP run by `npm run dev:backend`; Host stays localhost:4321, so the origin check passes
+    server: { proxy: { '/api/send/': 'http://127.0.0.1:8000' } },
+  },
 });

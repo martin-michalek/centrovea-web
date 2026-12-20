@@ -1,5 +1,5 @@
 // Checks the built site against docs/redesign-instructions.md (section 9.2 and the later additions).
-// Run after a build: npm run check. Writes reports/check.md and reports/drafts.md.
+// Run after a build: npm run check. Writes reports/check.md.
 import {
   mkdirSync,
   readdirSync,
@@ -96,39 +96,6 @@ check("No email links", find(/mailto:|[\w.+-]+@[\w-]+\.[a-z]{2,}/gi, "html"));
 check("No placeholders", [
   ...find(/\[[^\]]*\]|\bTODO\b|lorem ipsum|Your Subtitle Goes Here|\{#/gi),
 ]);
-// 5 drafts
-const drafts = [];
-for (const p of pages) {
-  const tag = /<(\w+)[^>]*\sdata-draft="true"[^>]*>/g;
-  let m,
-    end = 0;
-  while ((m = tag.exec(p.main))) {
-    if (m.index < end) continue; // already inside a listed draft
-    const same = new RegExp(`<(/?)${m[1]}\\b[^>]*>`, "g");
-    same.lastIndex = m.index;
-    let depth = 0,
-      t;
-    while ((t = same.exec(p.main))) {
-      depth += t[1] ? -1 : 1;
-      if (!depth) break;
-    }
-    end = t ? t.index : p.main.length;
-    drafts.push([p.path, strip(p.main.slice(m.index, end))]);
-  }
-}
-if (
-  pages[0].html.includes("<footer") &&
-  /<footer.*data-draft="true"/s.test(pages[0].html)
-)
-  drafts.push([
-    "every page (footer)",
-    strip(pages[0].html.match(/<footer.*?data-draft="true"[^>]*>(.*?)<\//s)[1]),
-  ]);
-if (PROD)
-  check(
-    "No drafts in production",
-    drafts.map(([p, t]) => `${p}: ${t.slice(0, 70)}`),
-  );
 // 6 menu
 check(
   "Menu: three items in order",
@@ -393,11 +360,6 @@ out(
   "check.md",
   `# Check report (${PROD ? "production" : "staging"}, ${pages.length} pages)\n\n${results.map((r) => `- ${r.problems.length ? "❌" : "✅"} ${r.name}${r.problems.map((x) => `\n  - ${x}`).join("")}`).join("\n")}${names ? "" : "\n- ⚠️ Forbidden names: not checked, set FORBIDDEN_NAMES to the path of the list"}\n\n## Figures and where they appear\n\n${facts.join("\n")}\n\n## Terms from the "Do not use" table, for a manual look\n\n${terms.map(([t, p]) => `- ${t}: ${p.join(", ")}`).join("\n")}\n`,
 );
-const byPage = Map.groupBy(drafts, ([p]) => p);
-out(
-  "drafts.md",
-  `# Draft texts waiting for Kristian's approval (${drafts.length})\n\n${[...byPage].map(([p, d]) => `## ${p}\n\n${d.map(([, t], i) => `${i + 1}. ${t}`).join("\n")}`).join("\n\n")}\n`,
-);
 console.log(
   results
     .map(
@@ -413,5 +375,4 @@ if (!names)
   console.log(
     "skip Forbidden names (set FORBIDDEN_NAMES to the path of the list)",
   );
-console.log(`${drafts.length} draft texts, see reports/drafts.md`);
 process.exit(failed.length ? 1 : 0);

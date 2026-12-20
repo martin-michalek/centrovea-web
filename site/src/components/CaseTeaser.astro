@@ -11,10 +11,7 @@ const href = `${c.line === "management" ? MGMT : ENG}#experience`;
 
 <a href={href} class="card tilt group flex flex-col" data-reveal>
   <span class="glare"></span>
-  <span
-    class="font-display text-[1.3rem] leading-snug font-bold text-ink"
-    data-draft={c.draftResult ? "true" : undefined}
-  >
+  <span class="font-display text-[1.3rem] leading-snug font-bold text-ink">
     {c.result}
   </span>
   <span class="mt-4 text-[16px]">{c.title}</span>

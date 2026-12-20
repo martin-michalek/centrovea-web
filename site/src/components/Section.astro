@@ -5,7 +5,6 @@
 interface Props {
   id: string;
   title: string;
-  draftTitle?: boolean;
   wide?: boolean;
   deep?: boolean;
   tint?: boolean;
@@ -14,7 +13,6 @@ interface Props {
 const {
   id,
   title,
-  draftTitle = false,
   wide = false,
   deep = false,
   tint = false,
@@ -47,7 +45,7 @@ const {
       ]}
       data-reveal
     >
-      {draftTitle ? <span data-draft="true">{title}</span> : title}
+      {title}
     </h2>
     <div class="min-w-0">
       {Astro.slots.has("default") && (

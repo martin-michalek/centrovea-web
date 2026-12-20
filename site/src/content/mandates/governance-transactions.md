@@ -2,8 +2,13 @@
 title: "Governance & Transaction Readiness"
 subline: "Decision integrity before capital and ownership decisions"
 order: 2
-related: [healthcare-platform, industrial-technology, facilities-carve-out, residential-care]
-draft: true
+related:
+  [
+    healthcare-platform,
+    industrial-technology,
+    facilities-carve-out,
+    residential-care,
+  ]
 ---
 
 This mandate establishes clear roles for shareholders, the board and executives, and sets readiness gates before any irreversible investment. It covers operational due diligence, and integration and separation, all handed over in a state that is ready for due diligence. It includes integrating or separating individual sites while operations continues.

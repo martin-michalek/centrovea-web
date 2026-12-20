@@ -6,7 +6,7 @@ import Question from "../../../components/Question.astro";
 import Choice from "../../../components/Choice.astro";
 import ProfileSubmit from "../../../components/ProfileSubmit.astro";
 import ProfileContact from "../../../components/ProfileContact.astro";
-import { MANAGEMENT_PROFILE_ENDPOINT } from "../../../config";
+import { FORM_URL } from "../../../config";
 import { field, label } from "../../../lib/form";
 const p = {
   title: "Operating Management Profile",
@@ -439,7 +439,7 @@ const h3 = "text-[1.5rem] text-ink";
 
       <div class="space-y-4">
         <h3 class={h3}>How to read each question</h3>
-        <ul class="space-y-3" data-draft="true">
+        <ul class="space-y-3">
           {reading.map(([t, d]) => (
             <li>
               <span class="font-semibold text-ink">{t}: </span>
@@ -459,7 +459,7 @@ const h3 = "text-[1.5rem] text-ink";
         data-profile="mgt"
         class="space-y-16"
         method="post"
-        action={MANAGEMENT_PROFILE_ENDPOINT || undefined}
+        action={FORM_URL || undefined}
         novalidate
       >
         <ProfileContact line="management" />
@@ -499,7 +499,7 @@ const h3 = "text-[1.5rem] text-ink";
             why="Boards search for a role and a scope, not a CV."
             mean="Your title plus one line on what you were responsible for. Use a title that an owner would recognise, not an internal grade."
             ex='"Chief Operating Officer of a private hospital group: operations, technical services and procurement for 5 hospitals."'
-            words={60}
+            chars={400}
             rows={2}
             required
           />
@@ -598,10 +598,14 @@ const h3 = "text-[1.5rem] text-ink";
             </div>
             <ol class="space-y-3" aria-labelledby="a8-q">
               {[1, 2, 3, 4].map((n) => (
-                <li class="grid gap-3 rounded-2xl border border-line p-4 sm:grid-cols-2 sm:border-0 sm:p-0">
+                <li
+                  data-item="languages"
+                  class="grid gap-3 rounded-2xl border border-line p-4 sm:grid-cols-2 sm:border-0 sm:p-0"
+                >
                   <input
                     id={`a8_lang_${n}`}
                     name={`a8_lang_${n}`}
+                    data-key="language"
                     aria-label={`Language ${n}`}
                     placeholder={n === 1 ? "e.g. Slovak" : "Language"}
                     required={n === 1}
@@ -634,7 +638,7 @@ const h3 = "text-[1.5rem] text-ink";
             why="Mandates start 2 to 4 weeks after signature."
             mean="Two things: the first day you could start, and your capacity in days per month (full time is about 20 days per month). If this will change over time, describe how."
             ex='"From 1 April 2027. 10 days per month at first, full time from July 2027."'
-            words={50}
+            chars={350}
             rows={2}
             required
           />
@@ -645,7 +649,7 @@ const h3 = "text-[1.5rem] text-ink";
             why="Avoids conflicts of interest and unrealistic start dates."
             mean="What takes your time today and when it becomes free: your current role, its notice period, and any other mandates and seats on supervisory or advisory bodies you hold (by type of organisation, not by name)."
             ex='"COO in a hospital group, notice period 3 months. Member of the supervisory board of a regional utility."'
-            words={80}
+            chars={550}
             internal
             required
           />
@@ -708,6 +712,8 @@ const h3 = "text-[1.5rem] text-ink";
                     sectorCols,
                   ]}
                   data-other-row={i === sectors.length - 1 ? "" : undefined}
+                  data-item="sectors"
+                  data-title-key="sector"
                 >
                   <span class="col-span-2 font-semibold text-ink lg:col-span-1 lg:font-normal">
                     {s}
@@ -743,6 +749,7 @@ const h3 = "text-[1.5rem] text-ink";
                   />
                   <input
                     name={`b1_${i + 1}_last`}
+                    data-key="last_year"
                     type="number"
                     min="1970"
                     max={year}
@@ -753,6 +760,7 @@ const h3 = "text-[1.5rem] text-ink";
                   />
                   <input
                     name={`b1_${i + 1}_role`}
+                    data-key="highest_role"
                     aria-label={`${s}: highest role`}
                     placeholder={i === 0 ? "e.g. COO" : "Highest role"}
                     class:list={[field, "col-span-2 lg:col-span-1"]}
@@ -770,7 +778,7 @@ const h3 = "text-[1.5rem] text-ink";
                 rows="2"
                 required
                 disabled
-                data-words="100"
+                data-chars="700"
                 data-label="B1 Other sector: please specify"
                 aria-describedby="b1_other-count"
                 data-desc="b1_other-count"
@@ -780,7 +788,7 @@ const h3 = "text-[1.5rem] text-ink";
                 id="b1_other-count"
                 class="mt-1 text-right text-[14px] text-grey"
               >
-                0 / 100 words
+                0 / 700 characters
               </p>
             </div>
           </Question>
@@ -873,7 +881,7 @@ const h3 = "text-[1.5rem] text-ink";
             why="Owners decide on comparable situations and lasting results. This one example tells us more than a CV."
             mean="Choose one result from the last 15 years that you are proudest of and that best shows what you can do for an owner or board. Describe the organisation by type and size only."
             ex='"Regional water utility, approx. 800 staff: maintenance cost had grown 30% in 4 years and two treatment plants had open findings from the regulator; the owner wanted both solved within 18 months."'
-            words={100}
+            chars={700}
             rows={4}
             required
           />
@@ -884,7 +892,7 @@ const h3 = "text-[1.5rem] text-ink";
             why="Mandates are defined by authority."
             mean="Your title, your reporting line, and the limits of your own decisions as ranges."
             ex='"Technical director, member of the management board, reporting to the supervisory board; decided alone on contracts up to half a million EUR."'
-            words={100}
+            chars={700}
             rows={3}
             required
           />
@@ -895,7 +903,7 @@ const h3 = "text-[1.5rem] text-ink";
             why="Separates your contribution from the team's."
             mean="Only your own actions, in the order you took them. Start each line with a verb."
             ex='"Built a register of all assets and obligations; retendered 35 maintenance contracts; set up monthly steering with the providers; closed all findings with the regulator."'
-            words={200}
+            chars={1400}
             rows={6}
             required
           />
@@ -906,7 +914,7 @@ const h3 = "text-[1.5rem] text-ink";
             why="Results that last are the core of every CENTROVEA™ mandate."
             mean="Measurable results with the time to reach them, and what still works without you."
             ex='"Maintenance cost down approx. 15% in 14 months; all findings closed; the register and the monthly steering are still in use, run by my former deputy."'
-            words={200}
+            chars={1400}
             rows={6}
             required
           />
@@ -994,7 +1002,7 @@ const h3 = "text-[1.5rem] text-ink";
             why="Planning."
             mean="Preferred duration in months, days per month, and the share of work on site versus remote."
             ex='"6 to 12 months, 12 to 15 days per month, approx. 70% on site."'
-            words={100}
+            chars={700}
             rows={2}
             internal
             required
@@ -1006,7 +1014,7 @@ const h3 = "text-[1.5rem] text-ink";
             why="Motivation."
             mean="Two or three sentences in your own words."
             ex='"After 15 years in line roles I want to take responsibility for defined results in several organisations, with a firm that stands behind the mandate."'
-            words={100}
+            chars={700}
             internal
             required
           />
@@ -1074,10 +1082,7 @@ const h3 = "text-[1.5rem] text-ink";
           </fieldset>
         </section>
 
-        <ProfileSubmit
-          line="management"
-          endpoint={MANAGEMENT_PROFILE_ENDPOINT}
-        />
+        <ProfileSubmit line="management" endpoint={FORM_URL} />
       </form>
     </div>
   </section>

@@ -1,15 +1,17 @@
 // Shared behaviour of the online profile questionnaires (`#profile-form`): answers kept in this browser for
-// 3 days, "Delete saved answers", word limits, "Other, please specify" fields, the list of answers that need
+// 3 days, "Delete saved answers", character limits, "Other, please specify" fields, the list of answers that need
 // attention under the Submit button, and sending.
 //
 // Markup it understands:
-//   data-words="60"        on a textarea: live counter (`#<id>-count`), invalid above the limit
+//   data-chars="400"       on a textarea: live counter (`#<id>-count`), invalid above the limit
 //   data-one-of            on the first checkbox of a group: at least one box of that name must be ticked
 //   data-specify="<name>"  on a hidden box with a textarea: shown (and required) while the option
 //   data-when="<value>"    `value` of the group `name` is chosen
 //   data-check             on a field whose custom validity the page sets in `validate`
 //   data-label             the field's name in the list of answers that need attention
 //   data-quiet             mark the field in red without a message below it (rating grids)
+import { noEnterSubmit, sendForm, type Kind } from "./send-form";
+
 type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 type Counts = Record<string, number>;
 type Saved = Counts & {
@@ -35,23 +37,25 @@ export function initProfileForm(
   const missing = document.getElementById("missing")!;
   const date = form.querySelector<HTMLInputElement>("input[type=date]");
 
-  // word limits, "Other, please specify", page rules
-  const words = (f: HTMLTextAreaElement) => {
-    const max = +f.dataset.words!;
-    const n = f.value.trim().split(/\s+/).filter(Boolean).length;
+  // character limits, "Other, please specify", page rules
+  const chars = (f: HTMLTextAreaElement) => {
+    const max = +f.dataset.chars!;
+    const n = f.value.trim().length;
     const count = document.getElementById(`${f.id}-count`);
     if (count) {
-      count.textContent = `${n} / ${max} words`;
+      count.textContent = `${n} / ${max} characters`;
       count.classList.toggle("text-error", n > max);
     }
     f.setCustomValidity(
-      n > max ? `Please shorten this answer to ${max} words or fewer.` : "",
+      n > max
+        ? `Please shorten this answer to ${max} characters or fewer.`
+        : "",
     );
   };
   function refresh() {
     form
-      .querySelectorAll<HTMLTextAreaElement>("textarea[data-words]")
-      .forEach(words);
+      .querySelectorAll<HTMLTextAreaElement>("textarea[data-chars]")
+      .forEach(chars);
     form
       .querySelectorAll<HTMLInputElement>("[data-one-of]")
       .forEach((f) =>
@@ -154,7 +158,7 @@ export function initProfileForm(
   const checked = () =>
     [
       ...form.querySelectorAll<Field>(
-        "[required],[data-words],[data-check],[data-one-of]",
+        "[required],[data-chars],[data-check],[data-one-of]",
       ),
     ].filter((f) => !f.disabled && !f.closest("[hidden]"));
   const errorId = (f: Field) => `${f.id || f.name}-error`;
@@ -234,6 +238,7 @@ export function initProfileForm(
   form.addEventListener("change", changed);
 
   // submit
+  noEnterSubmit(form);
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     refresh();
@@ -251,19 +256,18 @@ export function initProfileForm(
       return;
     }
     try {
-      const res = await fetch(endpoint, {
-        method: "POST",
-        body: new FormData(form),
-      });
+      const res = await sendForm(endpoint, form.dataset.profile as Kind, form);
+      if (!res) return; // captcha closed, nothing sent
       if (!res.ok) throw new Error(String(res.status));
       try {
         localStorage.removeItem(o.key);
       } catch {}
-      status.textContent = o.thanks;
-      form.querySelector<HTMLButtonElement>("[type=submit]")!.disabled = true;
-    } catch {
+      status.textContent = o.thanks; // the Submit button stays disabled (see sendForm)
+    } catch (e) {
       status.textContent =
-        "Your profile could not be sent. Your answers are still saved on this device; please try again in a few minutes.";
+        (e as Error).message === "429"
+          ? "A profile was already sent from your connection in the last 24 hours. Your answers are still saved on this device; please try again tomorrow."
+          : "Your profile could not be sent. Your answers are still saved on this device; please try again in a few minutes.";
     }
   });
 

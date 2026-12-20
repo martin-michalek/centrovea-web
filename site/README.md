@@ -10,7 +10,7 @@ The look does not follow the design part of the instructions: it is the modern d
 npm install
 npm run dev               # http://localhost:4321
 npm run build             # preview build in dist/, then the checks
-npm run build:production  # live build; fails while draft texts remain
+npm run build:production  # live build
 ```
 
 ## Change a text
@@ -18,7 +18,6 @@ npm run build:production  # live build; fails while draft texts remain
 - Pages, mandates, products, cases, people: one Markdown file each in `src/content/`
 - Home page, What We Do, menu and call-to-action texts: `src/data/site.json`
 - `## Heading {#anchor}` sets the anchor of a section
-- Texts waiting for approval carry `data-draft="true"` or `draft: true`. Open any page with `?drafts` to see them marked with a yellow bar (until the tab is closed); remove the marker once approved.
 
 ## Switches
 
@@ -26,7 +25,7 @@ npm run build:production  # live build; fails while draft texts remain
 
 ## Checks
 
-`npm run build` runs `scripts/check.mjs` and writes `reports/check.md` and `reports/drafts.md`. A failed check stops the GitHub Pages deployment.
+`npm run build` runs `scripts/check.mjs` and writes `reports/check.md`. A failed check stops the GitHub Pages deployment.
 
 The list of names that must never appear is not kept in this repository. Pass its path to check for them:
 
@@ -36,8 +35,7 @@ FORBIDDEN_NAMES=/path/to/names.txt npm run check
 
 ## Open before going live
 
-- Approval of the texts in `reports/drafts.md`
-- `FORM_ENDPOINT`: until it is set, the Dialogue form checks the input but sends nothing
+- `FORM_URL`: until it is set, the Dialogue and profile forms check the input but send nothing
 - Cookie and spam tools: the Privacy Policy names CookieYes and reCAPTCHA, the site uses its own banner and a hidden field
 - Real 301 redirect from `/what-we-do/software-engineering/cases/` on the final server (GitHub Pages only allows a redirect page)
 - Typeface: the instructions ask for Minion Pro, the site uses Manrope and Inter Tight
