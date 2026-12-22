@@ -40,6 +40,10 @@ Your personal data may be transferred to, stored in and processed in a country o
 
 We take appropriate technical and organisational measures to protect personal data against unauthorised access, disclosure, alteration or destruction.
 
+## Confidentiality
+
+Information you send through this website is treated confidentially, as set out in [clause 4 of the Terms of Use](/terms-of-use/#information-you-send-us).
+
 ## Data Retention
 
 We keep personal data only as long as necessary for the purposes for which it was collected, unless the law requires or permits a longer period. The retention periods are listed in the table above.
@@ -68,4 +72,4 @@ We may update this Privacy Policy from time to time. Any changes take effect whe
 
 ## Contact Us
 
-If you have any questions about this Privacy Policy, please contact us at info(at)centrovea.com or through the [Start a Dialogue form](/start-a-dialogue/).
+For any question on data protection or to exercise your rights: [Start a Dialogue](/start-a-dialogue/) or by post to the [company address](/imprint/).

@@ -405,20 +405,19 @@
     @apply text-accent not-italic;
   }
 
-  details.more {
-    @apply border-0;
+  .more-toggle {
+    @apply mt-auto flex min-h-11 w-fit cursor-pointer items-center gap-2.5 rounded-full border border-line px-5 py-2 text-[15px] font-semibold text-accent transition hover:border-accent;
   }
 
-  details.more > summary {
-    @apply min-h-11 justify-start py-2 font-sans text-[16px] font-semibold tracking-normal text-accent;
+  /* Chevron: points down when closed, up when open */
+  .more-toggle::after {
+    content: "";
+    @apply size-2 border-r-2 border-b-2 border-current transition-transform duration-300;
+    transform: translateY(-2px) rotate(45deg);
   }
 
-  details.more > summary::after {
-    content: none;
-  }
-
-  details.more > div {
-    @apply pb-0;
+  .more-toggle[aria-expanded="true"]::after {
+    transform: translateY(2px) rotate(-135deg);
   }
 }
 

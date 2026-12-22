@@ -10,7 +10,7 @@ const { Content } = await render(entry);
 ---
 
 <article data-reveal id={entry.id} class="card flex scroll-mt-28 flex-col">
-  <h4 class="!text-[1.35rem]">{p.name}</h4>
+  <h4 id={`name-${entry.id}`} class="!text-[1.35rem]">{p.name}</h4>
   <p class="mt-1 text-[15px] font-semibold text-accent">
     Member of the Competence & Expertise Board
   </p>
@@ -18,11 +18,17 @@ const { Content } = await render(entry);
     <div class="flow mt-4 mb-2 max-w-[72ch]">
       <p>{p.summary}</p>
     </div>
-    <details class="more mt-auto">
-      <summary aria-label={`Full profile of ${p.name}`}>Full profile</summary>
-      <div class="flow pt-2">
-        <Content />
-      </div>
-    </details>
+    <div id={`profile-${entry.id}`} class="flow mb-6 max-w-[72ch]" hidden>
+      <Content />
+    </div>
+    <button
+      type="button"
+      class="more-toggle"
+      aria-expanded="false"
+      aria-controls={`profile-${entry.id}`}
+      aria-describedby={`name-${entry.id}`}
+    >
+      Show more
+    </button>
   </div>
 </article>

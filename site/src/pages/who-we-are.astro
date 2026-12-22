@@ -15,8 +15,7 @@ const p = {
 };
 const all = await people();
 const board = (line: string) => all.filter((x) => x.data.board === line);
-const grid =
-  "mt-8 grid gap-5 has-open:items-start md:grid-cols-2 xl:grid-cols-3";
+const grid = "mt-8 grid gap-5 has-[.is-open]:items-start lg:grid-cols-2";
 ---
 
 <Base {...p}>
@@ -48,10 +47,13 @@ const grid =
       Expertise Board below, in its two sections: Management & Business
       Development and Software Engineering.
     </p>
-    <div slot="after" class="mt-8 grid items-start gap-5 lg:grid-cols-2">
-      <article class="card flex flex-col gap-4 sm:!p-10" data-reveal>
+    <div
+      slot="after"
+      class="mt-8 grid gap-5 has-[.is-open]:items-start lg:grid-cols-2"
+    >
+      <article class="card flex flex-col gap-4" data-reveal>
         <div>
-          <h3 class="!text-[1.7rem]">Kristian Fodor</h3>
+          <h3 id="name-exec-kristian-f" class="!text-[1.7rem]">Kristian Fodor</h3>
           <p class="mt-1 font-semibold text-accent">
             Founder & Managing Director · CENTROVEA™ Core – Management and
             Business Development
@@ -59,50 +61,77 @@ const grid =
         </div>
         <div class="flow max-w-[72ch]">
           <p>
-            Kristian Fodor founded CENTROVEA in 2008 and leads it together with
-            Jakub Trstensky. He is a critical thinker first, an operator by
-            default, and an adviser where authority is not required. In more
-            than 25 years of work since 2000, he has held statutory,
-            board-mandated and investor-side mandates: running organisations in
-            day-to-day operations, and building, integrating, separating and
-            handing over organisations that must keep operating while they
-            change.
-          </p>
-          <p>
-            At CENTROVEA he is responsible for the Management and Business
-            Development line: which mandates the firm accepts, who leads them,
-            and the standard each one is held to. He holds an MBA in General
-            Management from the Central European Management Institute in Prague
-            and works from Bratislava across the EEA and Switzerland.
+            Kristian Fodor founded CENTROVEA in 2008. He is a critical thinker
+            first, an operator by default, and an adviser where authority is not
+            required. In more than 25 years of professional work, he has held
+            statutory, board-mandated and investor-side mandates: running
+            organisations in day-to-day operations, and building, integrating,
+            separating and handing over organisations that must keep operating
+            while they change.
           </p>
         </div>
-        <a class="link" href="#kristian-f">Competence profile →</a>
+        <div id="more-kristian-f" class="flex flex-col gap-4" hidden>
+          <div class="flow max-w-[72ch]">
+            <p>
+              At CENTROVEA he is responsible for the Management and Business
+              Development line: which mandates the firm accepts, who leads them,
+              and the standard each one is held to. He works from Bratislava
+              across the EEA and Switzerland.
+            </p>
+          </div>
+          <a class="link" href="#kristian-f">
+            Competence profile →
+          </a>
+        </div>
+        <button
+          type="button"
+          class="more-toggle"
+          aria-expanded="false"
+          aria-controls="more-kristian-f"
+          aria-describedby="name-exec-kristian-f"
+        >
+          Show more
+        </button>
       </article>
-      <article class="card flex flex-col gap-4 sm:!p-10" data-reveal>
+      <article class="card flex flex-col gap-4" data-reveal>
         <div>
-          <h3 class="!text-[1.7rem]">Jakub Trstensky</h3>
+          <h3 id="name-exec-jakub-t" class="!text-[1.7rem]">Jakub Trstensky</h3>
           <p class="mt-1 font-semibold text-accent">
             Managing Director · CENTROVEA™ Code – Software Engineering
           </p>
         </div>
         <div class="flow max-w-[72ch]">
           <p>
-            Jakub Trstensky leads CENTROVEA together with Kristian Fodor and is
-            responsible for the Software Engineering line: which engineering
+            Jakub Trstensky leads CENTROVEA together with Kristian Fodor. Jakub
+            is responsible for the Software Engineering line: which engineering
             engagements the firm accepts, who delivers them, and the engineering
             standard behind every release – code review, automated tests,
             documentation, and verification gates for AI tools. Since 2024 the
             line has supplied senior engineering capacity to its clients without
             interruption.
           </p>
-          <p>
-            He builds the team the same way he builds systems: small, senior and
-            documented, so that every engagement can be handed over. He
-            graduated in Applied Informatics from the Slovak University of
-            Technology in Bratislava.
-          </p>
         </div>
-        <a class="link" href="#jakub-t">Competence profile →</a>
+        <div id="more-jakub-t" class="flex flex-col gap-4" hidden>
+          <div class="flow max-w-[72ch]">
+            <p>
+              He builds the team the same way he builds systems: senior and
+              documented, so that every engagement can be handed over. He works
+              from Bratislava across the EEA and Switzerland.
+            </p>
+          </div>
+          <a class="link" href="#jakub-t">
+            Competence profile →
+          </a>
+        </div>
+        <button
+          type="button"
+          class="more-toggle"
+          aria-expanded="false"
+          aria-controls="more-jakub-t"
+          aria-describedby="name-exec-jakub-t"
+        >
+          Show more
+        </button>
       </article>
     </div>
   </Section>
@@ -113,15 +142,15 @@ const grid =
   >
     <Subhead title="Senior managers who have carried executive responsibility.">
       <p>
-        Every mandate is led by a senior CENTROVEA™ manager who has held
+        Every management mandate is led by a senior CENTROVEA™ manager who has held
         executive responsibility in a comparable organisation. The mandate team
         works at shareholder, board, executive and second-management level, on
         site or remotely as the mandate requires. Where a mandate calls for
         specialist expertise, members of the Competence & Expertise Board join
         the team: their fields include healthcare, labour and tax law, quality
         management and ISO standards, process design, metrology, strategic
-        procurement, funding management, and cross-border business and M&A.
-        All work is carried out under strict non-disclosure agreements.
+        procurement, funding management, and cross-border business and M&A. All
+        work is carried out under strict non-disclosure agreements.
       </p>
       <ul class="signals">
         <li>Board and Executive Level</li>
@@ -136,25 +165,23 @@ const grid =
   >
     <Subhead title="Senior engineers, led by people who have run delivery.">
       <p>
-        Our engineering team is small and senior by design. Every engineer who
-        delivers client work has at least seven years of professional coding
-        experience and has held senior responsibility for architecture,
-        delivery or a team; exceptional junior colleagues work only under a
-        senior engineer. We work on company-managed encrypted devices, under
-        strict non-disclosure agreements, with access only to the systems a
-        project requires.
+        Our engineering team is senior by design. Every engineer who delivers
+        client work has at least seven years of professional coding experience
+        and has held senior responsibility for architecture, delivery or a team;
+        exceptional junior colleagues work only under a senior engineer. We work
+        on company-managed encrypted devices, under strict non-disclosure
+        agreements, with access only to the systems a project requires.
       </p>
       <ul class="signals">
         <li>Same Time Zone (CET)</li>
         <li>EU Company, GDPR by Default</li>
-        <li>On Site in DACH When Needed</li>
       </ul>
     </Subhead>
   </Section>
   <Section id="board" title="Competence & Expertise Board" wide tint>
     <p>
       The managers, specialists and engineers whose expertise stands behind
-      every CENTROVEA™ mandate and engagement. The board has two sections, one
+      every management mandate and engineering engagement. The board has two sections, one
       for each service line. Members join a mandate or engagement where the
       client's situation requires their expertise.
     </p>
@@ -186,9 +213,9 @@ const grid =
         {board("engineering").map((x) => (
           <Person entry={x} />
         ))}
-        <article class="card flex flex-col md:col-span-1 xl:col-span-2" data-reveal>
-          <h4 class="!text-[1.35rem]">Our engineers</h4>
-          <div class="flow mt-4 max-w-[72ch]">
+        <article class="card flex flex-col" data-reveal>
+          <h4 id="name-our-engineers" class="!text-[1.35rem]">Our engineers</h4>
+          <div class="flow mt-4 mb-2 max-w-[72ch]">
             <p>
               In their projects they have held the roles of architect, tech
               lead, project head, frontend lead and DevOps lead, in teams from
@@ -197,25 +224,60 @@ const grid =
               financial services, infrastructure monitoring and control,
               industrial maintenance, energy, agriculture and e-commerce.
             </p>
-            <p>
-              We do not publish our engineers' names, to protect the
-              confidentiality of the clients they have worked for. Before an
-              engagement starts, you receive the anonymised profile of every
-              engineer proposed – role, years of experience, skills and
-              comparable projects – under a confidentiality agreement.
+          </div>
+          <div id="more-our-engineers" class="mb-6" hidden>
+            <div class="flow max-w-[72ch]">
+              <p>
+                We do not publish our engineers' names, to protect the
+                confidentiality of the clients they have worked for. Before an
+                engagement starts, you receive the anonymised profile of every
+                engineer proposed – role, years of experience, skills and
+                comparable projects – under a confidentiality agreement.
+              </p>
+            </div>
+            <p class="flex flex-wrap gap-x-8 gap-y-2 pt-6">
+              <a class="link" href={`${ENG}#technologies`}>
+                Technologies we work with →
+              </a>
+              <a class="link" href={CREDENTIALS}>
+                Credentials →
+              </a>
             </p>
           </div>
-          <p class="mt-auto flex flex-wrap gap-x-8 gap-y-2 pt-6">
-            <a class="link" href={`${ENG}#technologies`}>
-              Technologies we work with →
-            </a>
-            <a class="link" href={CREDENTIALS}>
-              Credentials →
-            </a>
-          </p>
+          <button
+            type="button"
+            class="more-toggle"
+            aria-expanded="false"
+            aria-controls="more-our-engineers"
+            aria-describedby="name-our-engineers"
+          >
+            Show more
+          </button>
         </article>
       </div>
     </div>
   </Section>
   <Cta />
 </Base>
+
+<script>
+  // Executive and Competence & Expertise Boards: roll out the rest of a card below its summary.
+  // Bound on every page load, since the script itself runs only on the first visit.
+  document.addEventListener("astro:page-load", () =>
+    document
+      .querySelectorAll<HTMLButtonElement>(".more-toggle")
+      .forEach((button) => {
+        const panel = document.getElementById(
+          button.getAttribute("aria-controls")!,
+        );
+        if (!panel) return;
+        button.addEventListener("click", () => {
+          const open = panel.hidden;
+          panel.hidden = !open;
+          button.setAttribute("aria-expanded", String(open));
+          button.textContent = open ? "Show less" : "Show more";
+          button.closest("article")?.classList.toggle("is-open", open);
+        });
+      }),
+  );
+</script>

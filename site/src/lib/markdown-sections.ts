@@ -23,7 +23,7 @@ const el = (
 });
 
 const intro = ([opening, ...rest]: Element[]) =>
-  el("section", "py-20 sm:py-28", [
+  el("section", "py-6 sm:py-8", [
     el(
       "div",
       `wrap grid gap-x-16 gap-y-8${rest.length ? " lg:grid-cols-[1.1fr_1fr]" : ""}`,
@@ -37,7 +37,7 @@ const intro = ([opening, ...rest]: Element[]) =>
 const section = ([h2, ...body]: Element[], tint: boolean, look?: string) =>
   el(
     "section",
-    `${look ? `${look} ` : ""}py-20 sm:py-28${tint ? " bg-mist" : ""}`,
+    `${look ? `${look} ` : ""}py-6 sm:py-8${tint ? " bg-mist" : ""}`,
     [
       look
         ? el("div", "wrap", [

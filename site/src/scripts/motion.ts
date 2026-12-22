@@ -46,7 +46,9 @@ function openTarget() {
   if (!el) return;
   const d = el.matches("details") ? el : el.querySelector("details.more");
   d?.setAttribute("open", "");
-  el.scrollIntoView();
+  // a sticky heading moves while scrolling, so scroll to the block that holds it
+  const sticky = getComputedStyle(el).position === "sticky";
+  (sticky ? el.parentElement! : el).scrollIntoView();
 }
 addEventListener("hashchange", openTarget);
 

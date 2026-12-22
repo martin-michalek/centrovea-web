@@ -5,7 +5,7 @@ description: Founded in Bratislava in 2008 to take responsibility for results in
 cta: true
 ---
 
-CENTROVEA Management Services s.r.o. was founded in Bratislava in 2008. We take responsibility for results inside our clients' organisations. In about 95% of our management mandates, a CENTROVEA™ manager joins the client's management team and answers for a result agreed in writing. The remaining 5% are advisory mandates.
+CENTROVEA Management Services s.r.o. was founded in Bratislava in 2008. We take responsibility for results inside our clients' organisations. In about 80% of our management mandates, a CENTROVEA™ manager joins the client's management team and answers for a result agreed in writing. The remaining 20% are advisory mandates.
 
 ## Why we started
 

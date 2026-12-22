@@ -16,13 +16,14 @@ const intro =
 const interests = [
   ["management", "Management & Business Development"],
   ["engineering", "Software Engineering"],
+  ["general", "General Enquiry"],
 ];
 ---
 
 <Base {...p}>
   <PageHero title={p.title} lead={intro} />
 
-  <section class="py-20 sm:py-28">
+  <section class="py-6 sm:py-8">
     <div class="wrap grid gap-14 lg:grid-cols-[1.7fr_1fr]">
       <form
         id="dialogue-form"
@@ -35,7 +36,7 @@ const interests = [
           <legend class="mb-5 font-display text-[1.7rem] font-bold text-ink">
             I am interested in *
           </legend>
-          <div class="grid gap-3 sm:grid-cols-2">
+          <div class="grid gap-3 sm:grid-cols-3">
             {interests.map(([v, l]) => (
               <label class="flex min-h-14 cursor-pointer items-start gap-3 rounded-2xl border border-[#8a93a0] p-4 font-semibold text-ink transition has-checked:border-brand has-checked:bg-sky/10 has-focus-visible:ring-3 has-focus-visible:ring-brand/40 has-aria-invalid:border-2 has-aria-invalid:border-error">
                 <input
@@ -142,7 +143,7 @@ const interests = [
             </div>
             <div>
               <label class={label} for="co">
-                Company *
+                Company<span id="co-mark"> *</span>
               </label>
               <input
                 id="co"
@@ -267,9 +268,12 @@ const interests = [
             Slovak Republic
           </address>
           <p class="mt-5">
-            For your security, we do not publish personal contact details of
-            team members. This form reaches our managing directors directly. To
-            report a suspicious message sent in our name, please see the{" "}
+            For security reasons, we do not publish personal contact details of
+            team members. This form reaches our managing directors directly.
+          </p>
+          <p>
+            To report a suspicious message sent in our name, please see the
+            Fraud Alert page.{" "}
             <a class="text-accent underline" href="/fraud-alert/">
               Fraud Alert
             </a>{" "}
@@ -324,6 +328,12 @@ const interests = [
         );
         if (set) set.hidden = set.disabled = !b.checked;
       });
+      // a general enquiry may come from someone without a company
+      const general = boxes.some((b) => b.checked && b.value === "general");
+      const company = form.querySelector<HTMLInputElement>("#co")!;
+      company.required = !general;
+      document.getElementById("co-mark")!.hidden = general;
+      if (general) check(company);
     };
     const wanted = new URLSearchParams(location.search).get("interest");
     const check = (f: Field) => {

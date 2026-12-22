@@ -134,6 +134,8 @@ const labels = [
   "OK",
   "More →",
   "Full profile",
+  "Show more",
+  "Show less",
   "Show available slots",
   "Explore CENTROVEA™ Core →",
   "Explore CENTROVEA™ Code →",

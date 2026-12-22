@@ -26,7 +26,22 @@ const pairs = [
 
 <Base {...p}>
   <PageHero title={p.title} />
-  <Intro opening="CENTROVEA™ works in two areas. In CENTROVEA™ Core – Management and Business Development, senior managers take on management roles in client organisations, in day-to-day operations and in periods of change. In CENTROVEA™ Code – Software Engineering, senior engineers build, modernise and run software for a defined scope. Where an operating result depends on software, the client works with one firm that answers for both." />
+  <Intro>
+    <Fragment slot="opening">
+      CENTROVEA™ works in two areas:
+      <span class="mt-4 block">
+        In CENTROVEA™ Core – Management and Business Development, senior
+        managers take on management roles in client organisations, in
+        day-to-day operations and in periods of change.
+      </span>
+      <span class="mt-4 block">
+        In CENTROVEA™ Code – Software Engineering, senior engineers build,
+        modernise and run software for a defined scope. Where an operating
+        result depends on software, the client works with one firm that answers
+        for both.
+      </span>
+    </Fragment>
+  </Intro>
   <section class="pb-24 sm:pb-32">
     <div class="wrap grid gap-5 lg:grid-cols-2">
       {site.services.map((s) => (

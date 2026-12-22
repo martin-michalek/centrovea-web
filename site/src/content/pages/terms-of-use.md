@@ -4,7 +4,7 @@ title: Terms of Use
 
 CENTROVEA Management Services s.r.o. and its affiliates ("CENTROVEA™" or "we") provide this website and its content (the "Site") subject to the following terms and conditions (the "Terms"). We may change the Terms from time to time without notice, so please review them regularly. By accessing and using the Site, you agree to these Terms as amended from time to time. Your continued use of the Site after any change means that you accept the amended Terms. The [Privacy Policy](/privacy-policy/) explains how CENTROVEA™ collects, uses and stores information about users.
 
-## 1. Copyright
+## Copyright
 
 All content and functionality of the Site is the exclusive property of CENTROVEA™ or its licensors (together, the "Site Content"). The Site Content includes:
 
@@ -14,40 +14,51 @@ All content and functionality of the Site is the exclusive property of CENTROVEA
 
 The Site Content is protected by Slovak and international copyright law. It may not be used on any other website or in any networked computer environment, for any purpose, without the express written consent of CENTROVEA™. All rights not expressly granted are reserved.
 
-## 2. Trademarks
+## Trademarks
 
-CENTROVEA™ is a trademark of CENTROVEA Management Services s.r.o.; registration has been applied for. You may not use or reproduce any trademark, service mark, design or logo displayed on the Site (the "Trademarks"), or imply any endorsement by or relationship with CENTROVEA™, without its express written consent.
+CENTROVEA™ is a trademark of CENTROVEA Management Services s.r.o. You may not use or reproduce any trademark, service mark, design or logo displayed on the Site (the "Trademarks"), or imply any endorsement by or relationship with CENTROVEA™, without its express written consent.
 
-## 3. Use of Site Content
+## Use of Site Content
 
-CENTROVEA™ grants you a non-exclusive, non-transferable, revocable licence to access, download, display and print one copy of the Site Content on a single computer, solely for your personal and non-commercial use. This licence applies only if you do not modify the Site Content and you keep all copyright and proprietary notices it contains. Any other reproduction, distribution, posting or transmission of the Site Content requires the prior written consent of CENTROVEA™.
+All content on this website – texts, graphics, logos, images, layout and software – is owned by CENTROVEA™ or its licensors and is protected by copyright and trademark law. You may view the Site Content in order to assess a business relationship with CENTROVEA™. Any copying, reproduction, download, printing, distribution, posting, transmission or modification, in whole or in part, requires the prior written consent of CENTROVEA™.
 
-## 4. User Submissions
+Automated access, scraping, and text and data mining of the Site Content, including for training artificial-intelligence systems, are not permitted. CENTROVEA™ expressly reserves these rights under Article 4(3) of Directive (EU) 2019/790.
 
-CENTROVEA™ may use and publish any information that you post or otherwise submit on the Site, for example in postings or surveys. By making such a submission, you grant CENTROVEA™ a non-exclusive, royalty-free, perpetual and irrevocable right to use it for any purpose. This does not apply to personal data sent through the Start a Dialogue form, which is processed only as described in the Privacy Policy.
+This website uses technical measures to protect its content. Circumventing or disabling them is prohibited.
 
-## 5. Notices of Infringement
+CENTROVEA™ pursues any misuse of the Site Content or of the CENTROVEA™ name, including impersonation, by all legal means.
 
-CENTROVEA™ respects the intellectual property rights of others and asks users of the Site to do the same. If you believe that your work has been copied and posted on the Site in a way that infringes copyright, please send us the following through the [Start a Dialogue form](/start-a-dialogue/):
+## Information You Send Us
 
-- a description of the copyrighted work that you believe has been infringed;
-- a description of where on the Site the allegedly infringing material is located;
-- your contact details;
-- a statement that you believe in good faith that the disputed use is not authorised by the copyright owner, its agent or the law;
-- a statement that the information in your notice is accurate, and that you are the copyright owner or authorised to act on the owner's behalf.
+Information you send to CENTROVEA™ through this website, in particular through the Start a Dialogue form or as a job application, is treated confidentially. CENTROVEA™ uses it only to respond to you and to prepare a possible cooperation, and does not publish it. Personal data are processed as described in the Privacy Policy.
 
-## 6. Disclaimer
+Please do not send trade secrets before a confidentiality agreement is in place. Confidential treatment does not restrict CENTROVEA™ in work it develops independently or receives lawfully from others.
 
-The Site Content is provided "as is", without warranties of any kind, express or implied. This includes, without limitation, implied warranties of merchantability and fitness for a particular purpose. This disclaimer applies except where mandatory law does not allow it.
+## Notices of Infringement
 
-## 7. Indemnification
+CENTROVEA™ respects the rights of others. If you believe that content on this website infringes your copyright, trademark or other rights, please notify us at legal(at)centrovea.com, stating:
 
-You agree to indemnify, defend and hold harmless CENTROVEA™ against all losses, expenses, damages and costs, including reasonable legal fees, that result from any breach of these Terms by you. This applies to CENTROVEA™, its officers, directors, employees, agents, licensors and suppliers, and to any third-party providers of information to the Site.
+- the work or right concerned;
+- where on the website the content appears (page address);
+- your official contact details;
+- confirmation that you hold the right or are authorised to act for the rights holder, and that the information in your notice is accurate.
 
-## 8. Third-Party Websites
+## Disclaimer
 
-CENTROVEA™ is not responsible for the content of any website linked to or from the Site. Links are provided for convenience only. They do not mean that CENTROVEA™ or its partner firms endorse the content, product, service or supplier referred to.
+CENTROVEA™ prepares the content of this website with care and keeps it up to date. The content describes CENTROVEA™ and its services in general terms. It is not advice for a specific situation and not an offer. Binding commitments arise only from a signed agreement.
 
-## 9. Governing Law and Jurisdiction
+CENTROVEA™ is not responsible for the content of external websites linked from this site. CENTROVEA™ is liable for the content of this website only for intent and gross negligence, unless mandatory law provides otherwise.
 
-These Terms are governed by the laws of the Slovak Republic and the applicable law of the European Union, without regard to conflict-of-law principles. Any dispute arising from these Terms shall be resolved exclusively by the competent courts of the Slovak Republic, unless mandatory consumer protection law provides otherwise.
+## Liability for Misuse
+
+Anyone who misuses this website or its content is liable to CENTROVEA™ for the resulting damage under the applicable law.
+
+## External Websites
+
+This website contains links to external websites. Their operators alone are responsible for their content. A link does not mean that CENTROVEA™ endorses the content, products or services of the linked website. If CENTROVEA™ learns that a linked website contains unlawful content, it removes the link without delay.
+
+## Governing Law and Jurisdiction
+
+These Terms are governed by Slovak law, excluding its conflict-of-law rules. The courts competent for the registered office of CENTROVEA™ in Bratislava have exclusive jurisdiction over disputes arising from these Terms. Consumers keep the protection of the mandatory law of their country of residence and may also bring proceedings there.
+
+Agreements concluded with CENTROVEA™ are governed by the law and jurisdiction set out in those agreements.
