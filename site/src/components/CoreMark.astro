@@ -1,0 +1,37 @@
+---
+// CENTROVEA™ Core: nested orbit arcs that drift apart and align again around one accountable centre.
+// Drawn in a 520 × 520 box, centre 260/260; place it inside an <svg>.
+interface Props {
+  gold?: boolean;
+}
+const { gold = true } = Astro.props;
+const rings = [
+  { r: 70, o: 0.75, off: -38 },
+  { r: 120, o: 0.55, off: 52 },
+  { r: 170, o: 0.38, off: -64 },
+  { r: 220, o: 0.24, off: 80 },
+];
+---
+
+<g class="text-ink" fill="none">
+  {rings.map((ring, i) => (
+    <g class="core-ring" style={`--off:${ring.off}deg;animation-delay:${-i * 0.6}s`}>
+      <circle
+        cx="260"
+        cy="260"
+        r={ring.r}
+        stroke="currentColor"
+        stroke-opacity={ring.o}
+        pathLength="360"
+        stroke-dasharray="290 70"
+        transform="rotate(20 260 260)"
+      />
+    </g>
+  ))}
+  {gold && (
+    <g class="text-gold">
+      <circle cx="260" cy="260" r="13" stroke="currentColor" stroke-opacity="0.5" />
+      <circle cx="260" cy="260" r="5.5" fill="currentColor" />
+    </g>
+  )}
+</g>

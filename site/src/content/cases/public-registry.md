@@ -3,6 +3,7 @@ line: engineering
 order: 16
 format: full
 label: "Public-sector registry"
+mark: registry
 role: "backend tech lead role, small team"
 available:
   - { label: "Delivery Pod", href: "/what-we-do/software-engineering/delivery-pod/" }

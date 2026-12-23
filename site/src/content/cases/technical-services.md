@@ -3,6 +3,7 @@ line: management
 order: 1
 format: full
 label: "Technical services company"
+mark: toolbox
 role: "our manager as statutory managing director · about 5 years"
 result: "From an inactive entity to operating profit in the second year"
 available:

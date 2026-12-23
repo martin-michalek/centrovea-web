@@ -3,6 +3,7 @@ line: management
 order: 2
 format: full
 label: "Healthcare network"
+mark: hospital
 role: "our manager leading network-level technical operations · about 3 years"
 result: "Recurring maintenance costs about 20% lower; acquired facilities integrated without interrupting care"
 available:

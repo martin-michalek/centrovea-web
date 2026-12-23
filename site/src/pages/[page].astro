@@ -10,12 +10,12 @@ export async function getStaticPaths() {
 }
 
 const { page } = Astro.props;
-const { title, metaTitle, description, drawing, cta } = page.data;
+const { title, metaTitle, description, mark, cta } = page.data;
 const { Content } = await render(page);
 ---
 
 <Base {title} {metaTitle} {description}>
-  <PageHero {title} {drawing} />
+  <PageHero {title} {mark} />
   <Content />
   {cta && <Cta />}
 </Base>

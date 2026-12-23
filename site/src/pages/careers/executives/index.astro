@@ -2,8 +2,6 @@
 import Base from "../../../layouts/Base.astro";
 import PageHero from "../../../components/PageHero.astro";
 import Section from "../../../components/Section.astro";
-import Cta from "../../../components/CTA.astro";
-import site from "../../../data/site.json";
 const p = {
   title: "Careers · CENTROVEA™ Core",
   metaTitle: "Careers · CENTROVEA™ Core",
@@ -14,7 +12,7 @@ const crumbs = [{ label: "Careers", href: "/careers/" }];
 ---
 
 <Base {...p} crumbs={crumbs}>
-  <PageHero title={p.title} line="management" crumbs={crumbs} />
+  <PageHero title={p.title} mark="chess" line="management" crumbs={crumbs} />
   <Section id="who-joins" title="Who joins CENTROVEA™ Core">
     <p>
       CENTROVEA™ Core takes contractual responsibility for results in
@@ -118,5 +116,4 @@ const crumbs = [{ label: "Careers", href: "/careers/" }];
       Start the online profile questionnaire
     </a>
   </Section>
-  <Cta line="management" interest="" text={site.cta.careers} />
 </Base>

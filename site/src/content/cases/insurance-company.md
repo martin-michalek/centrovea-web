@@ -3,6 +3,7 @@ line: management
 order: 3
 format: full
 label: "Insurance company"
+mark: umbrella
 role: "our manager as business-unit director, corporate operations · 1–2 years"
 result: "Double-digit policy growth and EBIT improvement; overhead and operating costs up to about 20% lower"
 available:

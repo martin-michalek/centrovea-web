@@ -155,6 +155,8 @@ check(
   pages.flatMap((p) =>
     [...p.html.matchAll(/<(a|button|span)\b([^>]*)>(.*?)<\/\1>/gs)]
       .filter((m) => m[1] === "button" || /class="btn /.test(m[2]))
+      // Accordion headers show the heading text, not a label
+      .filter((m) => !/class="quality-head"/.test(m[2]))
       .map((m) => strip(m[3]))
       .filter((l) => !labels.includes(l))
       .map((l) => `${p.path}: ${l}`),

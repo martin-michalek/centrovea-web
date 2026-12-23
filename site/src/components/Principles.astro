@@ -1,41 +1,169 @@
 ---
 // The four headline commitments of Our Standard of Quality, set out in full on How We Work.
 const items = [
-  "A written scope",
-  "One named lead",
-  "Agreed authority",
-  "A planned handover",
+  [
+    "A written scope",
+    "What will be delivered, by when, and how both sides know it is done.",
+  ],
+  [
+    "One named lead",
+    "One CENTROVEA™ lead, named in the proposal, is accountable to the client from the first meeting to the handover.",
+  ],
+  [
+    "Agreed authority",
+    "What CENTROVEA™ decides, what the client decides, and what needs the client's approval.",
+  ],
+  [
+    "A planned handover",
+    "The handover is planned from the first day. Each engagement closes with a review with the client's owner, board or responsible manager.",
+  ],
 ];
 ---
 
-<section id="standard-of-quality" class="relative bg-mist py-6 sm:py-8">
-  <div class="wrap grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
-    <div class="lg:sticky lg:top-32 lg:self-start">
+<section id="standard-of-quality" class="relative bg-mist section-y">
+  <div class="wrap">
+    <div class="mb-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
       <h2 data-reveal>Our Standard of Quality</h2>
-      <a class="link mt-6" href="/how-we-work/#quality" data-reveal>
+      <a class="link" href="/how-we-work/#quality" data-reveal>
         How we work →
       </a>
     </div>
-    <ol class="relative space-y-5">
-      <li
-        class="absolute top-2 bottom-2 left-[52px] w-px bg-gradient-to-b from-sky to-brand sm:left-[60px]"
-        data-line
-        aria-hidden="true"
-      ></li>
-      {items.map((title, i) => (
-        <li
-          class="relative flex items-center gap-6 rounded-3xl bg-page p-6 shadow-[0_1px_0_rgba(10,22,36,.05)] sm:p-8"
-          data-reveal
-        >
-          <span
-            class="disc relative z-10 !size-14 !text-2xl"
-            aria-hidden="true"
-          >
-            {i + 1}
-          </span>
-          <h3>{title}</h3>
-        </li>
+    <div class="quality" data-reveal>
+      {items.map(([title, text], i) => (
+        <article class="quality-panel" data-open={i === 0 ? "" : undefined}>
+          <h3>
+            <button
+              type="button"
+              class="quality-head"
+              aria-expanded={i === 0 ? "true" : "false"}
+              aria-controls={`quality-${i}`}
+            >
+              <span class="disc relative !size-14 !text-2xl" aria-hidden="true">
+                {i + 1}
+              </span>
+              <span>{title}</span>
+            </button>
+          </h3>
+          <div class="quality-body" id={`quality-${i}`}>
+            <p>{text}</p>
+          </div>
+        </article>
       ))}
-    </ol>
+    </div>
   </div>
 </section>
+
+<style>
+  .quality {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .quality-panel {
+    overflow: hidden;
+    border-radius: 1.5rem;
+    background: var(--color-page);
+    padding: 1.5rem;
+    border: 1px solid transparent;
+    box-shadow: 0 1px 0 rgba(10, 22, 36, 0.05);
+    transition:
+      flex-grow 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+      border-color 0.3s ease;
+  }
+
+  .quality-panel[data-open] {
+    border-color: color-mix(in srgb, var(--color-sky) 45%, transparent);
+  }
+
+  .quality-head {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 1.5rem;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  /* Collapses to zero height on phones, fades in on wide screens */
+  .quality-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.4s ease,
+      opacity 0.3s ease;
+  }
+
+  .quality-body > p {
+    overflow: hidden;
+    color: var(--color-body);
+  }
+
+  .quality-panel[data-open] .quality-body {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition-delay: 0s, 0.15s;
+  }
+
+  .quality-panel[data-open] .quality-body > p {
+    padding-top: 1.25rem;
+  }
+
+  @media (min-width: 64rem) {
+    .quality {
+      flex-direction: row;
+      min-height: 21rem;
+    }
+
+    .quality-panel {
+      display: flex;
+      flex: 1 1 0;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2rem;
+    }
+
+    .quality-panel[data-open] {
+      flex-grow: 2.6;
+    }
+
+    .quality-head {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    /* Fixed width so the text does not reflow while the panel widens */
+    .quality-body > p {
+      width: 22rem;
+      max-width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .quality-panel,
+    .quality-body {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  // Re-bound on every page load: the ClientRouter swaps in fresh markup.
+  const initQuality = () =>
+    document.querySelectorAll<HTMLElement>(".quality").forEach((row) => {
+      const panels = [...row.querySelectorAll<HTMLElement>(".quality-panel")];
+      const open = (panel: HTMLElement) =>
+        panels.forEach((p) => {
+          const on = p === panel;
+          p.toggleAttribute("data-open", on);
+          p.querySelector("button")!.setAttribute("aria-expanded", String(on));
+        });
+      const hover = matchMedia("(hover: hover) and (min-width: 64rem)");
+      panels.forEach((panel) => {
+        panel.querySelector("button")!.addEventListener("click", () => open(panel));
+        panel.addEventListener("mouseenter", () => hover.matches && open(panel));
+      });
+    });
+  document.addEventListener("astro:page-load", initQuality);
+</script>

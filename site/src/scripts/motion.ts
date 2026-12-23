@@ -39,6 +39,86 @@ function splitWords(el: HTMLElement) {
   walk(el);
 }
 
+// Hero lines typed one after another; after each, the cursor moves on to the next line.
+// data-type holds the milliseconds per character; characters come at an even pace and fade in,
+// and a line marked data-type-join runs straight on from the one before. A data-type-end element appears once
+// the line before it is typed: between two lines it shows mid-way, after the last at the end.
+let typeRun = 0;
+
+async function typeLines() {
+  const lines = [...document.querySelectorAll<HTMLElement>("[data-type]")];
+  if (!lines.length) return;
+  const run = ++typeRun;
+  const wait = (ms: number) =>
+    new Promise<boolean>((r) => setTimeout(() => r(run === typeRun), ms));
+
+  const ends = [...document.querySelectorAll<HTMLElement>("[data-type-end]")];
+  const caret = document.createElement("span");
+  caret.className = "caret";
+  const chars = lines.map((el) => {
+    const text = el.textContent!.trim();
+    const shown = document.createElement("span");
+    shown.setAttribute("aria-hidden", "true");
+    const cs = [...text].map((ch) => {
+      const s = document.createElement("span");
+      s.className = "tc";
+      s.textContent = ch;
+      shown.append(s);
+      return s;
+    });
+    const sr = document.createElement("span");
+    sr.className = "sr-only";
+    sr.textContent = text;
+    el.replaceChildren(shown, sr);
+    el.classList.add("typed");
+    return cs;
+  });
+
+  for (let i = 0; i < lines.length; i++) {
+    const ms = Number(lines[i].dataset.type) || 30;
+    const goesOn = "typeJoin" in lines[i].dataset;
+    const cs = chars[i];
+    cs[0].before(caret);
+    if (!(await wait(goesOn ? ms : i ? 450 : 700))) return;
+    caret.classList.add("typing");
+    for (const c of cs) {
+      c.classList.add("on");
+      c.after(caret);
+      if (!(await wait(ms))) return;
+    }
+    if (lines[i + 1] && "typeJoin" in lines[i + 1].dataset) continue;
+    caret.classList.remove("typing");
+    const next = lines[i + 1];
+    const after = ends.filter(
+      (el) =>
+        lines[i].compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING &&
+        !(next && next.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING),
+    );
+    if (after.length) reveal(after);
+    if (!(await wait(700))) return;
+  }
+
+  if (!(await wait(2600))) return;
+  gsap.to(caret, { opacity: 0, duration: 0.6, onComplete: () => caret.remove() });
+}
+
+function reveal(els: HTMLElement[]) {
+  gsap.fromTo(
+    els,
+    { opacity: 0, y: 14, filter: "blur(6px)" },
+    {
+      opacity: 1,
+      y: 0,
+      filter: "blur(0px)",
+      duration: 1,
+      ease: "expo.out",
+      clearProps: "transform,filter",
+      onComplete: () =>
+        els.forEach((el) => el.matches(".btn") && el.classList.add("btn-shine")),
+    },
+  );
+}
+
 function openTarget() {
   const el =
     location.hash &&
@@ -56,6 +136,8 @@ function init() {
   openTarget();
   if (!location.hash) lenis?.scrollTo(0, { immediate: true });
   if (reduced) return;
+
+  typeLines();
 
   document.querySelectorAll<HTMLElement>("[data-split]").forEach((el) => {
     splitWords(el);
@@ -149,7 +231,8 @@ document.addEventListener("astro:page-load", () => {
   init();
   ScrollTrigger.refresh();
 });
-document.addEventListener("astro:before-swap", () =>
-  ScrollTrigger.getAll().forEach((t) => t.kill()),
-);
+document.addEventListener("astro:before-swap", () => {
+  typeRun++;
+  ScrollTrigger.getAll().forEach((t) => t.kill());
+});
 document.addEventListener("toggle", () => ScrollTrigger.refresh(), true); // accordions change the page height

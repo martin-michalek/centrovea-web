@@ -3,6 +3,7 @@ line: engineering
 order: 13
 format: full
 label: "Public-sector platforms"
+mark: columns
 role: "full-stack and frontend lead role"
 available:
   - { label: "Delivery Pod", href: "/what-we-do/software-engineering/delivery-pod/" }

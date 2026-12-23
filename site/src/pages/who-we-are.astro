@@ -5,7 +5,6 @@ import Section from "../components/Section.astro";
 import Intro from "../components/Intro.astro";
 import Subhead from "../components/Subhead.astro";
 import Person from "../components/Person.astro";
-import Cta from "../components/CTA.astro";
 import { CREDENTIALS, ENG, people } from "../lib/content";
 const p = {
   title: "Who We Are",
@@ -19,7 +18,7 @@ const grid = "mt-8 grid gap-5 has-[.is-open]:items-start lg:grid-cols-2";
 ---
 
 <Base {...p}>
-  <PageHero title={p.title} />
+  <PageHero title={p.title} mark="castle" />
   <Intro opening="CENTROVEA Management Services s.r.o., Bratislava, was founded in 2008. Our managers and engineers work for clients directly, or within partner firms under their name: management, transition-management and advisory firms, facility and technical services providers, and software companies. With partner firms, we deliver within their engagement and work with their clients only through the partner.">
     <p>
       Our team brings together senior managers in management and transition
@@ -165,10 +164,11 @@ const grid = "mt-8 grid gap-5 has-[.is-open]:items-start lg:grid-cols-2";
   >
     <Subhead title="Senior engineers, led by people who have run delivery.">
       <p>
-        Our engineering team is senior by design. Every engineer who delivers
-        client work has at least seven years of professional coding experience
-        and has held senior responsibility for architecture, delivery or a team;
-        exceptional junior colleagues work only under a senior engineer. We work
+        Our engineering team is senior by design. Our engineers have an average
+        of 10 years of professional coding experience, and none has fewer than
+        seven. Every engineer who delivers client work has held senior
+        responsibility for architecture, delivery or a team; exceptional junior
+        colleagues work only under a senior engineer. We work
         on company-managed encrypted devices, under strict non-disclosure
         agreements, with access only to the systems a project requires.
       </p>
@@ -257,7 +257,6 @@ const grid = "mt-8 grid gap-5 has-[.is-open]:items-start lg:grid-cols-2";
       </div>
     </div>
   </Section>
-  <Cta />
 </Base>
 
 <script>

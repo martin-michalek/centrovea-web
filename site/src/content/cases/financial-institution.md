@@ -3,6 +3,7 @@ line: management
 order: 4
 format: full
 label: "Newly founded regulated financial institution"
+mark: shield
 role: "our manager building the organisation and operating platform · about 4.5 years"
 result: "From concept to licence and market launch"
 available:

@@ -3,6 +3,7 @@ line: management
 order: 5
 format: full
 label: "Industrial technology company"
+mark: factory
 role: "our manager as chair and CEO in a transition role · about 7 months"
 result: "Governance in place before any irreversible capital commitment"
 available:

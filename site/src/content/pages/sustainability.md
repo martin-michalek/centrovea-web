@@ -1,6 +1,6 @@
 ---
 title: Sustainability
-drawing: leaves
+mark: leaves
 cta: true
 ---
 

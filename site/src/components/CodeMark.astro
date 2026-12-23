@@ -1,0 +1,52 @@
+---
+// CENTROVEA™ Code: the orbit arc built from modules; a pulse runs through them like a pipeline
+// and ends at the gold point, the verified release. Inside: a quiet lattice of connected nodes.
+// Drawn in a 520 × 520 box, centre 260/260; place it inside an <svg>.
+interface Props {
+  gold?: boolean;
+}
+const { gold = true } = Astro.props;
+const R = 210;
+const START = 20;
+const SPAN = 290;
+const N = 16;
+const at = (deg: number, r = R) => {
+  const a = (deg * Math.PI) / 180;
+  return `${(260 + r * Math.cos(a)).toFixed(1)} ${(260 + r * Math.sin(a)).toFixed(1)}`;
+};
+const step = SPAN / N;
+const segments = Array.from({ length: N }, (_, i) => {
+  const a1 = START + i * step;
+  const a2 = a1 + step - 4;
+  return `M${at(a1)}A${R} ${R} 0 0 1 ${at(a2)}`;
+});
+const release = at(START + SPAN).split(" ").map(Number);
+const nodes: [number, number][] = [
+  [190, 200], [260, 200], [330, 200],
+  [190, 270], [260, 270], [330, 270],
+  [225, 335], [295, 335],
+];
+const edges = "M190 200H330M260 200V270M190 270H330M190 200V270M225 270V335M295 270V335M225 335H295";
+---
+
+<g class="text-sky" fill="none">
+  <path d={edges} stroke="currentColor" stroke-opacity="0.28" />
+  {nodes.map(([x, y]) => (
+    <rect x={x - 4} y={y - 4} width="8" height="8" rx="1.5" fill="currentColor" fill-opacity="0.5" />
+  ))}
+  {segments.map((d, i) => (
+    <path
+      class="code-seg"
+      d={d}
+      stroke="currentColor"
+      stroke-width="1.5"
+      style={`animation-delay:${(i * 0.16).toFixed(2)}s`}
+    />
+  ))}
+  {gold && (
+    <g class="code-release text-gold" style={`animation-delay:${(N * 0.16).toFixed(2)}s`}>
+      <circle cx={release[0]} cy={release[1]} r="13" stroke="currentColor" stroke-opacity="0.5" />
+      <circle cx={release[0]} cy={release[1]} r="5.5" fill="currentColor" />
+    </g>
+  )}
+</g>

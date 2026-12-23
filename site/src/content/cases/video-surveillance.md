@@ -3,6 +3,7 @@ line: engineering
 order: 21
 format: full
 label: "Video surveillance platform"
+mark: camera
 role: "senior backend role"
 available:
   - { label: "Delivery Pod", href: "/what-we-do/software-engineering/delivery-pod/" }

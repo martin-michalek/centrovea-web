@@ -3,6 +3,7 @@ line: engineering
 order: 12
 format: full
 label: "Infrastructure operator"
+mark: gauge
 role: "senior backend and DevOps roles"
 result: "Response times from about 3 s to about 0.5 s, test coverage from about 10% to about 70%."
 title: "Monitoring and control system in round-the-clock operation."

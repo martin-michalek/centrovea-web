@@ -3,6 +3,7 @@ line: engineering
 order: 11
 format: full
 label: "E-commerce distribution platform"
+mark: parcel
 role: "senior engineering and architecture roles in a small team"
 result: "Selected pages from about 10 to 20 seconds to about half a second, while the platform kept serving its live business."
 title: "E-commerce distribution platform: operation and step-by-step modernisation."

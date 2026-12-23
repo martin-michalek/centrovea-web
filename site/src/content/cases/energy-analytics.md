@@ -3,6 +3,7 @@ line: engineering
 order: 15
 format: full
 label: "Data analytics platform, energy sector"
+mark: energy
 role: "senior backend role in a large team"
 available:
   - { label: "Delivery Pod", href: "/what-we-do/software-engineering/delivery-pod/" }

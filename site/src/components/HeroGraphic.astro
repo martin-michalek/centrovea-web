@@ -1,0 +1,175 @@
+---
+import CoreMark from "./CoreMark.astro";
+import CodeMark from "./CodeMark.astro";
+import ManagerMark from "./ManagerMark.astro";
+// Hero graphics from the CI manual 2026: one thin element per page, the content leads.
+// arc: orbit arc of the symbol · points: arc with stations · europe: Europe at night on Bratislava
+// field: grey points, one gold centre point · point: the centre point alone · lost: empty arc
+// crowd: dark figures, one in city-light gold (Careers)
+// core / code: the marks of the two service lines · lines: manager beside the Code mark (What We Do)
+export type Graphic =
+  | "arc" | "points" | "europe" | "field" | "point" | "lost" | "crowd" | "core" | "code" | "lines";
+interface Props {
+  graphic: Graphic;
+  line?: "management" | "engineering";
+}
+const { graphic, line } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+
+// Arc as in the symbol: opening faces right, tilted 15° upwards.
+const R = 200;
+const GAP = 70;
+const arcColor = line === "management" ? "text-ink/55" : graphic === "lost" ? "text-ink/30" : "text-sky";
+const stations = [60, 130, 200, 270].map((deg) => {
+  const a = ((deg - 15 + GAP / 2) * Math.PI) / 180;
+  return { x: 260 + R * Math.cos(a), y: 260 + R * Math.sin(a) };
+});
+
+// Bratislava in earth-night-europe.jpg (lon -25…60, lat 25…80, equirectangular).
+const BA = { x: ((17.11 + 25) / 85) * 100, y: ((80 - 48.15) / 55) * 100 };
+
+// Field: a loose grid with fixed jitter, the gold point in the middle.
+const COLS = 11;
+const ROWS = 7;
+const jitter = (i: number) => ((Math.sin(i * 12.9898) * 43758.5453) % 1) * 9;
+const dots = Array.from({ length: COLS * ROWS }, (_, i) => ({
+  x: 30 + (i % COLS) * 46 + jitter(i),
+  y: 30 + Math.floor(i / COLS) * 46 + jitter(i + 99),
+  centre: i === Math.floor((COLS * ROWS) / 2),
+}));
+const dotColor = line === "engineering" ? "text-sky/45" : "text-grey/45";
+---
+
+{(graphic === "arc" || graphic === "points" || graphic === "lost") && (
+  <div
+    class="absolute top-16 -right-48 size-[520px] opacity-40 sm:-right-24 lg:top-10 lg:right-[max(0rem,calc(50%-640px))] lg:opacity-100"
+    data-parallax="0.2"
+    aria-hidden="true"
+  >
+    <svg viewBox="0 0 520 520" class:list={["hero-orbit size-full", arcColor]} fill="none">
+      <circle
+        cx="260"
+        cy="260"
+        r={R}
+        stroke="currentColor"
+        stroke-width="1"
+        vector-effect="non-scaling-stroke"
+        pathLength="360"
+        stroke-dasharray={`${360 - GAP} ${GAP}`}
+        transform={`rotate(${-15 + GAP / 2} 260 260)`}
+      />
+      {graphic === "points" &&
+        stations.map((s, i) => (
+          <circle
+            cx={s.x}
+            cy={s.y}
+            r={i === stations.length - 1 ? 5 : 3.5}
+            class={i === stations.length - 1 ? "fill-gold" : "fill-current"}
+          />
+        ))}
+    </svg>
+  </div>
+)}
+
+{graphic === "europe" && (
+  <div class="absolute inset-0" aria-hidden="true">
+    <div
+      class="hero-europe absolute w-[1100px] max-w-none max-lg:opacity-55"
+      style={`--bx:${BA.x}%;--by:${BA.y}%;left:calc(var(--at) - ${BA.x * 11}px);top:calc(48% - ${BA.y * 7.12}px)`}
+      data-parallax="0.12"
+    >
+      <img
+        src={`${base}textures/earth-night-europe.jpg`}
+        alt=""
+        width="2600"
+        height="1682"
+        decoding="async"
+        class="block h-auto w-full"
+      />
+      <span class="centre-point absolute" style={`left:${BA.x}%;top:${BA.y}%`}></span>
+      <span
+        class="absolute ml-6 -translate-y-1/2 text-[11px] tracking-[0.12em] text-grey uppercase max-sm:hidden"
+        style={`left:${BA.x}%;top:${BA.y}%`}
+      >
+        Bratislava · since 2008
+      </span>
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-r from-deep via-deep/80 to-transparent lg:via-deep/30"></div>
+  </div>
+)}
+
+{(graphic === "core" || graphic === "code") && (
+  <div
+    class="absolute top-16 -right-48 size-[520px] opacity-40 sm:-right-24 lg:top-10 lg:right-[max(0rem,calc(50%-640px))] lg:opacity-100"
+    data-parallax="0.2"
+    aria-hidden="true"
+  >
+    <svg viewBox="0 0 520 520" class="size-full">
+      {graphic === "core" ? <CoreMark /> : <CodeMark />}
+    </svg>
+  </div>
+)}
+
+{graphic === "lines" && (
+  <div
+    class="absolute top-20 -right-72 w-[760px] opacity-40 sm:-right-48 lg:top-14 lg:right-[max(-4rem,calc(50%-720px))] lg:opacity-100"
+    data-parallax="0.2"
+    aria-hidden="true"
+  >
+    <svg viewBox="0 0 860 520" class="w-full">
+      <g transform="translate(20 20)"><ManagerMark /></g>
+      <g transform="translate(340 0)"><CodeMark gold={false} /></g>
+    </svg>
+  </div>
+)}
+
+{graphic === "crowd" && (
+  <div class="absolute inset-0" aria-hidden="true">
+    <img
+      src={`${base}textures/careers-crowd.jpg`}
+      alt=""
+      width="2400"
+      height="1200"
+      decoding="async"
+      class="size-full object-cover object-[77%_50%]"
+      data-parallax="0.1"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-deep/90 via-deep/30 to-transparent lg:from-deep lg:via-deep/20"></div>
+  </div>
+)}
+
+{graphic === "field" && (
+  <div
+    class="absolute top-2 -right-40 w-[520px] opacity-50 sm:top-24 sm:-right-16 lg:top-20 lg:right-[max(0rem,calc(50%-640px))] lg:opacity-100"
+    data-parallax="0.15"
+    aria-hidden="true"
+  >
+    <svg viewBox="0 0 520 340" class="w-full">
+      {dots.map((d) =>
+        d.centre ? (
+          <g class="text-gold">
+            <circle cx={d.x} cy={d.y} r="15" fill="none" stroke="currentColor" stroke-opacity="0.35" />
+            <circle cx={d.x} cy={d.y} r="9" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <circle cx={d.x} cy={d.y} r="4.5" fill="currentColor" />
+          </g>
+        ) : (
+          <circle cx={d.x} cy={d.y} r="3" class:list={["fill-current", dotColor]} />
+        ),
+      )}
+    </svg>
+  </div>
+)}
+
+{graphic === "point" && (
+  <div
+    class="absolute top-1/2 right-[max(2rem,calc(50%-560px))] size-[260px] -translate-y-1/2 opacity-60 max-lg:-right-16 lg:opacity-100"
+    aria-hidden="true"
+  >
+    <svg viewBox="0 0 260 260" class="size-full text-gold" fill="none">
+      <circle class="hero-ring" cx="130" cy="130" r="110" stroke="currentColor" stroke-opacity="0.2" />
+      <circle class="hero-ring" style="animation-delay:-3s" cx="130" cy="130" r="64" stroke="currentColor" stroke-opacity="0.45" />
+      <circle cx="130" cy="130" r="30" stroke="currentColor" stroke-width="1.5" />
+      <circle cx="130" cy="130" r="14" fill="currentColor" />
+    </svg>
+  </div>
+)}

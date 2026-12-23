@@ -1,6 +1,38 @@
 @import "tailwindcss";
-@import "@fontsource-variable/inter-tight";
-@import "@fontsource-variable/manrope";
+
+/* Source Serif 4, self-hosted (no Google requests, GDPR). OFL 1.1, license next to the files. */
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url("/fonts/source-serif-4/source-serif-4-latin-opsz-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url("/fonts/source-serif-4/source-serif-4-latin-ext-opsz-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url("/fonts/source-serif-4/source-serif-4-latin-opsz-italic.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url("/fonts/source-serif-4/source-serif-4-latin-ext-opsz-italic.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
 
 /* CENTROVEA CI palette: #005EA8 (Management), #0093D1 (Engineering), #A3A4A6 grey, #000 black */
 @theme {
@@ -19,9 +51,12 @@
   --color-night: #050d18;
   --color-mist: #0b1726;
   --color-line: rgba(255, 255, 255, 0.14);
+  --color-gold: #c4a271; /* secondary accent: details only, blue stays primary */
+  --color-gold-soft: #dcc39a;
+  --color-gold-deep: #8f6f45;
   --color-error: #ff8a80; /* form errors, readable on the dark page */
-  --font-sans: "Inter Tight Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Source Serif 4", ui-serif, Georgia, serif;
+  --font-display: var(--font-sans);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -35,6 +70,7 @@
 
   .blue {
     --color-accent: #a8dfff;
+    --color-gold: #dcc39a; /* lighter so it stays readable on the blue */
     --color-body: rgba(255, 255, 255, 0.9);
   }
 
@@ -48,7 +84,7 @@
     @apply bg-page text-body font-sans;
     font-size: 17px;
     line-height: 1.65;
-    font-weight: 450;
+    font-weight: 400;
     overflow-wrap: break-word;
   }
 
@@ -104,8 +140,13 @@
     @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8;
   }
 
+  /* Vertical rhythm between content sections */
+  .section-y {
+    @apply py-10 sm:py-14;
+  }
+
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.2em] text-accent;
+    @apply inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.2em] text-gold;
   }
 
   .eyebrow::before {
@@ -234,7 +275,7 @@
 
   .flow ul:not([class]) li::before {
     content: "";
-    @apply absolute left-0 top-[0.62em] size-2 rounded-full bg-sky;
+    @apply absolute left-0 top-[0.62em] size-2 rounded-full bg-gold;
   }
 
   .flow table {
@@ -280,7 +321,7 @@
   .v-steps ul:not([class]) li::before {
     counter-increment: step;
     content: counter(step, decimal-leading-zero);
-    @apply static mb-5 block size-auto rounded-none bg-transparent font-display text-[1.9rem] leading-none font-bold text-sky;
+    @apply static mb-5 block size-auto rounded-none bg-transparent font-display text-[1.9rem] leading-none font-bold text-gold;
   }
 
   .steps li::after,
@@ -328,7 +369,7 @@
   }
 
   .v-cards ul:not([class]) li::before {
-    @apply static mb-6 block h-1 w-10 rounded-full bg-gradient-to-r from-sky to-brand;
+    @apply static mb-6 block h-1 w-10 rounded-full bg-gradient-to-r from-gold-soft to-gold-deep;
   }
 
   .v-cards li > strong:first-child {
@@ -372,7 +413,7 @@
 
   .signals li::before {
     content: "";
-    @apply size-2 shrink-0 rounded-full bg-sky;
+    @apply size-2 shrink-0 rounded-full bg-gold;
   }
 
   details {
@@ -390,7 +431,7 @@
 
   details > summary::after {
     content: "+";
-    @apply grid size-9 shrink-0 place-items-center rounded-full border border-line pb-0.5 text-[1.3rem] leading-none font-normal text-sky transition-transform duration-300;
+    @apply grid size-9 shrink-0 place-items-center rounded-full border border-line pb-0.5 text-[1.3rem] leading-none font-normal text-gold transition-transform duration-300;
   }
 
   details[open] > summary::after {
@@ -480,11 +521,11 @@
   );
 }
 
-.orb-grey {
+.orb-gold {
   background: radial-gradient(
     circle at 30% 30%,
-    rgba(220, 221, 223, 0.7),
-    rgba(163, 164, 166, 0.35) 50%,
+    rgba(220, 195, 154, 0.6),
+    rgba(143, 111, 69, 0.3) 50%,
     transparent 75%
   );
 }
@@ -503,6 +544,100 @@
   mask-image: radial-gradient(ellipse at 50% 40%, black 30%, transparent 75%);
 }
 
+/* Hero graphics (CI manual 2026): orbit arc, centre point, Europe at night */
+.hero-orbit {
+  animation: orbit-sway 24s ease-in-out infinite alternate;
+}
+
+@keyframes orbit-sway {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}
+
+.hero-ring {
+  transform-origin: 130px 130px;
+  animation: ring-pulse 6s ease-in-out infinite;
+}
+
+@keyframes ring-pulse {
+  50% {
+    transform: scale(1.08);
+    opacity: 0.4;
+  }
+}
+
+/* Service-line marks: Core rings align, Code modules pulse like a pipeline */
+.core-ring {
+  transform-box: view-box;
+  transform-origin: 260px 260px;
+  animation: core-align 18s ease-in-out infinite;
+}
+
+@keyframes core-align {
+  0%,
+  20%,
+  100% {
+    transform: rotate(0deg);
+  }
+  60% {
+    transform: rotate(var(--off));
+  }
+}
+
+.code-seg {
+  stroke-opacity: 0.45;
+  animation: code-pulse 5.2s ease-out infinite;
+}
+
+@keyframes code-pulse {
+  0% {
+    stroke-opacity: 1;
+  }
+  18%,
+  100% {
+    stroke-opacity: 0.45;
+  }
+}
+
+.code-release {
+  animation: release-pulse 5.2s ease-out infinite;
+}
+
+@keyframes release-pulse {
+  0% {
+    opacity: 1;
+  }
+  30%,
+  100% {
+    opacity: 0.55;
+  }
+}
+
+.hero-europe {
+  --at: 70%; /* Bratislava on the right third */
+  mask-image: radial-gradient(
+    circle at var(--bx) var(--by),
+    black 18%,
+    transparent 52%
+  );
+}
+
+.centre-point {
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 9999px;
+  background: var(--color-gold);
+  box-shadow:
+    0 0 0 5px var(--color-night),
+    0 0 0 6px var(--color-gold),
+    0 0 0 13px color-mix(in srgb, var(--color-gold) 35%, transparent);
+}
+
 .marquee {
   display: flex;
   width: max-content;
@@ -516,6 +651,76 @@
 @keyframes marquee {
   to {
     transform: translateX(-50%);
+  }
+}
+
+/* Typed hero lines (motion.ts): hidden until the script has split them into characters */
+.js [data-type]:not(.typed) {
+  visibility: hidden;
+}
+
+.js [data-type-end] {
+  opacity: 0;
+}
+
+.js [data-type] .tc {
+  transition: opacity 0.35s ease-out;
+}
+
+.js [data-type] .tc:not(.on) {
+  opacity: 0;
+}
+
+/* Text cursor, a thin line: an empty inline span, so it never changes where lines wrap */
+.caret {
+  position: relative;
+}
+
+.caret::after {
+  content: "";
+  position: absolute;
+  top: 0.1em;
+  bottom: 0.1em;
+  left: 0.04em;
+  width: 2px;
+  background: var(--color-gold);
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+.caret.typing::after {
+  animation: none;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* A single light sweep over a button */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  animation: shine 1.4s 0.15s var(--ease-out-expo) forwards;
+  pointer-events: none;
+}
+
+@keyframes shine {
+  to {
+    transform: translateX(120%);
   }
 }
 
@@ -564,9 +769,14 @@
     transition-duration: 0.01ms !important;
   }
 
-  .js [data-reveal] {
+  .js [data-reveal],
+  .js [data-type-end] {
     opacity: 1;
     transform: none;
+  }
+
+  .js [data-type]:not(.typed) {
+    visibility: visible;
   }
 
   .tilt {

@@ -14,7 +14,7 @@ export const collections = {
       title: z.string(),
       metaTitle: z.string().optional(),
       description: z.string().optional(),
-      drawing: z.string().optional(),
+      mark: z.string().optional(),
       cta: z.boolean().optional(), // closing "Start a Dialogue" band
     }),
   }),
@@ -48,6 +48,7 @@ export const collections = {
       // full: case on Credentials; brief: one line there; teaser: only on the practice pages
       format: z.enum(["full", "brief", "teaser"]),
       label: z.string(),
+      mark: z.string(), // sector pictogram, see CaseMark.astro
       role: z.string().optional(),
       result: z.string().optional(),
       title: z.string().optional(),

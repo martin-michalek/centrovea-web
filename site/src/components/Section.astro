@@ -22,17 +22,8 @@ const {
 
 <section
   id={id}
-  class:list={[look, deep && "deep", "py-6 sm:py-8", tint && "bg-mist"]}
+  class:list={[look, deep && "deep", "section-y", tint && "bg-mist"]}
 >
-  {deep && (
-    <>
-      <div class="grid-lines absolute inset-0 -z-1"></div>
-      <div
-        class="orb orb-sky -right-40 -top-32 -z-1 size-[440px] opacity-25"
-        aria-hidden="true"
-      ></div>
-    </>
-  )}
   <div
     class:list={[
       "wrap",

@@ -4,7 +4,6 @@ import PageHero from "../../components/PageHero.astro";
 import Section from "../../components/Section.astro";
 import Intro from "../../components/Intro.astro";
 import LineBox from "../../components/LineBox.astro";
-import Cta from "../../components/CTA.astro";
 import site from "../../data/site.json";
 const p = {
   title: "Careers",
@@ -15,7 +14,7 @@ const p = {
 ---
 
 <Base {...p}>
-  <PageHero title={p.title} drawing="chess" />
+  <PageHero title={p.title} graphic="crowd" />
   <Intro opening="CENTROVEA™ takes on work where the outcome matters: operations that people depend on every day, organisations in the middle of change, and software that has to be rebuilt while it runs. We look for people who want to carry that kind of responsibility." />
   <Section id="why-work-with-us" title="Why work with CENTROVEA™" class="v-cards three" wide tint>
     <ul>
@@ -151,5 +150,4 @@ const p = {
       confidential conversation.
     </p>
   </Section>
-  <Cta text={site.cta.careers} />
 </Base>

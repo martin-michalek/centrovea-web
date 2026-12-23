@@ -1,7 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
-import { DIALOGUE } from "../lib/content";
 const p = {
   title: "Procurement documents",
   metaTitle: "Procurement documents · CENTROVEA™",
@@ -20,8 +19,8 @@ const documents = [
 ---
 
 <Base {...p}>
-  <PageHero title={p.title} drawing="documents" />
-  <section class="py-6 sm:py-8">
+  <PageHero title={p.title} mark="documents" />
+  <section class="section-y">
     <div class="wrap flow max-w-[72ch] text-[1.06rem]" data-reveal>
       <p class="opening">
         For supplier onboarding we provide on request, by return:
@@ -29,9 +28,6 @@ const documents = [
       <ul>
         {documents.map((d) => <li>{d}</li>)}
       </ul>
-      <a href={DIALOGUE} class="btn btn-neutral !mt-10 min-w-44">
-        Start a Dialogue
-      </a>
     </div>
   </section>
 </Base>

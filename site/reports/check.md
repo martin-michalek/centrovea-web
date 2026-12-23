@@ -20,8 +20,7 @@
 ## Figures and where they appear
 
 - **years of professional coding**
-  - at least seven: /careers/, /how-we-work/, /who-we-are/, /what-we-do/software-engineering/delivery-pod/
-  - 7+: /what-we-do/software-engineering/
+  - at least seven: /careers/, /how-we-work/, /what-we-do/software-engineering/delivery-pod/
 - **Pilot Pod notice**
   - five: /, /what-we-do/software-engineering/, /what-we-do/software-engineering/delivery-pod/
 - **Framework notice**
@@ -33,7 +32,7 @@
 - **Start**
   - 10 working days: /how-we-work/, /what-we-do/software-engineering/, /what-we-do/software-engineering/delivery-pod/, /what-we-do/software-engineering/senior-engineer-on-demand/
 - **Answer**
-  - two working days: /, /credentials/, /how-we-work/, /our-story/, /start-a-dialogue/, /sustainability/, /what-we-do/, /who-we-are/, /start-a-dialogue/thank-you/, /what-we-do/management-business-development/, /what-we-do/management-business-development/asset-governance/, /what-we-do/management-business-development/company-building/, /what-we-do/management-business-development/governance-transactions/, /what-we-do/management-business-development/performance-cost/
+  - two working days: /, /how-we-work/, /our-story/, /start-a-dialogue/, /sustainability/, /what-we-do/, /start-a-dialogue/thank-you/, /what-we-do/management-business-development/, /what-we-do/management-business-development/asset-governance/, /what-we-do/management-business-development/company-building/, /what-we-do/management-business-development/governance-transactions/, /what-we-do/management-business-development/performance-cost/
 
 ## Terms from the "Do not use" table, for a manual look
 
